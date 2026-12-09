@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_content = """<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
@@ -33,25 +33,19 @@
       box-sizing: border-box;
     }
 
-    html {
-      scroll-behavior: smooth;
+    html, body {
       background-color: #050505;
       color: #FFFFFF;
       font-family: 'Inter', sans-serif;
-    }
-
-    body {
-      background-color: #050505;
-      color: #FFFFFF;
       overflow-x: hidden;
     }
 
-    /* Fond dégradé Page 1 (Screen 1) */
+    /* Fond dégradé Page 1 */
     .landing-gradient {
       background: radial-gradient(95% 95% at 80% 15%, #3D3E42 0%, #242528 50%, #161719 100%);
     }
 
-    /* Fond dégradé doux en bas de la bio (Screen 2) */
+    /* Fond dégradé doux en bas de la bio */
     .bio-fade {
       mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
       -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
@@ -62,7 +56,6 @@
       -webkit-mask-image: none;
     }
 
-    /* Scrollbar discrète */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -79,9 +72,9 @@
 <body class="antialiased selection:bg-[#C8F938] selection:text-black">
 
   <!-- =====================================================================
-       PAGE 1 : CARTE DE PRÉSENTATION MINIMALISTE (INSPI SCREEN 1)
+       PAGE 1 : CARTE DE PRÉSENTATION MINIMALISTE
   ====================================================================== -->
-  <section id="landingView" class="min-h-screen w-full flex items-center justify-center p-4 sm:p-8 bg-[#050505] transition-opacity duration-300">
+  <section id="landingView" class="min-h-screen w-full flex items-center justify-center p-4 sm:p-8 bg-[#050505]">
     <div class="landing-gradient w-full max-w-5xl rounded-[32px] p-8 sm:p-12 md:p-16 shadow-2xl border border-white/10 grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
       
       <!-- Colonne Gauche -->
@@ -102,7 +95,7 @@
           </div>
         </div>
 
-        <!-- Pilules contour fin (Screen 1) -->
+        <!-- Pilules contour fin : Disco Noir, Indie Dance, EBM -->
         <div class="flex flex-wrap gap-2.5 pt-1">
           <span class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-white border border-white/25 bg-white/[0.03]">
             Disco Noir
@@ -111,13 +104,13 @@
             Indie Dance
           </span>
           <span class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-white border border-white/25 bg-white/[0.03]">
-            Électro
+            EBM
           </span>
         </div>
 
         <!-- Bouton blanc "Voir le profil ↗" -->
         <div class="pt-3">
-          <button onclick="openProfile()" class="inline-flex items-center gap-3 bg-white hover:bg-zinc-100 active:scale-[0.98] text-black font-semibold text-sm sm:text-base px-7 py-4 rounded-full shadow-lg transition cursor-pointer">
+          <button type="button" onclick="openProfile()" class="inline-flex items-center gap-3 bg-white hover:bg-zinc-100 active:scale-[0.98] text-black font-semibold text-sm sm:text-base px-7 py-4 rounded-full shadow-lg transition cursor-pointer">
             <span>Voir le profil</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H8M17 7v9" />
@@ -143,15 +136,15 @@
 
 
   <!-- =====================================================================
-       PAGE 2 : PROFIL COMPLET (INSPI SCREENS 2, 3, 4, 5)
+       PAGE 2 : PROFIL (S'ARRÊTE SOUS LA BARRE D'ONGLETS)
   ====================================================================== -->
-  <div id="profileView" class="hidden min-h-screen w-full bg-[#050505] text-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-8 pb-20 space-y-14">
+  <div id="profileView" class="hidden min-h-screen w-full bg-[#050505] text-white flex flex-col justify-between">
+    <div class="max-w-6xl w-full mx-auto px-4 sm:px-8 pt-8 pb-12 space-y-8">
 
-      <!-- TOP BAR : Nom à gauche, Ville & Rôle à droite (Screen 2) -->
+      <!-- TOP BAR : Nom à gauche, Ville & Rôle à droite -->
       <header class="flex items-start justify-between gap-4">
         <div class="flex items-center gap-4">
-          <button onclick="backToLanding()" title="Retour à l'accueil" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition cursor-pointer">
+          <button type="button" onclick="backToLanding()" title="Retour à l'accueil" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
             </svg>
@@ -167,29 +160,29 @@
         </div>
       </header>
 
-      <!-- HERO SPLIT : VIDÉO SBX À GAUCHE + CARTE GENRES/BPM/BIO À DROITE (Screen 2) -->
+      <!-- HERO SPLIT : VIDÉO SBX À GAUCHE + CARTE GENRES/BPM/BIO À DROITE -->
       <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         
-        <!-- Bloc Gauche : Vidéo SBX Radio -->
-        <div class="lg:col-span-7 rounded-[24px] overflow-hidden bg-[#141417] border border-white/10 flex items-center justify-center relative min-h-[320px] sm:min-h-[420px]">
+        <!-- Bloc Gauche : Vidéo SBX Radio (sans poster photo pour éviter tout affichage photo) -->
+        <div class="lg:col-span-7 rounded-[24px] overflow-hidden bg-[#141417] border border-white/10 flex items-center justify-center relative min-h-[300px] sm:min-h-[420px]">
           <video
             id="heroSbxVideo"
             controls
+            autoplay
+            muted
+            loop
             playsinline
-            preload="metadata"
-            poster="photo%20d'accueil%20pres.jpg"
-            class="w-full h-full object-cover"
+            preload="auto"
+            class="w-full h-full object-cover bg-black"
           >
-            <source src="SBX%20RADIO%2016:9%20leger.mov" type="video/quicktime" />
             <source src="SBX%20RADIO%2016:9%20leger.mov" type="video/mp4" />
-            <source src="SBX%20RADIO%2016/9%20leger.mov" type="video/quicktime" />
+            <source src="SBX%20RADIO%2016:9%20leger.mov" type="video/quicktime" />
           </video>
         </div>
 
-        <!-- Bloc Droit : Genres (pilules indigo) + BPM + Bio Complète + Bouton + vert lime -->
+        <!-- Bloc Droit : Genres + BPM + Bio Complète + Bouton + vert lime -->
         <div class="lg:col-span-5 rounded-[24px] bg-[#141417] border border-white/10 p-6 sm:p-8 flex flex-col justify-between relative">
           <div class="space-y-6">
-            <!-- Genres & BPM -->
             <div class="flex items-start justify-between gap-4">
               <div class="space-y-2.5">
                 <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">Genres</p>
@@ -201,7 +194,7 @@
                     Indie Dance
                   </span>
                   <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-[#5B61EB] text-white">
-                    Synthés &amp; Percussions
+                    EBM
                   </span>
                   <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-[#5B61EB] text-white">
                     Remixes &amp; Édits
@@ -224,9 +217,9 @@
             </div>
           </div>
 
-          <!-- Bouton rond vert lime "+" pour déployer/replier la bio (Screen 2) -->
+          <!-- Bouton rond vert lime "+" -->
           <div class="flex justify-end pt-4">
-            <button id="bioExpandBtn" onclick="toggleBioExpand()" aria-label="Lire toute la bio" class="w-10 h-10 rounded-full bg-[#C8F938] hover:brightness-110 active:scale-95 text-black flex items-center justify-center font-bold shadow-lg transition cursor-pointer">
+            <button type="button" id="bioExpandBtn" onclick="toggleBioExpand()" aria-label="Lire toute la bio" class="w-10 h-10 rounded-full bg-[#C8F938] hover:brightness-110 active:scale-95 text-black flex items-center justify-center font-bold shadow-lg transition cursor-pointer">
               <svg id="bioPlusIcon" class="w-5 h-5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 5v14M5 12h14" />
               </svg>
@@ -236,16 +229,14 @@
 
       </section>
 
-      <!-- ICÔNES RÉSEAUX SOUS LA VIDÉO : UNIQUEMENT SOUNDCLOUD & INSTAGRAM (Screen 2) -->
-      <div class="flex items-center gap-5 px-2 -mt-8">
-        <!-- SoundCloud -->
-        <a href="https://soundcloud.com" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud" title="SoundCloud" class="text-zinc-300 hover:text-[#C8F938] transition">
+      <!-- ICÔNES RÉSEAUX SOUS LA VIDÉO : SOUNDCLOUD & INSTAGRAM -->
+      <div class="flex items-center gap-5 px-2 -mt-2">
+        <a href="https://soundcloud.com/nathanthiam" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud" title="SoundCloud" class="text-zinc-300 hover:text-[#C8F938] transition">
           <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
             <path d="M11.56 8.87V17h8.76c1.85 0 3.35-1.5 3.35-3.35 0-1.72-1.3-3.13-2.97-3.32-.41-2.55-2.62-4.5-5.29-4.5-1.58 0-3 .69-3.98 1.78-.12-.02-.25-.04-.37-.04-.28 0-.5.22-.5.5v.8zm-2.1 1.48c-.28 0-.5.22-.5.5V17h1v-6.15c0-.28-.22-.5-.5-.5zm-2.1 1.3c-.28 0-.5.22-.5.5V17h1v-4.85c0-.28-.22-.5-.5-.5zm-2.1 1.1c-.28 0-.5.22-.5.5V17h1v-3.75c0-.28-.22-.5-.5-.5zm-2.1 1.25c-.28 0-.5.22-.5.5V17h1v-2.5c0-.28-.22-.5-.5-.5z"/>
           </svg>
         </a>
 
-        <!-- Instagram -->
         <a href="https://www.instagram.com/nathanthiam/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="text-zinc-300 hover:text-[#C8F938] transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
             <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
@@ -255,33 +246,75 @@
         </a>
       </div>
 
-      <!-- MENU D'ONGLETS CENTRÉ EN FRANÇAIS (Screen 2 & 3) -->
-      <nav aria-label="Navigation sections" class="flex items-center justify-center gap-7 sm:gap-12 flex-wrap py-2 border-b border-white/10">
-        <a href="#section-videos" class="text-base sm:text-lg font-medium text-zinc-400 hover:text-white transition">Vidéos</a>
-        <a href="#section-musique" class="text-base sm:text-lg font-medium text-zinc-400 hover:text-white transition">Musique</a>
-        <a href="#section-lieux" class="text-base sm:text-lg font-medium text-zinc-400 hover:text-white transition">Il a joué là-bas</a>
-        <a href="#section-photos" class="text-base sm:text-lg font-medium text-zinc-400 hover:text-white transition">Photos</a>
+      <!-- MENU D'ONGLETS EN BAS DE LA PAGE 2 (CHAQUE CLIC OUVRE SA PAGE DÉDIÉE) -->
+      <nav aria-label="Navigation catégories" class="flex items-center justify-center gap-7 sm:gap-12 flex-wrap pt-4 pb-2 border-t border-white/10">
+        <button type="button" onclick="openSubPage('videos')" class="text-base sm:text-lg font-medium text-zinc-400 hover:text-white transition cursor-pointer">
+          Vidéos
+        </button>
+        <button type="button" onclick="openSubPage('musique')" class="text-base sm:text-lg font-medium text-zinc-400 hover:text-white transition cursor-pointer">
+          Musique
+        </button>
+        <button type="button" onclick="openSubPage('beenthere')" class="text-base sm:text-lg font-medium text-zinc-400 hover:text-white transition cursor-pointer">
+          Been there
+        </button>
+        <button type="button" onclick="openSubPage('photos')" class="text-base sm:text-lg font-medium text-zinc-400 hover:text-white transition cursor-pointer">
+          Photos
+        </button>
       </nav>
 
-      <!-- =================================================================
-           SECTION VIDÉOS : LECTEUR PRINCIPAL + PLAYLIST À DROITE (Screen 4)
-      ================================================================== -->
-      <section id="section-videos" class="space-y-6 scroll-mt-8">
+    </div>
+  </div>
+
+
+  <!-- =====================================================================
+       PAGES DÉDIÉES PAR CATÉGORIE (S'OUVRENT UNIQUEMENT AU CLIC, RIEN EN DESSOUS)
+  ====================================================================== -->
+  <div id="subPageContainer" class="hidden min-h-screen w-full bg-[#050505] text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-8 pb-16 space-y-8">
+
+      <!-- Barre supérieure commune aux sous-pages avec retour au profil & navigation -->
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
+        <div class="flex items-center gap-3.5">
+          <button type="button" onclick="backToProfile()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Profil</span>
+          </button>
+          <span class="font-display text-xl sm:text-2xl font-bold text-white">Aliou</span>
+        </div>
+
+        <nav class="flex items-center gap-5 sm:gap-8 flex-wrap">
+          <button type="button" data-tab="videos" onclick="openSubPage('videos')" class="sub-tab text-sm sm:text-base font-medium text-zinc-400 hover:text-white transition cursor-pointer">
+            Vidéos
+          </button>
+          <button type="button" data-tab="musique" onclick="openSubPage('musique')" class="sub-tab text-sm sm:text-base font-medium text-zinc-400 hover:text-white transition cursor-pointer">
+            Musique
+          </button>
+          <button type="button" data-tab="beenthere" onclick="openSubPage('beenthere')" class="sub-tab text-sm sm:text-base font-medium text-zinc-400 hover:text-white transition cursor-pointer">
+            Been there
+          </button>
+          <button type="button" data-tab="photos" onclick="openSubPage('photos')" class="sub-tab text-sm sm:text-base font-medium text-zinc-400 hover:text-white transition cursor-pointer">
+            Photos
+          </button>
+        </nav>
+      </header>
+
+
+      <!-- 1. SOUS-PAGE VIDÉOS -->
+      <section id="page-videos" class="sub-page hidden space-y-6">
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Vidéos</h2>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          
-          <!-- Lecteur vidéo actif à gauche -->
-          <div class="lg:col-span-7 rounded-[24px] overflow-hidden bg-[#141417] border border-white/10 relative">
+          <div class="lg:col-span-7 rounded-[24px] overflow-hidden bg-[#141417] border border-white/10">
             <video
               id="mainGalleryPlayer"
               controls
               playsinline
               preload="metadata"
-              poster="photo%20d'accueil%20pres.jpg"
               class="w-full aspect-video object-cover bg-black"
             >
-              <source id="mainGallerySource" src="SBX%20RADIO%2016:9%20leger.mov" type="video/quicktime" />
+              <source id="mainGallerySource" src="SBX%20RADIO%2016:9%20leger.mov" type="video/mp4" />
             </video>
             <div class="px-5 py-3.5 bg-[#141417] flex items-center justify-between gap-3">
               <p id="mainGalleryCaption" class="text-sm font-semibold text-white">SBX Radio — Live Session (16:9)</p>
@@ -289,16 +322,14 @@
             </div>
           </div>
 
-          <!-- Liste des vidéos à droite (carte active vert lime #C8F938 comme Screen 4) -->
           <div id="videoPlaylist" class="lg:col-span-5 space-y-3">
-            
             <button
               type="button"
               onclick="selectVideo(this, 'SBX%20RADIO%2016:9%20leger.mov', 'SBX Radio — Live Session (16:9)', 'LIVE SET')"
               class="video-card w-full text-left rounded-[20px] p-3.5 bg-[#C8F938] text-black flex items-center gap-3.5 transition cursor-pointer"
             >
-              <div class="w-24 h-16 rounded-xl overflow-hidden bg-black shrink-0 relative">
-                <img src="photo%20d'accueil%20pres.jpg" alt="SBX Radio" class="w-full h-full object-cover" />
+              <div class="w-24 h-16 rounded-xl overflow-hidden bg-black shrink-0 flex items-center justify-center text-xs font-bold text-[#C8F938]">
+                SBX
               </div>
               <div class="flex-1 min-w-0 space-y-1">
                 <div class="flex justify-end">
@@ -376,113 +407,122 @@
                 <p class="text-xs text-zinc-400">Extrait vertical</p>
               </div>
             </button>
-
           </div>
         </div>
       </section>
 
-      <!-- =================================================================
-           SECTION MUSIQUE : 2 LECTEURS SOUNDCLOUD
-      ================================================================== -->
-      <section id="section-musique" class="space-y-6 scroll-mt-8">
-        <div class="flex items-center justify-between gap-4 flex-wrap">
+
+      <!-- 2. SOUS-PAGE MUSIQUE (2 SETS + 1 COMPO/REMIX SOUNDCLOUD) -->
+      <section id="page-musique" class="sub-page hidden space-y-6">
+        <div class="flex items-baseline justify-between gap-4 flex-wrap">
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Musique</h2>
-          <span class="text-xs font-medium text-zinc-400">Sélection DJ Sets &amp; Productions</span>
+          <span class="text-xs sm:text-sm text-zinc-400">DJ Sets &amp; Production</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Player SoundCloud 1 -->
+          <!-- Set 1 : Dark Club Energy / EBM -->
           <div class="rounded-[24px] bg-[#141417] border border-white/10 p-5 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#5B61EB] text-white">Set 01 • Warm-up &amp; Groove</span>
-              <a id="scLink1" href="https://soundcloud.com" target="_blank" rel="noopener noreferrer" class="text-xs text-zinc-300 hover:text-[#C8F938] font-medium">
-                Ouvrir sur SoundCloud ↗
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#5B61EB] text-white">DJ Set • Dark Club Energy / EBM</span>
+              <a href="https://soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm" target="_blank" rel="noopener noreferrer" class="text-xs text-zinc-300 hover:text-[#C8F938] font-medium shrink-0">
+                SoundCloud ↗
               </a>
             </div>
-            <!-- Remplace l'URL ci-dessous par le lien exact de ton 1er set SoundCloud -->
             <iframe
-              id="scEmbed1"
               width="100%"
               height="166"
               scrolling="no"
               frameborder="no"
               allow="autoplay"
               class="rounded-xl"
-              src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
+              src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
             ></iframe>
           </div>
 
-          <!-- Player SoundCloud 2 -->
+          <!-- Set 2 : Disco Noir & Indie Dance -->
           <div class="rounded-[24px] bg-[#141417] border border-white/10 p-5 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#5B61EB] text-white">Set 02 • Club &amp; Indie Dance</span>
-              <a id="scLink2" href="https://soundcloud.com" target="_blank" rel="noopener noreferrer" class="text-xs text-zinc-300 hover:text-[#C8F938] font-medium">
-                Ouvrir sur SoundCloud ↗
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#5B61EB] text-white">DJ Set • Disco Noir &amp; Indie Dance</span>
+              <a href="https://soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance" target="_blank" rel="noopener noreferrer" class="text-xs text-zinc-300 hover:text-[#C8F938] font-medium shrink-0">
+                SoundCloud ↗
               </a>
             </div>
-            <!-- Remplace l'URL ci-dessous par le lien exact de ton 2e set SoundCloud -->
             <iframe
-              id="scEmbed2"
               width="100%"
               height="166"
               scrolling="no"
               frameborder="no"
               allow="autoplay"
               class="rounded-xl"
-              src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
+              src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
+            ></iframe>
+          </div>
+
+          <!-- Compo / Remix : Too Many Nights (Nu Funk Remix) -->
+          <div class="md:col-span-2 rounded-[24px] bg-[#141417] border border-white/10 p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold uppercase bg-[#C8F938] text-black">Compo / Remix • Aliou ft. Dtweezer — Too Many Nights</span>
+              <a href="https://soundcloud.com/nathanthiam/aliou-ft-dtweezer-too-many-nights-nu-funk-remix" target="_blank" rel="noopener noreferrer" class="text-xs text-zinc-300 hover:text-[#C8F938] font-medium shrink-0">
+                SoundCloud ↗
+              </a>
+            </div>
+            <iframe
+              width="100%"
+              height="166"
+              scrolling="no"
+              frameborder="no"
+              allow="autoplay"
+              class="rounded-xl"
+              src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/aliou-ft-dtweezer-too-many-nights-nu-funk-remix&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
             ></iframe>
           </div>
         </div>
       </section>
 
-      <!-- =================================================================
-           SECTION "IL A JOUÉ LÀ-BAS" : LIEUX & SCÈNES RIDÉS
-      ================================================================== -->
-      <section id="section-lieux" class="space-y-6 scroll-mt-8">
+
+      <!-- 3. SOUS-PAGE BEEN THERE (LIEUX & SCÈNES) -->
+      <section id="page-beenthere" class="sub-page hidden space-y-6">
         <div class="flex items-baseline justify-between gap-4 flex-wrap">
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Il a joué là-bas</h2>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Been there</h2>
           <span class="text-xs sm:text-sm text-zinc-400">Clubs, festivals &amp; scènes</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div class="rounded-[20px] bg-[#141417] border border-white/10 p-5 space-y-2.5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="rounded-[22px] bg-[#141417] border border-white/10 p-6 space-y-3">
             <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-[#C8F938] text-black">Paris • Clubs &amp; Quais</span>
-            <p class="text-sm text-zinc-200 leading-relaxed">
+            <p class="text-sm sm:text-base text-zinc-200 leading-relaxed">
               La Communion / Debonair (Cité de la Mode) • Le Trabendo • Le Cargo • Club Haussmann • Folies Pigalle • Pop-up du Label • Papillon
             </p>
           </div>
 
-          <div class="rounded-[20px] bg-[#141417] border border-white/10 p-5 space-y-2.5">
+          <div class="rounded-[22px] bg-[#141417] border border-white/10 p-6 space-y-3">
             <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-[#5B61EB] text-white">Salles &amp; Festivals</span>
-            <p class="text-sm text-zinc-200 leading-relaxed">
+            <p class="text-sm sm:text-base text-zinc-200 leading-relaxed">
               L’Olympia • Le Bataclan • La Cigale • Solidays • Rock en Seine • Fête de l’Humanité • Printemps de Bourges • Nuits de Fourvière • Musilac • Cabourg Mon Amour • La 203 Festiv’
             </p>
           </div>
 
-          <div class="rounded-[20px] bg-[#141417] border border-white/10 p-5 space-y-2.5">
+          <div class="rounded-[22px] bg-[#141417] border border-white/10 p-6 space-y-3">
             <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-white text-black">International &amp; Résidences</span>
-            <p class="text-sm text-zinc-200 leading-relaxed">
+            <p class="text-sm sm:text-base text-zinc-200 leading-relaxed">
               Marseille • Montreux Jazz Festival • Les Nuits Botaniques (Bruxelles) • Stereo Covent Garden &amp; London Boat (Londres) • Zandari Festa · Musinsa Garage (Séoul)
             </p>
           </div>
         </div>
       </section>
 
-      <!-- =================================================================
-           SECTION PHOTOS : GALERIE AVEC BADGES & LIGHTBOX (Screen 5)
-      ================================================================== -->
-      <section id="section-photos" class="space-y-6 scroll-mt-8">
+
+      <!-- 4. SOUS-PAGE PHOTOS -->
+      <section id="page-photos" class="sub-page hidden space-y-6">
         <div class="flex items-center justify-between">
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Photos</h2>
-          <button onclick="openLightbox(0)" class="text-sm text-zinc-300 hover:text-white inline-flex items-center gap-1.5 transition cursor-pointer">
-            <span>Ouvrir la galerie</span>
+          <button type="button" onclick="openLightbox(0)" class="text-sm text-zinc-300 hover:text-white inline-flex items-center gap-1.5 transition cursor-pointer">
+            <span>Ouvrir en plein écran</span>
             <span>›</span>
           </button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          
-          <!-- Photo 1 : Presse -->
           <div onclick="openLightbox(0)" class="group relative aspect-[3/4] rounded-[24px] overflow-hidden bg-[#141417] border border-white/10 cursor-pointer">
             <img src="photo%20d'accueil%20pres.jpg" alt="Portrait Presse" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" />
             <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-end justify-between">
@@ -494,7 +534,6 @@
             </div>
           </div>
 
-          <!-- Photo 2 : Olympia -->
           <div onclick="openLightbox(1)" class="group relative aspect-[3/4] rounded-[24px] overflow-hidden bg-[#141417] border border-white/10 cursor-pointer">
             <img src="OLYMPIA.PNG" alt="L'Olympia" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" />
             <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-end justify-between">
@@ -506,7 +545,6 @@
             </div>
           </div>
 
-          <!-- Photo 3 : Shukran Stereo -->
           <div onclick="openLightbox(2)" class="group relative aspect-[3/4] rounded-[24px] overflow-hidden bg-[#141417] border border-white/10 cursor-pointer">
             <img src="SHUKRAN%20STEREO.jpg" alt="Shukran Stereo" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" />
             <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-end justify-between">
@@ -518,7 +556,6 @@
             </div>
           </div>
 
-          <!-- Photo 4 : Studio Twinsmatic -->
           <div onclick="openLightbox(3)" class="group relative aspect-[3/4] rounded-[24px] overflow-hidden bg-[#141417] border border-white/10 cursor-pointer">
             <img src="in%20the%20studio%20twinsmatic.jpeg" alt="En studio avec Twinsmatic" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" />
             <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-end justify-between">
@@ -530,7 +567,6 @@
             </div>
           </div>
 
-          <!-- Photo 5 : Fête de l'Huma (convertir FETE DE L'HUMA.heic en FETE-DE-L-HUMA.jpg) -->
           <div onclick="openLightbox(4)" class="group relative aspect-[3/4] rounded-[24px] overflow-hidden bg-[#141417] border border-white/10 cursor-pointer">
             <img
               src="FETE-DE-L-HUMA.jpg"
@@ -546,41 +582,87 @@
               <span class="px-2.5 py-1 rounded-full bg-black/70 border border-white/20 text-[11px] font-medium">05 / 05</span>
             </div>
           </div>
-
         </div>
       </section>
 
     </div>
   </div>
 
+
   <!-- LIGHTBOX PLEIN ÉCRAN POUR LES PHOTOS -->
   <div id="photoLightbox" class="hidden fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4">
-    <button onclick="closeLightbox()" aria-label="Fermer" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg cursor-pointer">✕</button>
-    <button onclick="stepLightbox(-1)" aria-label="Précédente" class="absolute left-4 sm:left-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xl cursor-pointer">‹</button>
+    <button type="button" onclick="closeLightbox()" aria-label="Fermer" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg cursor-pointer">✕</button>
+    <button type="button" onclick="stepLightbox(-1)" aria-label="Précédente" class="absolute left-4 sm:left-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xl cursor-pointer">‹</button>
     <div class="max-w-3xl max-h-[85vh] flex flex-col items-center gap-3">
       <img id="lightboxImg" src="" alt="" class="max-h-[75vh] w-auto rounded-2xl object-contain" />
       <p id="lightboxLabel" class="text-sm font-semibold text-white"></p>
     </div>
-    <button onclick="stepLightbox(1)" aria-label="Suivante" class="absolute right-4 sm:right-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xl cursor-pointer">›</button>
+    <button type="button" onclick="stepLightbox(1)" aria-label="Suivante" class="absolute right-4 sm:right-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xl cursor-pointer">›</button>
   </div>
 
   <script>
-    // Navigation Page 1 <-> Page 2 ("Voir le profil")
+    // Page 1 -> Page 2
     function openProfile() {
       document.getElementById('landingView').classList.add('hidden');
+      document.getElementById('subPageContainer').classList.add('hidden');
       document.getElementById('profileView').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const heroVid = document.getElementById('heroSbxVideo');
+      if (heroVid) {
+        heroVid.play().catch(() => {});
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
+    // Page 2 -> Page 1
     function backToLanding() {
       const heroVid = document.getElementById('heroSbxVideo');
       if (heroVid) heroVid.pause();
       document.getElementById('profileView').classList.add('hidden');
+      document.getElementById('subPageContainer').classList.add('hidden');
       document.getElementById('landingView').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    // Déployer / replier la bio complète (bouton + vert lime)
+    // Sous-page -> Page 2 (Profil)
+    function backToProfile() {
+      const galleryVid = document.getElementById('mainGalleryPlayer');
+      if (galleryVid) galleryVid.pause();
+      document.getElementById('subPageContainer').classList.add('hidden');
+      document.getElementById('profileView').classList.remove('hidden');
+      const heroVid = document.getElementById('heroSbxVideo');
+      if (heroVid) {
+        heroVid.play().catch(() => {});
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // Ouvrir une seule page catégorie dédiée (rien en dessous)
+    function openSubPage(pageKey) {
+      const heroVid = document.getElementById('heroSbxVideo');
+      if (heroVid) heroVid.pause();
+
+      document.getElementById('landingView').classList.add('hidden');
+      document.getElementById('profileView').classList.add('hidden');
+      document.getElementById('subPageContainer').classList.remove('hidden');
+
+      document.querySelectorAll('.sub-page').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById('page-' + pageKey);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.sub-tab').forEach(btn => {
+        if (btn.dataset.tab === pageKey) {
+          btn.classList.remove('text-zinc-400');
+          btn.classList.add('text-[#C8F938]');
+        } else {
+          btn.classList.remove('text-[#C8F938]');
+          btn.classList.add('text-zinc-400');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // Déployer / replier la bio complète
     function toggleBioExpand() {
       const bio = document.getElementById('fullBioText');
       const icon = document.getElementById('bioPlusIcon');
@@ -597,7 +679,7 @@
       }
     }
 
-    // Sélection d'une vidéo dans la section Vidéos (Screen 4)
+    // Sélection d'une vidéo dans la sous-page Vidéos
     function selectVideo(btn, src, caption, tag) {
       document.querySelectorAll('.video-card').forEach(card => {
         card.classList.remove('bg-[#C8F938]', 'text-black');
@@ -617,7 +699,7 @@
       document.getElementById('mainGalleryTag').textContent = tag;
     }
 
-    // Galerie Photos Lightbox
+    // Lightbox Photos
     const galleryPhotos = [
       { src: "photo%20d'accueil%20pres.jpg", label: "Portrait officiel — Presse" },
       { src: "OLYMPIA.PNG", label: "L’Olympia — Paris" },
@@ -650,3 +732,9 @@
   </script>
 </body>
 </html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("index.html generated successfully")
