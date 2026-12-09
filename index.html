@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALIOU — DJ & Producer • Marseille | EPK</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        surface: '#0B0B0D',
+                        cardDark: '#141418',
+                        crimson: '#E11D48',
+                        crimsonBright: '#FF2A55',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #070709;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        .mavel-hero-gradient {
+            background: radial-gradient(110% 110% at 85% 20%, #2A1218 0%, #161418 48%, #0E0E11 100%);
+        }
+
+        .bento-card {
+            background: linear-gradient(145deg, #16161B 0%, #0F0F13 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+        }
+
+        .bento-card:hover {
+            border-color: rgba(225, 29, 72, 0.55);
+        }
+
+        @keyframes eqPulse {
+            0%, 100% { transform: scaleY(0.25); }
+            50% { transform: scaleY(1); }
+        }
+
+        .eq-bar {
+            transform-origin: bottom;
+            transition: transform 0.2s ease;
+        }
+
+        .playing .eq-bar {
+            animation: eqPulse 0.7s ease-in-out infinite;
+        }
+
+        .editable-active [contenteditable="true"] {
+            outline: 1px dashed rgba(255, 42, 85, 0.75);
+            outline-offset: 4px;
+            border-radius: 6px;
+            cursor: text;
+        }
+
+        /* Bandeaux défilants */
+        .marquee-wrap {
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 30s linear infinite;
+        }
+
+        .marquee-track--slow {
+            animation-duration: 40s;
+        }
+
+        .marquee-wrap:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        .marquee-group {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: 10px 12px;
+            white-space: nowrap;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .filter-btn.is-active {
+            background-color: #E11D48;
+            color: #FFFFFF;
+            border-color: #E11D48;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#E11D48] selection:text-white min-h-screen flex flex-col justify-between">
+
+    <!-- Barre utilitaire discrète -->
+    <header class="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-2 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 text-xs text-zinc-300">
+            <span class="inline-block w-2 h-2 rounded-full bg-[#FF2A55] animate-pulse"></span>
+            <span>Dispo booking • Marseille &amp; tournées</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button id="toggleEditBtn" onclick="toggleEditMode()" class="text-xs font-medium px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-white border border-white/15 transition flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-[#FF2A55]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                </svg>
+                <span id="editBtnLabel">Mode test / éditer</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- BANDEAU DÉFILANT DES LIEUX & SCÈNES -->
+    <div class="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-2">
+        <div class="marquee-wrap rounded-full bg-[#E11D48] text-white border border-[#FF2A55]/40">
+            <div class="marquee-track">
+                <div class="marquee-group">
+                    <span>Fête de l’Humanité</span><span>•</span>
+                    <span>L’Olympia</span><span>•</span>
+                    <span>Solidays</span><span>•</span>
+                    <span>Rock en Seine</span><span>•</span>
+                    <span>La Cigale</span><span>•</span>
+                    <span>Le Bataclan</span><span>•</span>
+                    <span>Le Trabendo</span><span>•</span>
+                    <span>La Communion / Debonair</span><span>•</span>
+                    <span>Le Cargo</span><span>•</span>
+                    <span>Club Haussmann</span><span>•</span>
+                    <span>Pop-up du Label</span><span>•</span>
+                    <span>Folies Pigalle</span><span>•</span>
+                    <span>La 203 Festiv’</span><span>•</span>
+                    <span>Printemps de Bourges</span><span>•</span>
+                    <span>Montreux Jazz Festival</span><span>•</span>
+                    <span>Nuits de Fourvière</span><span>•</span>
+                    <span>Musilac</span><span>•</span>
+                    <span>Cabourg Mon Amour</span><span>•</span>
+                    <span>Nuits Botaniques</span><span>•</span>
+                    <span>Stereo Covent Garden (Londres)</span><span>•</span>
+                    <span>Zandari Festa · Musinsa Garage (Séoul)</span><span>•</span>
+                </div>
+                <div class="marquee-group" aria-hidden="true">
+                    <span>Fête de l’Humanité</span><span>•</span>
+                    <span>L’Olympia</span><span>•</span>
+                    <span>Solidays</span><span>•</span>
+                    <span>Rock en Seine</span><span>•</span>
+                    <span>La Cigale</span><span>•</span>
+                    <span>Le Bataclan</span><span>•</span>
+                    <span>Le Trabendo</span><span>•</span>
+                    <span>La Communion / Debonair</span><span>•</span>
+                    <span>Le Cargo</span><span>•</span>
+                    <span>Club Haussmann</span><span>•</span>
+                    <span>Pop-up du Label</span><span>•</span>
+                    <span>Folies Pigalle</span><span>•</span>
+                    <span>La 203 Festiv’</span><span>•</span>
+                    <span>Printemps de Bourges</span><span>•</span>
+                    <span>Montreux Jazz Festival</span><span>•</span>
+                    <span>Nuits de Fourvière</span><span>•</span>
+                    <span>Musilac</span><span>•</span>
+                    <span>Cabourg Mon Amour</span><span>•</span>
+                    <span>Nuits Botaniques</span><span>•</span>
+                    <span>Stereo Covent Garden (Londres)</span><span>•</span>
+                    <span>Zandari Festa · Musinsa Garage (Séoul)</span><span>•</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main id="epkContainer" class="w-full max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-6">
+
+        <!-- 1. CARTE HÉROS PRINCIPALE -->
+        <section class="mavel-hero-gradient rounded-[28px] sm:rounded-[34px] p-6 sm:p-10 md:p-12 border border-white/10 shadow-2xl relative overflow-hidden">
+            <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#E11D48]/15 blur-3xl"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-center">
+                <div class="md:col-span-7 flex flex-col justify-between space-y-6 order-2 md:order-1">
+                    <div class="space-y-3">
+                        <p id="artistRole" contenteditable="false" class="text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[#FF2A55]">
+                            DJ • AUTEUR • COMPOSITEUR
+                        </p>
+
+                        <h1 id="artistName" contenteditable="false" class="font-display text-4xl sm:text-6xl md:text-[64px] font-extrabold tracking-tight text-white leading-[1.02]">
+                            ALIOU
+                        </h1>
+
+                        <div class="flex items-center gap-2 text-zinc-200 text-sm sm:text-base pt-1">
+                            <svg class="w-4 h-4 text-[#FF2A55] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            <span id="artistLocation" contenteditable="false">Marseille, France</span>
+                        </div>
+                    </div>
+
+                    <div id="genreTags" class="flex flex-wrap gap-2 pt-1">
+                        <span contenteditable="false" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#E11D48] text-white border border-[#FF2A55]/60">
+                            DJ Set
+                        </span>
+                        <span contenteditable="false" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/[0.07] text-white border border-white/20">
+                            Synthés séquencés
+                        </span>
+                        <span contenteditable="false" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/[0.07] text-white border border-white/20">
+                            Percussions vivantes
+                        </span>
+                        <span contenteditable="false" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/[0.07] text-white border border-white/20">
+                            Remixes &amp; Inédits
+                        </span>
+                    </div>
+
+                    <div class="pt-3 flex flex-wrap items-center gap-3">
+                        <a href="#press-video" class="inline-flex items-center gap-2.5 bg-white hover:bg-zinc-200 active:scale-[0.98] text-black font-semibold text-sm sm:text-base px-6 py-3.5 rounded-full shadow-lg shadow-black/30 transition">
+                            <span>Voir le press</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 17L17 7M17 7H8M17 7v9" />
+                            </svg>
+                        </a>
+
+                        <a href="https://soundcloud.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#E11D48] hover:bg-[#FF2A55] text-white font-semibold text-sm sm:text-base px-5 py-3.5 rounded-full transition">
+                            <span>SoundCloud</span>
+                        </a>
+
+                        <a href="#contact" class="inline-flex items-center gap-2 bg-white/[0.07] hover:bg-white/[0.14] text-white font-medium text-sm sm:text-base px-5 py-3.5 rounded-full border border-white/20 transition">
+                            <span>Contact direct</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Colonne Droite : photo d'accueil presse -->
+                <div class="md:col-span-5 flex justify-center md:justify-end order-1 md:order-2">
+                    <div class="relative group w-full max-w-[300px] sm:max-w-[330px] aspect-[4/5] rounded-[24px] overflow-hidden shadow-2xl shadow-black/60 border border-white/15 bg-zinc-900">
+                        <img
+                            id="artistPhoto"
+                            src="photo%20d'accueil%20pres.jpg"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x750/141418/FFFFFF?text=ALIOU+PRESS';"
+                            alt="Photo d'accueil presse — ALIOU"
+                            class="w-full h-full object-cover object-center transition duration-500 group-hover:scale-[1.03]"
+                        >
+                        <label id="photoUploadLabel" class="hidden absolute inset-0 bg-black/70 flex flex-col items-center justify-center text-center p-4 cursor-pointer text-white text-xs font-medium gap-2">
+                            <svg class="w-7 h-7 text-[#FF2A55]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            <span>Cliquer pour importer une photo</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="previewLocalPhoto(event)">
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. BIO VERROUILLÉE + REPÈRES -->
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-5">
+            <div class="md:col-span-8 bento-card rounded-[26px] p-6 sm:p-8 flex flex-col justify-between space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-zinc-300">Bio Officielle</span>
+                    <span class="text-xs px-2.5 py-1 rounded-full bg-[#E11D48]/20 text-white border border-[#E11D48]/50 font-medium">Marseille / Paris</span>
+                </div>
+                <p id="artistBio" contenteditable="false" class="text-white text-base sm:text-lg leading-relaxed font-normal">
+                    Auteur et compositeur, Aliou prolonge sur la piste son amour de l’écriture : un jeu d’assemblage bien à lui, aux gimmicks accrocheurs et élans plus intimes. Binôme sur le projet de sa sœur Marguerite Thiam pendant deux ans de tournée, il s’est aussi nourri de collaborations studio très variées, de Twinsmatic à Feu! Chatterton. Il retient de ses rencontres un certain goût pour le grand écart : synthés séquencés et percussions vivantes se croisent dans ses sets, au fil d’une sélection riche de trouvailles et remixes. Avec, souvent bien sûr, une de ses compositions, bouclée le matin même... &lt;3
+                </p>
+            </div>
+
+            <div class="md:col-span-4 bento-card rounded-[26px] p-6 sm:p-8 flex flex-col justify-between space-y-4">
+                <span class="text-xs font-semibold uppercase tracking-widest text-zinc-300">Repères &amp; Formats</span>
+                <ul class="space-y-2.5 text-sm text-white">
+                    <li class="flex items-center gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-[#FF2A55]"></span>
+                        <span contenteditable="false">2 ans de tournée avec Marguerite Thiam</span>
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-[#FF2A55]"></span>
+                        <span contenteditable="false">Clubs, festivals, radios &amp; formats hybrides</span>
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-[#FF2A55]"></span>
+                        <span contenteditable="false">Trouvailles, remixes &amp; compos du matin</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 3. VIDÉO PRESS PRINCIPALE (SBX RADIO 16/9 LEGER.MOV) -->
+        <section id="press-video" class="bento-card rounded-[28px] p-6 sm:p-8 space-y-4">
+            <div class="flex items-center justify-between gap-3 flex-wrap">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#FF2A55]">Press Vidéo</span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">SBX Radio — Session 16:9</h2>
+                </div>
+                <span class="text-xs px-3 py-1 rounded-full bg-white/10 text-white border border-white/15">SBX RADIO 16/9 leger.mov</span>
+            </div>
+
+            <div class="rounded-[20px] overflow-hidden border border-white/10 bg-black">
+                <video controls playsinline preload="metadata" poster="photo%20d'accueil%20pres.jpg" class="w-full max-h-[540px] object-cover">
+                    <source src="SBX%20RADIO%2016/9%20leger.mov" type="video/quicktime">
+                    <source src="SBX%20RADIO%2016/9%20leger.mov" type="video/mp4">
+                </video>
+            </div>
+        </section>
+
+        <!-- 4. GALERIE MÉDIA AVEC BANDEAU DÉFILANT & LÉGENDES -->
+        <section id="galerie" class="space-y-4">
+            <div class="flex items-center justify-between gap-3 flex-wrap px-1">
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-[#FF2A55]">Galerie Live &amp; Studio</h2>
+                    <p class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">Images &amp; extraits vidéo</p>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="filterGallery('all', this)" class="filter-btn is-active text-xs font-semibold px-3.5 py-1.5 rounded-full border border-white/20 text-white transition">Tout</button>
+                    <button onclick="filterGallery('photo', this)" class="filter-btn text-xs font-semibold px-3.5 py-1.5 rounded-full border border-white/20 text-white hover:border-[#FF2A55] transition">Photos</button>
+                    <button onclick="filterGallery('video', this)" class="filter-btn text-xs font-semibold px-3.5 py-1.5 rounded-full border border-white/20 text-white hover:border-[#FF2A55] transition">Vidéos</button>
+                </div>
+            </div>
+
+            <!-- Bandeau défilant galerie -->
+            <div class="marquee-wrap rounded-full bg-[#141418] text-white border border-white/15">
+                <div class="marquee-track marquee-track--slow">
+                    <div class="marquee-group">
+                        <span class="text-[#FF2A55]">Fête de l’Huma</span><span>/</span>
+                        <span>L’Olympia</span><span>/</span>
+                        <span class="text-[#FF2A55]">Solidays</span><span>/</span>
+                        <span>La 203</span><span>/</span>
+                        <span class="text-[#FF2A55]">London Boa</span><span>/</span>
+                        <span>Shukran Stereo</span><span>/</span>
+                        <span class="text-[#FF2A55]">Studio Twinsmatic</span><span>/</span>
+                        <span>SBX Radio</span><span>/</span>
+                    </div>
+                    <div class="marquee-group" aria-hidden="true">
+                        <span class="text-[#FF2A55]">Fête de l’Huma</span><span>/</span>
+                        <span>L’Olympia</span><span>/</span>
+                        <span class="text-[#FF2A55]">Solidays</span><span>/</span>
+                        <span>La 203</span><span>/</span>
+                        <span class="text-[#FF2A55]">London Boa</span><span>/</span>
+                        <span>Shukran Stereo</span><span>/</span>
+                        <span class="text-[#FF2A55]">Studio Twinsmatic</span><span>/</span>
+                        <span>SBX Radio</span><span>/</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+                <!-- Fête de l'Huma (à convertir de FETE DE L'HUMA.heic en FETE-DE-L-HUMA.jpg) -->
+                <article data-media="photo" class="bento-card rounded-[24px] overflow-hidden flex flex-col">
+                    <div class="aspect-[4/3] bg-black overflow-hidden">
+                        <img src="FETE-DE-L-HUMA.jpg" alt="Fête de l’Huma" onerror="this.onerror=null;this.src='https://placehold.co/600x450/141418/FFFFFF?text=FETE+DE+L%27HUMA';" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4 space-y-1">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#FF2A55]">Festival</span>
+                        <h3 class="font-display font-bold text-white text-base">Fête de l’Huma</h3>
+                        <p class="text-xs text-zinc-300">Live &amp; scène festival (convertir .heic → .jpg)</p>
+                    </div>
+                </article>
+
+                <!-- Olympia -->
+                <article data-media="photo" class="bento-card rounded-[24px] overflow-hidden flex flex-col">
+                    <div class="aspect-[4/3] bg-black overflow-hidden">
+                        <img src="OLYMPIA.PNG" alt="L’Olympia" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4 space-y-1">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#FF2A55]">Salle • Paris</span>
+                        <h3 class="font-display font-bold text-white text-base">L’Olympia</h3>
+                        <p class="text-xs text-zinc-300">Scène mythique parisienne</p>
+                    </div>
+                </article>
+
+                <!-- Shukran Stereo -->
+                <article data-media="photo" class="bento-card rounded-[24px] overflow-hidden flex flex-col">
+                    <div class="aspect-[4/3] bg-black overflow-hidden">
+                        <img src="SHUKRAN%20STEREO.jpg" alt="Shukran Stereo" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4 space-y-1">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#FF2A55]">Club &amp; Concept</span>
+                        <h3 class="font-display font-bold text-white text-base">Shukran Stereo</h3>
+                        <p class="text-xs text-zinc-300">Sélection &amp; soirée</p>
+                    </div>
+                </article>
+
+                <!-- Studio Twinsmatic -->
+                <article data-media="photo" class="bento-card rounded-[24px] overflow-hidden flex flex-col">
+                    <div class="aspect-[4/3] bg-black overflow-hidden">
+                        <img src="in%20the%20studio%20twinsmatic.jpeg" alt="In the studio Twinsmatic" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4 space-y-1">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#FF2A55]">Studio</span>
+                        <h3 class="font-display font-bold text-white text-base">In the studio — Twinsmatic</h3>
+                        <p class="text-xs text-zinc-300">Sessions &amp; écriture</p>
+                    </div>
+                </article>
+
+                <!-- La 203 -->
+                <article data-media="video" class="bento-card rounded-[24px] overflow-hidden flex flex-col">
+                    <div class="aspect-[4/3] bg-black overflow-hidden">
+                        <video controls playsinline preload="metadata" class="w-full h-full object-cover">
+                            <source src="LA%20203%2016/9.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="p-4 space-y-1">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#FF2A55]">Festival • 16:9</span>
+                        <h3 class="font-display font-bold text-white text-base">La 203 Festiv’</h3>
+                        <p class="text-xs text-zinc-300">Extrait vidéo</p>
+                    </div>
+                </article>
+
+                <!-- London Boa -->
+                <article data-media="video" class="bento-card rounded-[24px] overflow-hidden flex flex-col">
+                    <div class="aspect-[4/3] bg-black overflow-hidden">
+                        <video controls playsinline preload="metadata" class="w-full h-full object-cover">
+                            <source src="LONDON%20BOA...6/9%20leger.mov" type="video/quicktime">
+                            <source src="LONDON%20BOA...6/9%20leger.mov" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="p-4 space-y-1">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#FF2A55]">Londres</span>
+                        <h3 class="font-display font-bold text-white text-base">London Boa</h3>
+                        <p class="text-xs text-zinc-300">Extrait vidéo</p>
+                    </div>
+                </article>
+
+                <!-- Solidays 9/16 -->
+                <article data-media="video" class="bento-card rounded-[24px] overflow-hidden flex flex-col">
+                    <div class="aspect-[4/3] bg-black overflow-hidden">
+                        <video controls playsinline preload="metadata" class="w-full h-full object-cover">
+                            <source src="SOLIDAYS%209/16%20leger.mov" type="video/quicktime">
+                            <source src="SOLIDAYS%209/16%20leger.mov" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="p-4 space-y-1">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#FF2A55]">Festival • 9:16</span>
+                        <h3 class="font-display font-bold text-white text-base">Solidays</h3>
+                        <p class="text-xs text-zinc-300">Format vertical</p>
+                    </div>
+                </article>
+
+                <!-- Solidays Part 2 -->
+                <article data-media="video" class="bento-card rounded-[24px] overflow-hidden flex flex-col">
+                    <div class="aspect-[4/3] bg-black overflow-hidden">
+                        <video controls playsinline preload="metadata" class="w-full h-full object-cover">
+                            <source src="SOLIDAYS%20PART%202%20leger.mov" type="video/quicktime">
+                            <source src="SOLIDAYS%20PART%202%20leger.mov" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="p-4 space-y-1">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#FF2A55]">Festival</span>
+                        <h3 class="font-display font-bold text-white text-base">Solidays — Part 2</h3>
+                        <p class="text-xs text-zinc-300">Extrait live / platines</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 5. DEUX MIXES D'ÉCOUTE RAPIDE (ROUGE & BLANC) -->
+        <section id="mixes" class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+                <h2 class="text-xs font-semibold uppercase tracking-widest text-zinc-300">Sélection Audio — 2 ambiances</h2>
+                <span class="text-xs text-zinc-400">Aperçu interactif ou SoundCloud</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div id="card-mix-1" class="bento-card rounded-[26px] p-6 flex flex-col justify-between space-y-5">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="space-y-1">
+                            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-white bg-[#E11D48] px-2.5 py-0.5 rounded-full">
+                                Warm-up / Apéro / Groove
+                            </span>
+                            <h3 contenteditable="false" class="font-display text-xl font-bold text-white pt-1">
+                                Soleil, Groove &amp; Disco-House
+                            </h3>
+                            <p contenteditable="false" class="text-xs sm:text-sm text-zinc-300">
+                                Montée en température progressive, trouvailles et chaleur.
+                            </p>
+                        </div>
+
+                        <button onclick="togglePreviewAudio(1)" aria-label="Écouter aperçu Mix 1" class="w-12 h-12 rounded-full bg-white hover:bg-[#E11D48] hover:text-white text-black flex items-center justify-center shrink-0 shadow-md transition active:scale-95">
+                            <svg id="icon-play-1" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            <svg id="icon-pause-1" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                        </button>
+                    </div>
+
+                    <div class="flex items-end gap-1 h-8 px-1" id="wave-1"></div>
+
+                    <div class="flex items-center justify-between pt-2 border-t border-white/10 text-xs">
+                        <span class="text-zinc-300">Durée du set : 58 min</span>
+                        <a href="https://soundcloud.com" target="_blank" rel="noopener noreferrer" class="text-white hover:text-[#FF2A55] font-semibold inline-flex items-center gap-1 transition">
+                            <span>SoundCloud</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H8M17 7v9" /></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div id="card-mix-2" class="bento-card rounded-[26px] p-6 flex flex-col justify-between space-y-5">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="space-y-1">
+                            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-white bg-[#E11D48] px-2.5 py-0.5 rounded-full">
+                                Club / Peak-Time
+                            </span>
+                            <h3 contenteditable="false" class="font-display text-xl font-bold text-white pt-1">
+                                Synthés, Percussions &amp; Remixes
+                            </h3>
+                            <p contenteditable="false" class="text-xs sm:text-sm text-zinc-300">
+                                Grand écart club, édits et compositions bouclées le matin même.
+                            </p>
+                        </div>
+
+                        <button onclick="togglePreviewAudio(2)" aria-label="Écouter aperçu Mix 2" class="w-12 h-12 rounded-full bg-white hover:bg-[#E11D48] hover:text-white text-black flex items-center justify-center shrink-0 shadow-md transition active:scale-95">
+                            <svg id="icon-play-2" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            <svg id="icon-pause-2" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                        </button>
+                    </div>
+
+                    <div class="flex items-end gap-1 h-8 px-1" id="wave-2"></div>
+
+                    <div class="flex items-center justify-between pt-2 border-t border-white/10 text-xs">
+                        <span class="text-zinc-300">Durée du set : 62 min</span>
+                        <a href="https://soundcloud.com" target="_blank" rel="noopener noreferrer" class="text-white hover:text-[#FF2A55] font-semibold inline-flex items-center gap-1 transition">
+                            <span>SoundCloud</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H8M17 7v9" /></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CONTACT DIRECT -->
+        <section id="contact" class="bento-card rounded-[28px] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-l-4 border-l-[#E11D48]">
+            <div class="space-y-2 max-w-xl">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#FF2A55]">Booking &amp; Dispos</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+                    Disponible pour clubs, festivals, résidences &amp; événements.
+                </h2>
+                <p id="bookingDetails" contenteditable="false" class="text-sm text-zinc-300">
+                    Basé à Marseille • Autonome sur régie Pioneer / Serato • Facturation ou cachet GUSO possible.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
+                <a href="https://www.instagram.com/nathanthiam/" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#E11D48] hover:bg-[#FF2A55] text-white font-semibold text-sm transition">
+                    <span>Instagram</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H8M17 7v9" /></svg>
+                </a>
+
+                <button onclick="copyContactEmail()" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white text-black hover:bg-zinc-200 font-semibold text-sm transition">
+                    <svg class="w-4 h-4 text-[#E11D48]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
+                    <span id="emailBtnText">Copier l'email</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-400">
+        <span>© 2026 ALIOU — Marseille</span>
+        <span>EPK DJ &amp; Auteur-Compositeur</span>
+    </footer>
+
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-[#141418] text-white border border-[#E11D48]/60 px-4 py-3 rounded-2xl shadow-2xl text-sm flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-[#FF2A55]"></span>
+        <span id="toastMessage">Action effectuée</span>
+    </div>
+
+    <script>
+        function buildWaveforms() {
+            const heights1 = [35, 55, 40, 75, 60, 85, 50, 90, 65, 45, 70, 95, 60, 50, 80, 65, 40, 75, 85, 55, 45, 70, 60, 40];
+            const heights2 = [50, 85, 95, 60, 90, 100, 75, 65, 95, 85, 55, 90, 100, 70, 80, 95, 65, 85, 75, 90, 60, 80, 50, 65];
+
+            [1, 2].forEach((idx) => {
+                const container = document.getElementById(`wave-${idx}`);
+                const profile = idx === 1 ? heights1 : heights2;
+                container.innerHTML = '';
+                profile.forEach((h, i) => {
+                    const bar = document.createElement('div');
+                    bar.className = 'eq-bar flex-1 rounded-full bg-white/25';
+                    bar.style.height = `${h}%`;
+                    bar.style.animationDelay = `${(i % 6) * 0.11}s`;
+                    container.appendChild(bar);
+                });
+            });
+        }
+
+        function filterGallery(type, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            document.querySelectorAll('[data-media]').forEach(card => {
+                card.style.display = (type === 'all' || card.dataset.media === type) ? '' : 'none';
+            });
+        }
+
+        let activeMix = null;
+        let synthLoop = null;
+        let synth = null;
+
+        async function togglePreviewAudio(mixId) {
+            try {
+                await Tone.start();
+                if (activeMix === mixId) {
+                    stopAudioPreview();
+                    return;
+                }
+                stopAudioPreview();
+                activeMix = mixId;
+
+                document.getElementById(`card-mix-${mixId}`).classList.add('playing');
+                document.getElementById(`icon-play-${mixId}`).classList.add('hidden');
+                document.getElementById(`icon-pause-${mixId}`).classList.remove('hidden');
+
+                const bars = document.querySelectorAll(`#wave-${mixId} .eq-bar`);
+                bars.forEach(b => {
+                    b.classList.remove('bg-white/25');
+                    b.classList.add('bg-[#FF2A55]');
+                });
+
+                synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: mixId === 1 ? 'sine' : 'triangle' },
+                    envelope: { attack: 0.05, decay: 0.2, sustain: 0.2, release: 0.6 }
+                }).toDestination();
+                synth.volume.value = -14;
+
+                const chords = mixId === 1
+                    ? [['F3', 'A3', 'C4', 'E4'], ['D3', 'F3', 'A3', 'C4'], ['G3', 'B3', 'D4', 'F4'], ['C3', 'E3', 'G3', 'B3']]
+                    : [['A2', 'E3', 'A3', 'C4'], ['F2', 'C3', 'F3', 'A3'], ['G2', 'D3', 'G3', 'B3'], ['E2', 'B2', 'E3', 'G3']];
+
+                let step = 0;
+                Tone.Transport.bpm.value = mixId === 1 ? 116 : 126;
+
+                synthLoop = new Tone.Loop((time) => {
+                    synth.triggerAttackRelease(chords[step % chords.length], '8n', time);
+                    step++;
+                }, '2n').start(0);
+
+                Tone.Transport.start();
+                showToast(mixId === 1 ? 'Aperçu Mix 1 (Warm-up Groove)' : 'Aperçu Mix 2 (Club / Synthés)');
+            } catch (err) {
+                console.error('Erreur lecture aperçu :', err);
+            }
+        }
+
+        function stopAudioPreview() {
+            if (synthLoop) {
+                synthLoop.stop();
+                synthLoop.dispose();
+                synthLoop = null;
+            }
+            if (synth) {
+                synth.dispose();
+                synth = null;
+            }
+            Tone.Transport.stop();
+
+            [1, 2].forEach((id) => {
+                document.getElementById(`card-mix-${id}`).classList.remove('playing');
+                document.getElementById(`icon-play-${id}`).classList.remove('hidden');
+                document.getElementById(`icon-pause-${id}`).classList.add('hidden');
+                const bars = document.querySelectorAll(`#wave-${id} .eq-bar`);
+                bars.forEach(b => {
+                    b.classList.remove('bg-[#FF2A55]');
+                    b.classList.add('bg-white/25');
+                });
+            });
+            activeMix = null;
+        }
+
+        let isEditing = false;
+        function toggleEditMode() {
+            isEditing = !isEditing;
+            const container = document.getElementById('epkContainer');
+            const editables = container.querySelectorAll('[contenteditable]');
+            const photoOverlay = document.getElementById('photoUploadLabel');
+            const btnLabel = document.getElementById('editBtnLabel');
+
+            editables.forEach(el => {
+                el.setAttribute('contenteditable', isEditing ? 'true' : 'false');
+            });
+
+            if (isEditing) {
+                container.classList.add('editable-active');
+                photoOverlay.classList.remove('hidden');
+                btnLabel.textContent = 'Terminer l’édition';
+                showToast('Clique sur un texte ou sur la photo pour modifier');
+            } else {
+                container.classList.remove('editable-active');
+                photoOverlay.classList.add('hidden');
+                btnLabel.textContent = 'Mode test / éditer';
+                showToast('Modifications appliquées en prévisualisation');
+            }
+        }
+
+        function previewLocalPhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('artistPhoto').src = e.target.result;
+                showToast('Photo mise à jour !');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function copyContactEmail() {
+            const email = 'booking@aliou-dj.fr';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email).catch(() => {});
+            }
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            document.getElementById('emailBtnText').textContent = 'Email copié !';
+            showToast(`Adresse copiée : ${email}`);
+            setTimeout(() => {
+                document.getElementById('emailBtnText').textContent = "Copier l'email";
+            }, 2500);
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        window.onload = function() {
+            buildWaveforms();
+        };
+    </script>
+</body>
+</html>
