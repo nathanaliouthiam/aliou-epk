@@ -989,37 +989,42 @@
     }
 
     /* =====================================================================
-       PHOTOS : CENTRE NET + LATÉRALES FLOUTÉES + VIGNETTES
+       PHOTOS : CARROUSEL FLUIDE APPLE-STYLE (TAILLE COMPACTE)
     ====================================================================== */
     .lens-photos-stage {
       position: relative;
       width: 100%;
-      height: 590px;
+      height: 420px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      border-radius: 28px;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.75) 8%, #000 22%, #000 78%, rgba(0, 0, 0, 0.75) 92%, transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.75) 8%, #000 22%, #000 78%, rgba(0, 0, 0, 0.75) 92%, transparent 100%);
+      border-radius: 24px;
+      background: #F7F8FA;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 10%, #000 24%, #000 76%, rgba(0, 0, 0, 0.85) 90%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 10%, #000 24%, #000 76%, rgba(0, 0, 0, 0.85) 90%, transparent 100%);
     }
 
     .lens-slide {
       position: absolute;
       top: 50%;
       left: 50%;
-      border-radius: 24px;
+      width: min(360px, 34vw);
+      height: 380px;
+      border-radius: 20px;
       overflow: hidden;
       background: #141519;
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.16);
-      transform: translate(-50%, -50%) scale(0.88);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.14);
+      transform: translate(-50%, -50%) scale(0.84);
       opacity: 0;
-      filter: brightness(0.82);
+      filter: blur(2px) brightness(0.82);
       pointer-events: none;
+      will-change: transform, opacity, filter;
       transition:
-        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        transform 0.68s cubic-bezier(0.32, 0.72, 0, 1),
+        opacity 0.55s cubic-bezier(0.32, 0.72, 0, 1),
+        filter 0.55s cubic-bezier(0.32, 0.72, 0, 1),
+        box-shadow 0.55s cubic-bezier(0.32, 0.72, 0, 1);
       cursor: pointer;
       user-select: none;
     }
@@ -1029,56 +1034,59 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.68s cubic-bezier(0.32, 0.72, 0, 1);
     }
 
     .lens-slide.is-center {
-      width: min(510px, 48vw);
-      height: 560px;
       z-index: 4;
       opacity: 1;
-      filter: brightness(1);
+      filter: blur(0px) brightness(1);
       transform: translate(-50%, -50%) scale(1);
       pointer-events: auto;
-      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.2);
     }
 
     .lens-slide.is-prev {
-      width: min(390px, 33vw);
-      height: 450px;
       z-index: 3;
-      opacity: 0.78;
-      filter: brightness(0.86);
-      transform: translate(calc(-50% - min(450px, 38vw)), -50%) scale(0.97);
+      opacity: 0.52;
+      filter: blur(1.4px) brightness(0.92);
+      transform: translate(calc(-50% - min(340px, 31vw)), -50%) scale(0.88);
       pointer-events: auto;
+    }
+
+    .lens-slide.is-prev:hover {
+      opacity: 0.72;
+      filter: blur(0.6px) brightness(0.96);
+      transform: translate(calc(-50% - min(340px, 31vw)), -50%) scale(0.9);
     }
 
     .lens-slide.is-next {
-      width: min(390px, 33vw);
-      height: 450px;
       z-index: 3;
-      opacity: 0.78;
-      filter: brightness(0.86);
-      transform: translate(calc(-50% + min(450px, 38vw)), -50%) scale(0.97);
+      opacity: 0.52;
+      filter: blur(1.4px) brightness(0.92);
+      transform: translate(calc(-50% + min(340px, 31vw)), -50%) scale(0.88);
       pointer-events: auto;
     }
 
+    .lens-slide.is-next:hover {
+      opacity: 0.72;
+      filter: blur(0.6px) brightness(0.96);
+      transform: translate(calc(-50% + min(340px, 31vw)), -50%) scale(0.9);
+    }
+
     .lens-slide.is-far-prev {
-      width: min(320px, 26vw);
-      height: 380px;
       z-index: 2;
-      opacity: 0.36;
-      filter: brightness(0.76);
-      transform: translate(calc(-50% - min(710px, 58vw)), -50%) scale(0.92);
+      opacity: 0.18;
+      filter: blur(2.6px) brightness(0.86);
+      transform: translate(calc(-50% - min(590px, 52vw)), -50%) scale(0.8);
       pointer-events: auto;
     }
 
     .lens-slide.is-far-next {
-      width: min(320px, 26vw);
-      height: 380px;
       z-index: 2;
-      opacity: 0.36;
-      filter: brightness(0.76);
-      transform: translate(calc(-50% + min(710px, 58vw)), -50%) scale(0.92);
+      opacity: 0.18;
+      filter: blur(2.6px) brightness(0.86);
+      transform: translate(calc(-50% + min(590px, 52vw)), -50%) scale(0.8);
       pointer-events: auto;
     }
 
@@ -1409,18 +1417,30 @@
       }
 
       .lens-photos-stage {
-        height: 360px;
+        height: 300px;
+      }
+
+      .lens-slide {
+        width: 66vw;
+        height: 270px;
       }
 
       .lens-slide.is-center {
-        width: 74vw;
-        height: 330px;
+        transform: translate(-50%, -50%) scale(1);
       }
 
       .lens-slide.is-prev,
       .lens-slide.is-next {
-        width: 44vw;
-        height: 250px;
+        opacity: 0.42;
+        transform: translate(calc(-50% + var(--mob-x, -56vw)), -50%) scale(0.84);
+      }
+
+      .lens-slide.is-prev {
+        --mob-x: -56vw;
+      }
+
+      .lens-slide.is-next {
+        --mob-x: 56vw;
       }
 
       .lens-thumb-btn {
@@ -1467,10 +1487,9 @@
           <span class="intro-tag">Disco Noir</span>
           <span class="intro-tag">Indie Dance</span>
           <span class="intro-tag">EBM</span>
-          <span class="intro-tag">120–140 BPM</span>
         </div>
         <button type="button" class="intro-cta stagger-intro d-5" onclick="enterProfile()">
-          <span>Entrer sur le profil</span>
+          <span>Voir le profil</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
           </svg>
@@ -1479,7 +1498,7 @@
 
       <div class="intro-right stagger-intro d-3">
         <div class="intro-photo">
-          <img src="alioustereo.jpg" alt="Aliou — Shukran Stereo" />
+          <img src="aliouphotopres.jpg" alt="Aliou — Photo officielle" />
         </div>
       </div>
     </div>
@@ -1508,36 +1527,12 @@
 
       <!-- Hero -->
       <section class="hero-grid">
-        <div class="video-card reveal-stage r-2" onclick="toggleSbxMute()">
-          <div class="video-fallback-bg">
-            <div class="video-fallback-inner">
-              <span class="sc-mini-tag" style="margin-bottom: 4px;">SBX RADIO • ALIOU</span>
-              <p style="font-size: 13px; color: rgba(255,255,255,0.88);">
-                Si la vidéo reste noire sur ce navigateur, le fichier <code>alousbxradio.mp4</code> nécessite un encodage H.264 / AAC standard.
-              </p>
-            </div>
-          </div>
-
-          <video
-            id="sbxMainVideo"
-            autoplay
-            muted
-            loop
-            playsinline
-            webkit-playsinline
-            preload="auto"
-          >
-            <source src="alousbxradio.mp4" type="video/mp4" />
-          </video>
-
-          <button type="button" id="sbxSoundToggleBtn" class="video-sound-pill" onclick="event.stopPropagation(); toggleSbxMute();" aria-label="Activer ou couper le son de la vidéo">
-            <svg id="sbxSoundSvg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
-              <line x1="23" y1="9" x2="17" y2="15" />
-              <line x1="17" y1="9" x2="23" y2="15" />
-            </svg>
-            <span id="sbxSoundLabel">Activer le son</span>
-          </button>
+        <div class="video-card reveal-stage r-2" style="cursor: default;">
+          <img
+            src="alioustereo.jpg"
+            alt="Aliou — Shukran Stereo"
+            style="position: relative; z-index: 2; width: 100%; height: 100%; object-fit: cover; display: block;"
+          />
         </div>
 
         <div class="hero-right-stack">
@@ -1620,14 +1615,14 @@
         </div>
 
         <nav class="nav-pills-cluster" aria-label="Sections de l'EPK">
-          <button type="button" data-nav="sec-photos" class="nav-widget-btn" onclick="scrollToSection('sec-photos', this)">
-            Photos
+          <button type="button" data-nav="sec-venues" class="nav-widget-btn" onclick="scrollToSection('sec-venues', this)">
+            Been here!
           </button>
           <button type="button" data-nav="sec-musique" class="nav-widget-btn" onclick="scrollToSection('sec-musique', this)">
             Musique
           </button>
-          <button type="button" data-nav="sec-venues" class="nav-widget-btn" onclick="scrollToSection('sec-venues', this)">
-            Venues
+          <button type="button" data-nav="sec-photos" class="nav-widget-btn" onclick="scrollToSection('sec-photos', this)">
+            Photos
           </button>
           <button type="button" data-nav="sec-videos" class="nav-widget-btn" onclick="scrollToSection('sec-videos', this)">
             Videos
@@ -1638,98 +1633,16 @@
       <!-- SECTIONS -->
       <div class="content-sections">
 
-        <!-- 1. PHOTOS -->
-        <section id="sec-photos" class="epk-section scroll-reveal">
-          <div class="epk-section-head">
-            <h3 class="epk-section-title">Photos</h3>
-          </div>
-
-          <div id="lensPhotosStage" class="lens-photos-stage"></div>
-          <div id="lensThumbsBar" class="lens-thumbs-bar"></div>
-        </section>
-
-        <!-- 2. MUSIQUE -->
-        <section id="sec-musique" class="epk-section scroll-reveal">
-          <div class="epk-section-head">
-            <h3 class="epk-section-title">Musique</h3>
-            <span class="epk-section-sub">DJ Sets &amp; Productions</span>
-          </div>
-
-          <div class="music-grid">
-            <div class="blurred-photo-panel music-box">
-              <div class="panel-inner">
-                <div class="music-box-top">
-                  <span class="pill-indigo">DJ Set • EBM</span>
-                  <a href="https://soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
-                    SoundCloud ↗
-                  </a>
-                </div>
-                <iframe
-                  id="scWidget1"
-                  width="100%"
-                  height="166"
-                  scrolling="no"
-                  frameborder="no"
-                  allow="autoplay"
-                  style="border-radius: 14px; display: block;"
-                  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
-                ></iframe>
-              </div>
-            </div>
-
-            <div class="blurred-photo-panel music-box">
-              <div class="panel-inner">
-                <div class="music-box-top">
-                  <span class="pill-indigo">DJ Set • Disco Noir &amp; Indie Dance</span>
-                  <a href="https://soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
-                    SoundCloud ↗
-                  </a>
-                </div>
-                <iframe
-                  id="scWidget2"
-                  width="100%"
-                  height="166"
-                  scrolling="no"
-                  frameborder="no"
-                  allow="autoplay"
-                  style="border-radius: 14px; display: block;"
-                  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
-                ></iframe>
-              </div>
-            </div>
-
-            <div class="blurred-photo-panel music-box wide">
-              <div class="panel-inner">
-                <div class="music-box-top">
-                  <span class="badge-lime-pill">CLUB REMIX • Aliou — TOO MANY NIGHTS</span>
-                  <a href="https://soundcloud.com/nathanthiam/aliou-ft-dtweezer-too-many-nights-nu-funk-remix" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
-                    SoundCloud ↗
-                  </a>
-                </div>
-                <iframe
-                  id="scWidget3"
-                  width="100%"
-                  height="166"
-                  scrolling="no"
-                  frameborder="no"
-                  allow="autoplay"
-                  style="border-radius: 14px; display: block;"
-                  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/aliou-ft-dtweezer-too-many-nights-nu-funk-remix&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
-                ></iframe>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <!-- 3. VENUES -->
         <section id="sec-venues" class="epk-section scroll-reveal">
           <div class="epk-section-head">
-            <h3 class="epk-section-title">Venues</h3>
+            <h3 class="epk-section-title">Been here!</h3>
             <span class="epk-section-sub">Clubs, Concerts &amp; Festivals</span>
           </div>
 
           <div class="venues-marquee-viewport" aria-label="Bandeau défilant des venues">
             <div id="venuesMarqueeTrack" class="venues-marquee-track">
+
               <div class="venue-marquee-card">
                 <img src="foliespigalle.jpg" alt="Folies Pigalle" />
                 <div class="strip-card-footer">
@@ -1839,17 +1752,6 @@
                   </div>
                 </div>
               </div>
-
-              <div class="venue-marquee-card">
-                <img src="chezpapillon.jpg" alt="Chez Papillon" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Chez Papillon</p>
-                  </div>
-                </div>
-              </div>
-
 
               <!-- Série 2 -->
               <div class="venue-marquee-card" aria-hidden="true">
@@ -1962,18 +1864,91 @@
                 </div>
               </div>
 
-              <div class="venue-marquee-card" aria-hidden="true">
-                <img src="chezpapillon.jpg" alt="" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Chez Papillon</p>
-                  </div>
-                </div>
-              </div>
-
             </div>
           </div>
+        </section>
+
+        <!-- 2. MUSIQUE -->
+        <section id="sec-musique" class="epk-section scroll-reveal">
+          <div class="epk-section-head">
+            <h3 class="epk-section-title">Musique</h3>
+            <span class="epk-section-sub">DJ Sets &amp; Productions</span>
+          </div>
+
+          <div class="music-grid">
+            <div class="blurred-photo-panel music-box">
+              <div class="panel-inner">
+                <div class="music-box-top">
+                  <span class="pill-indigo">DJ Set • EBM</span>
+                  <a href="https://soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
+                    SoundCloud ↗
+                  </a>
+                </div>
+                <iframe
+                  id="scWidget1"
+                  width="100%"
+                  height="166"
+                  scrolling="no"
+                  frameborder="no"
+                  allow="autoplay"
+                  style="border-radius: 14px; display: block;"
+                  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
+                ></iframe>
+              </div>
+            </div>
+
+            <div class="blurred-photo-panel music-box">
+              <div class="panel-inner">
+                <div class="music-box-top">
+                  <span class="pill-indigo">DJ Set • Disco Noir &amp; Indie Dance</span>
+                  <a href="https://soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
+                    SoundCloud ↗
+                  </a>
+                </div>
+                <iframe
+                  id="scWidget2"
+                  width="100%"
+                  height="166"
+                  scrolling="no"
+                  frameborder="no"
+                  allow="autoplay"
+                  style="border-radius: 14px; display: block;"
+                  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
+                ></iframe>
+              </div>
+            </div>
+
+            <div class="blurred-photo-panel music-box wide">
+              <div class="panel-inner">
+                <div class="music-box-top">
+                  <span class="badge-lime-pill">CLUB REMIX • Aliou — TOO MANY NIGHTS</span>
+                  <a href="https://soundcloud.com/nathanthiam/aliou-ft-dtweezer-too-many-nights-nu-funk-remix" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
+                    SoundCloud ↗
+                  </a>
+                </div>
+                <iframe
+                  id="scWidget3"
+                  width="100%"
+                  height="166"
+                  scrolling="no"
+                  frameborder="no"
+                  allow="autoplay"
+                  style="border-radius: 14px; display: block;"
+                  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/aliou-ft-dtweezer-too-many-nights-nu-funk-remix&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 1. PHOTOS -->
+        <section id="sec-photos" class="epk-section scroll-reveal">
+          <div class="epk-section-head">
+            <h3 class="epk-section-title">Photos</h3>
+          </div>
+
+          <div id="lensPhotosStage" class="lens-photos-stage"></div>
+          <div id="lensThumbsBar" class="lens-thumbs-bar"></div>
         </section>
 
         <!-- 4. VIDEOS -->
@@ -2367,22 +2342,14 @@
 
       const total = photoGallery.length;
 
-      stage.innerHTML = photoGallery.map((item, idx) => {
-        const offset = getCircularOffset(idx, activePhotoIndex, total);
-        let posClass = 'is-hidden';
-        if (offset === 0) posClass = 'is-center';
-        else if (offset === -1) posClass = 'is-prev';
-        else if (offset === 1) posClass = 'is-next';
-        else if (offset === -2) posClass = 'is-far-prev';
-        else if (offset === 2) posClass = 'is-far-next';
+      const totalStr = String(total).padStart(2, '0');
 
-        const num = String(idx + 1).padStart(2, '0');
-        const totalStr = String(total).padStart(2, '0');
-
-        return `
-          <div class="lens-slide ${posClass}" onclick="handleLensSlideClick(${idx}, ${offset})">
-            <img src="${item.src}" alt="${item.title}" />
-            ${offset === 0 ? `
+      if (!stage.dataset.mounted) {
+        stage.innerHTML = photoGallery.map((item, idx) => {
+          const num = String(idx + 1).padStart(2, '0');
+          return `
+            <div class="lens-slide" data-idx="${idx}" onclick="handleLensSlideClick(${idx})">
+              <img src="${item.src}" alt="${item.title}" />
               <a
                 href="${item.src}"
                 download="${item.filename}"
@@ -2402,10 +2369,24 @@
                   <p class="strip-card-title">${item.title}</p>
                 </div>
               </div>
-            ` : ''}
-          </div>
-        `;
-      }).join('');
+            </div>
+          `;
+        }).join('');
+        stage.dataset.mounted = "1";
+      }
+
+      stage.querySelectorAll('.lens-slide').forEach((slideEl, idx) => {
+        const offset = getCircularOffset(idx, activePhotoIndex, total);
+        let posClass = 'is-hidden';
+        if (offset === 0) posClass = 'is-center';
+        else if (offset === -1) posClass = 'is-prev';
+        else if (offset === 1) posClass = 'is-next';
+        else if (offset === -2) posClass = 'is-far-prev';
+        else if (offset === 2) posClass = 'is-far-next';
+
+        slideEl.className = `lens-slide ${posClass}`;
+        slideEl.onclick = () => handleLensSlideClick(idx, offset);
+      });
 
       thumbsBar.innerHTML = photoGallery.map((item, idx) => `
         <button
