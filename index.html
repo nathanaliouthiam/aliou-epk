@@ -83,7 +83,7 @@
     .reveal-stage {
       opacity: 0;
       transform: translateY(18px);
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     #mainSite.visible .reveal-stage {
@@ -100,48 +100,12 @@
     .scroll-reveal {
       opacity: 0;
       transform: translateY(20px);
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .scroll-reveal.in-view {
       opacity: 1;
       transform: translateY(0);
-    }
-
-    #introPage {
-      position: fixed;
-      inset: 0;
-      z-index: 40;
-      width: 100%;
-      height: 100dvh;
-      background: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-    }
-
-    #introPage.slide-out {
-      transform: translateY(-100%);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .intro-card {
-      position: relative;
-      width: 100%;
-      max-width: 1120px;
-      min-height: 500px;
-      border-radius: 28px;
-      overflow: hidden;
-      background: #1B1C20;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      align-items: center;
-      padding: 36px 46px;
-      gap: 32px;
     }
 
     .intro-card::before,
@@ -173,16 +137,6 @@
       pointer-events: none;
     }
 
-    .intro-left {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 14px;
-      color: #FFFFFF;
-    }
-
     .intro-role {
       font-size: 11px;
       font-weight: 700;
@@ -191,87 +145,11 @@
       color: var(--lime);
     }
 
-    .intro-name {
-      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
-      font-size: clamp(48px, 5.4vw, 68px);
-      font-weight: 700;
-      line-height: 0.98;
-      letter-spacing: -0.035em;
-      color: #FFFFFF;
-    }
-
-    .intro-loc {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 14.5px;
-      font-weight: 400;
-      color: rgba(255, 255, 255, 0.88);
-      margin-top: 2px;
-    }
-
     .intro-loc svg {
       width: 15px;
       height: 15px;
       color: rgba(255, 255, 255, 0.72);
       flex-shrink: 0;
-    }
-
-    .intro-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .intro-tag {
-      padding: 6px 15px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(8px);
-    }
-
-    .intro-cta {
-      margin-top: 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 26px;
-      border-radius: 999px;
-      background: #FFFFFF;
-      color: #08080A;
-      font-size: 14px;
-      font-weight: 600;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
-      transition: transform 0.18s ease, background-color 0.18s ease;
-    }
-
-    .intro-cta:hover {
-      background: var(--lime);
-      color: #08080A;
-      transform: translateY(-1px);
-    }
-
-    .intro-right {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-    }
-
-    .intro-photo {
-      width: 100%;
-      max-width: 300px;
-      aspect-ratio: 4 / 5;
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
-      background: #222328;
     }
 
     .intro-photo img {
@@ -286,8 +164,8 @@
       min-height: 100vh;
       background: #FFFFFF;
       color: var(--ink-dark);
-      opacity: 0;
-      transition: opacity 0.45s ease 0.1s;
+      opacity: 1;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     #mainSite.visible {
@@ -295,10 +173,9 @@
     }
 
     .site-shell {
-      width: 100%;
-      max-width: 1360px;
+      max-width: 1440px;
       margin: 0 auto;
-      padding: 24px 28px 88px;
+      padding: 28px 34px 96px;
       display: flex;
       flex-direction: column;
       gap: 32px;
@@ -376,7 +253,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 440px;
+      min-height: 500px;
       cursor: pointer;
     }
 
@@ -873,8 +750,8 @@
 
     .video-stage video {
       width: 100%;
-      min-height: 460px;
-      max-height: 620px;
+      min-height: 520px;
+      max-height: 680px;
       object-fit: cover;
       display: block;
       background: #000000;
@@ -974,30 +851,32 @@
     .lens-photos-stage {
       position: relative;
       width: 100%;
-      height: 540px;
+      height: 590px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      border-radius: 26px;
+      border-radius: 28px;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.75) 8%, #000 22%, #000 78%, rgba(0, 0, 0, 0.75) 92%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.75) 8%, #000 22%, #000 78%, rgba(0, 0, 0, 0.75) 92%, transparent 100%);
     }
 
     .lens-slide {
       position: absolute;
       top: 50%;
       left: 50%;
-      border-radius: 22px;
+      border-radius: 24px;
       overflow: hidden;
       background: #141519;
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.22);
-      transform: translate(-50%, -50%) scale(0.76);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.16);
+      transform: translate(-50%, -50%) scale(0.88);
       opacity: 0;
-      filter: blur(7px) brightness(0.62);
+      filter: brightness(0.82);
       pointer-events: none;
       transition:
-        transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.42s ease,
-        filter 0.42s ease;
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.75s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
       user-select: none;
     }
@@ -1010,53 +889,53 @@
     }
 
     .lens-slide.is-center {
-      width: min(460px, 44vw);
-      height: 510px;
+      width: min(510px, 48vw);
+      height: 560px;
       z-index: 4;
       opacity: 1;
-      filter: none;
+      filter: brightness(1);
       transform: translate(-50%, -50%) scale(1);
       pointer-events: auto;
-      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.26);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.22);
     }
 
     .lens-slide.is-prev {
-      width: min(350px, 30vw);
-      height: 410px;
+      width: min(390px, 33vw);
+      height: 450px;
       z-index: 3;
-      opacity: 0.72;
-      filter: blur(5px) brightness(0.72);
-      transform: translate(calc(-50% - min(420px, 36vw)), -50%) scale(0.95);
+      opacity: 0.78;
+      filter: brightness(0.86);
+      transform: translate(calc(-50% - min(450px, 38vw)), -50%) scale(0.97);
       pointer-events: auto;
     }
 
     .lens-slide.is-next {
-      width: min(350px, 30vw);
-      height: 410px;
+      width: min(390px, 33vw);
+      height: 450px;
       z-index: 3;
-      opacity: 0.72;
-      filter: blur(5px) brightness(0.72);
-      transform: translate(calc(-50% + min(420px, 36vw)), -50%) scale(0.95);
+      opacity: 0.78;
+      filter: brightness(0.86);
+      transform: translate(calc(-50% + min(450px, 38vw)), -50%) scale(0.97);
       pointer-events: auto;
     }
 
     .lens-slide.is-far-prev {
-      width: min(290px, 24vw);
-      height: 350px;
+      width: min(320px, 26vw);
+      height: 380px;
       z-index: 2;
-      opacity: 0.35;
-      filter: blur(8px) brightness(0.58);
-      transform: translate(calc(-50% - min(670px, 56vw)), -50%) scale(0.88);
+      opacity: 0.36;
+      filter: brightness(0.76);
+      transform: translate(calc(-50% - min(710px, 58vw)), -50%) scale(0.92);
       pointer-events: auto;
     }
 
     .lens-slide.is-far-next {
-      width: min(290px, 24vw);
-      height: 350px;
+      width: min(320px, 26vw);
+      height: 380px;
       z-index: 2;
-      opacity: 0.35;
-      filter: blur(8px) brightness(0.58);
-      transform: translate(calc(-50% + min(670px, 56vw)), -50%) scale(0.88);
+      opacity: 0.36;
+      filter: brightness(0.76);
+      transform: translate(calc(-50% + min(710px, 58vw)), -50%) scale(0.92);
       pointer-events: auto;
     }
 
@@ -1110,14 +989,15 @@
     }
 
     .lens-thumb-btn {
-      width: 56px;
-      height: 40px;
-      border-radius: 8px;
+      width: 62px;
+      height: 44px;
+      border-radius: 10px;
       overflow: hidden;
       border: 2px solid transparent;
-      opacity: 0.58;
+      opacity: 0.52;
+      filter: brightness(0.78);
       background: #141519;
-      transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .lens-thumb-btn img {
@@ -1128,12 +1008,15 @@
     }
 
     .lens-thumb-btn:hover {
-      opacity: 0.9;
-      transform: translateY(-1px);
+      opacity: 1;
+      filter: brightness(1.14);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 20px rgba(200, 249, 56, 0.25);
     }
 
     .lens-thumb-btn.active {
       opacity: 1;
+      filter: brightness(1.06);
       border-color: var(--lime);
       transform: translateY(-2px);
     }
@@ -1187,7 +1070,7 @@
       display: flex;
       gap: 18px;
       width: max-content;
-      animation: marqueeLeft 46s linear infinite;
+      animation: marqueeLeft 28s linear infinite;
       will-change: transform;
     }
 
@@ -1202,7 +1085,7 @@
 
     .venue-marquee-card {
       position: relative;
-      flex: 0 0 250px;
+      flex: 0 0 280px;
       aspect-ratio: 3 / 4;
       border-radius: 22px;
       overflow: hidden;
@@ -1348,48 +1231,9 @@
     }
   </style>
 </head>
-<body class="lock-scroll">
+<body>
 
-  <section id="introPage">
-    <div class="intro-card">
-      <div class="intro-left">
-        <span class="intro-role stagger-intro d-1">DJ • PRODUCTEUR</span>
-        <h1 class="intro-name stagger-intro d-2">Aliou</h1>
-        <div class="intro-loc stagger-intro d-3">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.35-6-10a6 6 0 1112 0c0 4.65-6 10-6 10z" />
-            <circle cx="12" cy="11" r="2.2" />
-          </svg>
-          <span>Marseille &amp; Paris, France</span>
-        </div>
-
-        <div class="intro-tags stagger-intro d-4">
-          <span class="intro-tag">Disco Noir</span>
-          <span class="intro-tag">Indie Dance</span>
-          <span class="intro-tag">EBM</span>
-        </div>
-
-        <button type="button" class="intro-cta stagger-intro d-5" onclick="enterProfile()">
-          <span>Voir le profil</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="intro-right stagger-intro d-2">
-        <div class="intro-photo">
-          <img
-            src="aliouphotopres.jpg"
-            onerror="this.onerror=null;this.src='https://placehold.co/600x750/222328/FFFFFF?text=Aliou';"
-            alt="Aliou — Photo de presse"
-          />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <main id="mainSite">
+  <main id="mainSite" class="visible">
     <div class="site-shell">
 
       <header class="profile-header reveal-stage r-1">
@@ -1538,7 +1382,6 @@
         <section id="sec-photos" class="epk-section scroll-reveal">
           <div class="epk-section-head">
             <h3 class="epk-section-title">Photos</h3>
-            <span id="lensPhotoCaption" class="epk-section-sub">Club — Stereo Covent Garden London</span>
           </div>
 
           <div id="lensPhotosStage" class="lens-photos-stage"></div>
@@ -1632,7 +1475,7 @@
                     <p class="strip-card-cat">Concert</p>
                     <p class="strip-card-title">Le Bataclan</p>
                   </div>
-                  <span class="strip-card-count">01 / 13</span>
+                  <span class="strip-card-count">01 / 12</span>
                 </div>
               </div>
 
@@ -1643,7 +1486,7 @@
                     <p class="strip-card-cat">Club</p>
                     <p class="strip-card-title">Cargo — Aliou &amp; Friends</p>
                   </div>
-                  <span class="strip-card-count">02 / 13</span>
+                  <span class="strip-card-count">02 / 12</span>
                 </div>
               </div>
 
@@ -1654,7 +1497,7 @@
                     <p class="strip-card-cat">Club</p>
                     <p class="strip-card-title">Cargo Pixel</p>
                   </div>
-                  <span class="strip-card-count">03 / 13</span>
+                  <span class="strip-card-count">03 / 12</span>
                 </div>
               </div>
 
@@ -1665,7 +1508,7 @@
                     <p class="strip-card-cat">Club</p>
                     <p class="strip-card-title">Chez Papillon</p>
                   </div>
-                  <span class="strip-card-count">04 / 13</span>
+                  <span class="strip-card-count">04 / 12</span>
                 </div>
               </div>
 
@@ -1676,18 +1519,7 @@
                     <p class="strip-card-cat">Club</p>
                     <p class="strip-card-title">Communion</p>
                   </div>
-                  <span class="strip-card-count">05 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card">
-                <img src="debonair.jpg" alt="Debonair" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Debonair</p>
-                  </div>
-                  <span class="strip-card-count">06 / 13</span>
+                  <span class="strip-card-count">05 / 12</span>
                 </div>
               </div>
 
@@ -1698,7 +1530,7 @@
                     <p class="strip-card-cat">Club</p>
                     <p class="strip-card-title">Folies Pigalle</p>
                   </div>
-                  <span class="strip-card-count">07 / 13</span>
+                  <span class="strip-card-count">06 / 12</span>
                 </div>
               </div>
 
@@ -1709,7 +1541,7 @@
                     <p class="strip-card-cat">Club</p>
                     <p class="strip-card-title">La Chambre Froide</p>
                   </div>
-                  <span class="strip-card-count">08 / 13</span>
+                  <span class="strip-card-count">07 / 12</span>
                 </div>
               </div>
 
@@ -1720,7 +1552,7 @@
                     <p class="strip-card-cat">Concert</p>
                     <p class="strip-card-title">Montreux Jazz</p>
                   </div>
-                  <span class="strip-card-count">09 / 13</span>
+                  <span class="strip-card-count">08 / 12</span>
                 </div>
               </div>
 
@@ -1731,18 +1563,18 @@
                     <p class="strip-card-cat">Radio</p>
                     <p class="strip-card-title">Mouv’ Radio</p>
                   </div>
-                  <span class="strip-card-count">10 / 13</span>
+                  <span class="strip-card-count">09 / 12</span>
                 </div>
               </div>
 
               <div class="venue-marquee-card">
-                <img src="shukranfolies" alt="Shukran Folies" />
+                <img src="shukran folies.png" alt="Shukran Folies" />
                 <div class="strip-card-footer">
                   <div>
                     <p class="strip-card-cat">Club</p>
                     <p class="strip-card-title">Shukran Folies</p>
                   </div>
-                  <span class="strip-card-count">11 / 13</span>
+                  <span class="strip-card-count">10 / 12</span>
                 </div>
               </div>
 
@@ -1753,7 +1585,7 @@
                     <p class="strip-card-cat">Festival</p>
                     <p class="strip-card-title">Solidays</p>
                   </div>
-                  <span class="strip-card-count">12 / 13</span>
+                  <span class="strip-card-count">11 / 12</span>
                 </div>
               </div>
 
@@ -1764,7 +1596,7 @@
                     <p class="strip-card-cat">Festival</p>
                     <p class="strip-card-title">Zandari Seoul</p>
                   </div>
-                  <span class="strip-card-count">13 / 13</span>
+                  <span class="strip-card-count">12 / 12</span>
                 </div>
               </div>
 
@@ -1776,7 +1608,7 @@
                     <p class="strip-card-cat">Concert</p>
                     <p class="strip-card-title">Le Bataclan</p>
                   </div>
-                  <span class="strip-card-count">01 / 13</span>
+                  <span class="strip-card-count">01 / 12</span>
                 </div>
               </div>
 
@@ -1787,7 +1619,7 @@
                     <p class="strip-card-cat">Club</p>
                     <p class="strip-card-title">Cargo — Aliou &amp; Friends</p>
                   </div>
-                  <span class="strip-card-count">02 / 13</span>
+                  <span class="strip-card-count">02 / 12</span>
                 </div>
               </div>
 
@@ -1798,7 +1630,7 @@
                     <p class="strip-card-cat">Club</p>
                     <p class="strip-card-title">Cargo Pixel</p>
                   </div>
-                  <span class="strip-card-count">03 / 13</span>
+                  <span class="strip-card-count">03 / 12</span>
                 </div>
               </div>
 
@@ -1809,7 +1641,7 @@
                     <p class="strip-card-cat">Club</p>
                     <p class="strip-card-title">Chez Papillon</p>
                   </div>
-                  <span class="strip-card-count">04 / 13</span>
+                  <span class="strip-card-count">04 / 12</span>
                 </div>
               </div>
 
@@ -1820,18 +1652,7 @@
                     <p class="strip-card-cat">Club</p>
                     <p class="strip-card-title">Communion</p>
                   </div>
-                  <span class="strip-card-count">05 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card" aria-hidden="true">
-                <img src="debonair.jpg" alt="" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Debonair</p>
-                  </div>
-                  <span class="strip-card-count">06 / 13</span>
+                  <span class="strip-card-count">05 / 12</span>
                 </div>
               </div>
 
@@ -1842,7 +1663,7 @@
                     <p class="strip-card-cat">Club</p>
                     <p class="strip-card-title">Folies Pigalle</p>
                   </div>
-                  <span class="strip-card-count">07 / 13</span>
+                  <span class="strip-card-count">06 / 12</span>
                 </div>
               </div>
 
@@ -1853,7 +1674,7 @@
                     <p class="strip-card-cat">Club</p>
                     <p class="strip-card-title">La Chambre Froide</p>
                   </div>
-                  <span class="strip-card-count">08 / 13</span>
+                  <span class="strip-card-count">07 / 12</span>
                 </div>
               </div>
 
@@ -1864,7 +1685,7 @@
                     <p class="strip-card-cat">Concert</p>
                     <p class="strip-card-title">Montreux Jazz</p>
                   </div>
-                  <span class="strip-card-count">09 / 13</span>
+                  <span class="strip-card-count">08 / 12</span>
                 </div>
               </div>
 
@@ -1875,18 +1696,18 @@
                     <p class="strip-card-cat">Radio</p>
                     <p class="strip-card-title">Mouv’ Radio</p>
                   </div>
-                  <span class="strip-card-count">10 / 13</span>
+                  <span class="strip-card-count">09 / 12</span>
                 </div>
               </div>
 
               <div class="venue-marquee-card" aria-hidden="true">
-                <img src="shukranfolies" alt="" />
+                <img src="shukran folies.png" alt="" />
                 <div class="strip-card-footer">
                   <div>
                     <p class="strip-card-cat">Club</p>
                     <p class="strip-card-title">Shukran Folies</p>
                   </div>
-                  <span class="strip-card-count">11 / 13</span>
+                  <span class="strip-card-count">10 / 12</span>
                 </div>
               </div>
 
@@ -1897,7 +1718,7 @@
                     <p class="strip-card-cat">Festival</p>
                     <p class="strip-card-title">Solidays</p>
                   </div>
-                  <span class="strip-card-count">12 / 13</span>
+                  <span class="strip-card-count">11 / 12</span>
                 </div>
               </div>
 
@@ -1908,7 +1729,7 @@
                     <p class="strip-card-cat">Festival</p>
                     <p class="strip-card-title">Zandari Seoul</p>
                   </div>
-                  <span class="strip-card-count">13 / 13</span>
+                  <span class="strip-card-count">12 / 12</span>
                 </div>
               </div>
             </div>
@@ -2155,7 +1976,7 @@
       const intro = document.getElementById('introPage');
       const mainSite = document.getElementById('mainSite');
 
-      intro.classList.add('slide-out');
+      if (intro) intro.classList.add('slide-out');
       document.body.classList.remove('lock-scroll');
       mainSite.classList.add('visible');
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -2167,23 +1988,7 @@
     }
 
     function returnToIntro() {
-      const intro = document.getElementById('introPage');
-      const mainSite = document.getElementById('mainSite');
-
-      if (sbxVideo) {
-        sbxVideo.pause();
-        sbxVideo.muted = true;
-        updateSbxSoundBadge();
-      }
-      if (galleryVideo) galleryVideo.pause();
-      scWidgets.forEach(w => w.pause());
-
-      document.querySelectorAll('.nav-widget-btn').forEach(b => b.classList.remove('active'));
-
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      mainSite.classList.remove('visible');
-      intro.classList.remove('slide-out');
-      document.body.classList.add('lock-scroll');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function scrollToSection(sectionId, btn) {
@@ -2260,10 +2065,10 @@
     }
 
     const photoGallery = [
+      { src: "aliouphotopres.jpg", filename: "aliouphotopres.jpg", cat: "Presse", title: "Photo officielle", label: "Presse — Photo officielle" },
       { src: "alioufetadelhuma.jpeg", filename: "alioufetadelhuma.jpeg", cat: "Festival", title: "Fête de l’Huma", label: "Festival — Fête de l’Huma" },
       { src: "aliouinthestudio.jpeg", filename: "aliouinthestudio.jpeg", cat: "Lifestyle", title: "En studio", label: "Lifestyle — En studio" },
       { src: "aliouolympia.PNG", filename: "aliouolympia.PNG", cat: "Concert", title: "L’Olympia", label: "Concert — L’Olympia" },
-      { src: "aliouphotopres.jpg", filename: "aliouphotopres.jpg", cat: "Presse", title: "Portrait officiel", label: "Presse — Portrait officiel" },
       { src: "alioustereo.jpg", filename: "alioustereo.jpg", cat: "Club", title: "Stereo Covent Garden London", label: "Club — Stereo Covent Garden London" },
       { src: "cabourgmonamour.jpg", filename: "cabourgmonamour.jpg", cat: "Festival", title: "Cabourg Mon Amour", label: "Festival — Cabourg Mon Amour" },
       { src: "cargo.jpg", filename: "cargo.jpg", cat: "Club", title: "Cargo Paris", label: "Club — Cargo Paris" },
@@ -2273,7 +2078,7 @@
       { src: "stereolux.jpg", filename: "stereolux.jpg", cat: "Concert", title: "Stereolux Nantes", label: "Concert — Stereolux Nantes" }
     ];
 
-    let activePhotoIndex = 2;
+    let activePhotoIndex = 0;
 
     function getCircularOffset(idx, centerIdx, total) {
       let diff = idx - centerIdx;
@@ -2286,13 +2091,9 @@
     function renderLensCarousel() {
       const stage = document.getElementById('lensPhotosStage');
       const thumbsBar = document.getElementById('lensThumbsBar');
-      const caption = document.getElementById('lensPhotoCaption');
       if (!stage || !thumbsBar) return;
 
       const total = photoGallery.length;
-      if (caption) {
-        caption.textContent = photoGallery[activePhotoIndex].label;
-      }
 
       stage.innerHTML = photoGallery.map((item, idx) => {
         const offset = getCircularOffset(idx, activePhotoIndex, total);
@@ -2360,7 +2161,7 @@
       renderLensCarousel();
     }
 
-    let lbIndex = 2;
+    let lbIndex = 0;
 
     function openLightbox(galleryKey, idx) {
       if (galleryKey !== 'photos') return;
