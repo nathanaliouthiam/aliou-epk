@@ -1,244 +1,1189 @@
-html_content = """<!DOCTYPE html>
+html_code = """<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ALIOU — DJ & Producteur | EPK</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-          },
-          colors: {
-            limeNeon: '#C8F938',
-            pillIndigo: '#5B61EB',
-            cardDark: '#161619',
-            cardMuted: '#1E1E22',
-          }
-        }
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
+    :root {
+      --lime: #C8F938;
+      --indigo: #5B61EB;
+      --bg-page: #FFFFFF;
+      --bg-dark: #050505;
+      --surface-dark: #141417;
+      --surface-card: #17171B;
+      --text-white: #FFFFFF;
+      --text-muted: #9A9CA6;
+    }
+
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     html, body {
-      background-color: #050505;
-      color: #FFFFFF;
-      font-family: 'Inter', sans-serif;
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-white);
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Fond dégradé Page 1 */
-    .landing-gradient {
-      background: radial-gradient(95% 95% at 80% 15%, #3D3E42 0%, #242528 50%, #161719 100%);
+    body.dark-mode {
+      background-color: var(--bg-dark);
     }
 
-    /* Fond dégradé doux en bas de la bio */
-    .bio-fade {
-      mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
     }
 
-    .bio-fade.expanded {
-      mask-image: none;
-      -webkit-mask-image: none;
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    /* =====================================================================
+       PAGE 1 : CARTE D'ACCUEIL (FOND BLANC EXTÉRIEUR + HALO FLOU PHOTO)
+    ====================================================================== */
+    #landingView {
+      min-height: 100vh;
+      width: 100%;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
-    ::-webkit-scrollbar-track {
-      background: #0D0D0F;
+
+    .landing-frame {
+      position: relative;
+      width: 100%;
+      max-width: 980px;
+      min-height: 520px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #1B1C20;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      padding: 36px 44px;
+      gap: 32px;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #2C2C32;
+
+    /* Fond flou tiré de la photo de presse pour donner du relief */
+    .landing-frame::before {
+      content: "";
+      position: absolute;
+      inset: -40px;
+      background-image: url("photo%20d'accueil%20pres.jpg");
+      background-size: cover;
+      background-position: center;
+      filter: blur(46px) saturate(1.25) brightness(0.62);
+      transform: scale(1.12);
+      z-index: 0;
+    }
+
+    .landing-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        rgba(14, 15, 18, 0.78) 0%,
+        rgba(22, 23, 27, 0.56) 55%,
+        rgba(18, 19, 23, 0.44) 100%
+      );
+      z-index: 1;
+    }
+
+    .landing-left {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .landing-role {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--lime);
+    }
+
+    .landing-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(46px, 5.2vw, 66px);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      text-transform: uppercase;
+    }
+
+    .landing-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.86);
+      margin-top: 2px;
+    }
+
+    .landing-location svg {
+      width: 15px;
+      height: 15px;
+      color: rgba(255, 255, 255, 0.72);
+      flex-shrink: 0;
+    }
+
+    .landing-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .landing-tag {
+      padding: 6px 14px;
       border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(8px);
+    }
+
+    .landing-cta {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #08080A;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .landing-cta:hover {
+      background: #F4F4F6;
+      transform: translateY(-1px);
+    }
+
+    .landing-cta svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .landing-right {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .landing-photo-wrap {
+      width: 100%;
+      max-width: 310px;
+      aspect-ratio: 4 / 5;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+      background: #222328;
+    }
+
+    .landing-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* =====================================================================
+       PAGE 2 : PROFIL (VIDÉO SBX + BIO + + VERT LIME + PLAYER SOUNDCLOUD)
+    ====================================================================== */
+    #profileView {
+      min-height: 100vh;
+      width: 100%;
+      background: #050505;
+      color: #FFFFFF;
+      padding: 24px 28px 36px;
+    }
+
+    .container-main {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .top-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .back-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #B4B6C2;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .back-circle:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    .page-artist-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .header-meta {
+      text-align: right;
+      line-height: 1.35;
+    }
+
+    .header-meta .loc {
+      font-size: 13px;
+      font-weight: 500;
+      color: #E5E7EB;
+    }
+
+    .header-meta .role {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .video-box {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #111114;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      min-height: 320px;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #08080A;
+    }
+
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .bio-card {
+      position: relative;
+      flex: 1;
+      border-radius: 22px;
+      background: var(--surface-dark);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .section-eyebrow {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .genre-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill-indigo {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--indigo);
+      color: #FFFFFF;
+    }
+
+    .bpm-box {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .bpm-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .bio-preview {
+      position: relative;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #E4E4E9;
+      display: -webkit-box;
+      -webkit-line-clamp: 5;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+      padding-right: 46px;
+    }
+
+    .bio-plus-btn {
+      position: absolute;
+      right: 20px;
+      bottom: 20px;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: #050505;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(200, 249, 56, 0.25);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .bio-plus-btn:hover {
+      transform: scale(1.06);
+      filter: brightness(1.06);
+    }
+
+    /* Player SoundCloud intégré sous la bio / à droite */
+    .quick-set-card {
+      border-radius: 20px;
+      background: var(--surface-dark);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quick-set-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .quick-set-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(200, 249, 56, 0.14);
+      color: var(--lime);
+    }
+
+    .quick-set-link {
+      font-size: 11px;
+      color: var(--text-muted);
+      transition: color 0.15s ease;
+    }
+
+    .quick-set-link:hover {
+      color: var(--lime);
+    }
+
+    .socials-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding-left: 4px;
+      margin-top: -8px;
+    }
+
+    .social-icon-link {
+      color: #D4D4DC;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.18s ease, transform 0.18s ease;
+    }
+
+    .social-icon-link:hover {
+      color: var(--lime);
+      transform: translateY(-1px);
+    }
+
+    /* Barre d'onglets en bas de la page 2 (rien en dessous) */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 44px;
+      flex-wrap: wrap;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .tab-btn {
+      font-size: 15px;
+      font-weight: 500;
+      color: #8E909B;
+      padding: 6px 2px;
+      transition: color 0.18s ease;
+    }
+
+    .tab-btn:hover,
+    .tab-btn.active {
+      color: #FFFFFF;
+    }
+
+    .tab-btn.active {
+      color: var(--lime);
+    }
+
+    /* =====================================================================
+       PANNEAU BIOGRAPHY LATÉRAL (CLIC SUR LE + VERT LIME)
+    ====================================================================== */
+    #bioDrawerBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      justify-content: flex-end;
+      padding: 18px;
+    }
+
+    #bioDrawerBackdrop.open {
+      display: flex;
+      animation: fadeBackdrop 0.22s ease forwards;
+    }
+
+    @keyframes fadeBackdrop {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .bio-drawer-panel {
+      width: 100%;
+      max-width: 520px;
+      height: 100%;
+      background: #141417;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 26px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: -20px 0 50px rgba(0, 0, 0, 0.55);
+      transform: translateX(36px);
+      opacity: 0;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+
+    #bioDrawerBackdrop.open .bio-drawer-panel {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .bio-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bio-drawer-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .bio-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: #050505;
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s ease;
+    }
+
+    .bio-close-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .bio-drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .bio-drawer-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .bio-drawer-text {
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: #E8E8EE;
+    }
+
+    /* =====================================================================
+       PAGES DÉDIÉES PAR CATÉGORIE (UNIQUEMENT AU CLIC)
+    ====================================================================== */
+    #subPageView {
+      min-height: 100vh;
+      width: 100%;
+      background: #050505;
+      color: #FFFFFF;
+      padding: 24px 28px 48px;
+    }
+
+    .sub-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-back-profile {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13px;
+      font-weight: 500;
+      color: #E5E7EB;
+      transition: background-color 0.18s ease;
+    }
+
+    .btn-back-profile:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .sub-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .sub-section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(28px, 3.5vw, 38px);
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    /* Vidéos */
+    .videos-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .player-card {
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--surface-dark);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .player-card video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      background: #000000;
+    }
+
+    .player-caption {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .playlist-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .video-item {
+      width: 100%;
+      text-align: left;
+      border-radius: 18px;
+      padding: 12px 14px;
+      background: var(--surface-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .video-item:hover {
+      background: #202026;
+    }
+
+    .video-item.active {
+      background: var(--lime);
+      color: #050505;
+      border-color: var(--lime);
+    }
+
+    .video-thumb-badge {
+      width: 84px;
+      height: 54px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+    }
+
+    .video-item.active .video-thumb-badge {
+      background: rgba(0, 0, 0, 0.14);
+      color: #050505;
+    }
+
+    .tag-pill-sm {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--indigo);
+      color: #FFFFFF;
+    }
+
+    /* Musique */
+    .music-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .music-card {
+      border-radius: 22px;
+      background: var(--surface-dark);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .music-card.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .music-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Been there */
+    .venues-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .venue-card {
+      border-radius: 20px;
+      background: var(--surface-dark);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .venue-badge-lime {
+      align-self: flex-start;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--lime);
+      color: #050505;
+    }
+
+    .venue-badge-indigo {
+      align-self: flex-start;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--indigo);
+      color: #FFFFFF;
+    }
+
+    .venue-badge-white {
+      align-self: flex-start;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: #FFFFFF;
+      color: #050505;
+    }
+
+    .venue-list {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #E4E4EA;
+    }
+
+    /* Photos */
+    .photos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .photo-tile {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--surface-dark);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      cursor: pointer;
+    }
+
+    .photo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .photo-tile:hover img {
+      transform: scale(1.04);
+    }
+
+    .photo-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 16px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0));
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .photo-cat {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--lime);
+    }
+
+    .photo-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .photo-index {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    /* Lightbox */
+    #lightboxModal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #lightboxModal.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 820px;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lightbox-inner img {
+      max-height: 75vh;
+      max-width: 100%;
+      border-radius: 18px;
+      object-fit: contain;
+    }
+
+    .lightbox-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-nav.prev { left: 18px; }
+    .lightbox-nav.next { right: 18px; }
+
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       RESPONSIVE MOBILE & TABLET
+    ====================================================================== */
+    @media (max-width: 860px) {
+      .landing-frame {
+        grid-template-columns: 1fr;
+        padding: 24px 22px;
+        min-height: auto;
+        border-radius: 24px;
+        gap: 22px;
+      }
+
+      .landing-right {
+        order: -1;
+        justify-content: center;
+      }
+
+      .landing-photo-wrap {
+        max-width: 240px;
+      }
+
+      .landing-left {
+        align-items: flex-start;
+      }
+
+      .hero-grid,
+      .videos-layout,
+      .music-grid,
+      .venues-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .tabs-bar {
+        gap: 20px;
+      }
+
+      #bioDrawerBackdrop {
+        padding: 0;
+      }
+
+      .bio-drawer-panel {
+        max-width: 100%;
+        border-radius: 24px 24px 0 0;
+        height: 88vh;
+        align-self: flex-end;
+        transform: translateY(40px);
+      }
+
+      #bioDrawerBackdrop.open .bio-drawer-panel {
+        transform: translateY(0);
+      }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-[#C8F938] selection:text-black">
+<body>
 
   <!-- =====================================================================
-       PAGE 1 : CARTE DE PRÉSENTATION MINIMALISTE
+       PAGE 1 : CARTE D'ACCUEIL MINIMALISTE
   ====================================================================== -->
-  <section id="landingView" class="min-h-screen w-full flex items-center justify-center p-4 sm:p-8 bg-[#050505]">
-    <div class="landing-gradient w-full max-w-5xl rounded-[32px] p-8 sm:p-12 md:p-16 shadow-2xl border border-white/10 grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
-      
-      <!-- Colonne Gauche -->
-      <div class="md:col-span-6 flex flex-col justify-center space-y-6 order-2 md:order-1">
-        <div class="space-y-2.5">
-          <p class="text-xs font-bold tracking-[0.2em] uppercase text-[#C8F938]">
-            DJ • PRODUCTEUR
-          </p>
-          <h1 class="font-display text-5xl sm:text-6xl md:text-[64px] font-bold tracking-tight text-white leading-[1.05]">
-            Aliou
-          </h1>
-          <div class="flex items-center gap-2 text-zinc-200 text-sm sm:text-base pt-1">
-            <svg class="w-4 h-4 text-zinc-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-            <span>Marseille, France</span>
-          </div>
+  <main id="landingView">
+    <div class="landing-frame">
+      <div class="landing-left">
+        <span class="landing-role">DJ • PRODUCTEUR</span>
+        <h1 class="landing-title">ALIOU</h1>
+        <div class="landing-location">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.35-6-10a6 6 0 1112 0c0 4.65-6 10-6 10z" />
+            <circle cx="12" cy="11" r="2.2" />
+          </svg>
+          <span>Marseille &amp; Paris, France</span>
         </div>
 
-        <!-- Pilules contour fin : Disco Noir, Indie Dance, EBM -->
-        <div class="flex flex-wrap gap-2.5 pt-1">
-          <span class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-white border border-white/25 bg-white/[0.03]">
-            Disco Noir
-          </span>
-          <span class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-white border border-white/25 bg-white/[0.03]">
-            Indie Dance
-          </span>
-          <span class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-white border border-white/25 bg-white/[0.03]">
-            EBM
-          </span>
+        <div class="landing-tags">
+          <span class="landing-tag">Disco Noir</span>
+          <span class="landing-tag">Indie Dance</span>
+          <span class="landing-tag">EBM</span>
         </div>
 
-        <!-- Bouton blanc "Voir le profil ↗" -->
-        <div class="pt-3">
-          <button type="button" onclick="openProfile()" class="inline-flex items-center gap-3 bg-white hover:bg-zinc-100 active:scale-[0.98] text-black font-semibold text-sm sm:text-base px-7 py-4 rounded-full shadow-lg transition cursor-pointer">
-            <span>Voir le profil</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H8M17 7v9" />
-            </svg>
-          </button>
-        </div>
+        <button type="button" class="landing-cta" onclick="goToProfile()">
+          <span>Voir le profil</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+          </svg>
+        </button>
       </div>
 
-      <!-- Colonne Droite : Photo de presse -->
-      <div class="md:col-span-6 flex justify-center md:justify-end order-1 md:order-2">
-        <div class="w-full max-w-[360px] aspect-[4/5] rounded-[26px] overflow-hidden bg-zinc-200 shadow-2xl">
+      <div class="landing-right">
+        <div class="landing-photo-wrap">
           <img
             src="photo%20d'accueil%20pres.jpg"
-            onerror="this.onerror=null;this.src='https://placehold.co/600x750/242528/FFFFFF?text=ALIOU';"
-            alt="Photo de presse Aliou"
-            class="w-full h-full object-cover object-center"
+            onerror="this.onerror=null;this.src='https://placehold.co/600x750/222328/FFFFFF?text=ALIOU';"
+            alt="Aliou — Photo de presse"
           />
         </div>
       </div>
-
     </div>
-  </section>
+  </main>
 
 
   <!-- =====================================================================
        PAGE 2 : PROFIL (S'ARRÊTE SOUS LA BARRE D'ONGLETS)
   ====================================================================== -->
-  <div id="profileView" class="hidden min-h-screen w-full bg-[#050505] text-white flex flex-col justify-between">
-    <div class="max-w-6xl w-full mx-auto px-4 sm:px-8 pt-8 pb-12 space-y-8">
-
-      <!-- TOP BAR : Nom à gauche, Ville & Rôle à droite -->
-      <header class="flex items-start justify-between gap-4">
-        <div class="flex items-center gap-4">
-          <button type="button" onclick="backToLanding()" title="Retour à l'accueil" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+  <section id="profileView" class="hidden">
+    <div class="container-main">
+      <header class="top-header">
+        <div class="header-left">
+          <button type="button" class="back-circle" onclick="goToLanding()" aria-label="Retour à l'accueil">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
             </svg>
           </button>
-          <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white">
-            Aliou
-          </h1>
+          <h2 class="page-artist-name">ALIOU</h2>
         </div>
 
-        <div class="text-right leading-snug">
-          <p class="text-xs sm:text-sm font-medium text-zinc-200">Marseille, France</p>
-          <p class="text-xs sm:text-sm text-zinc-400">DJ &amp; Producteur</p>
+        <div class="header-meta">
+          <p class="loc">Marseille &amp; Paris, France</p>
+          <p class="role">DJ &amp; Producteur</p>
         </div>
       </header>
 
-      <!-- HERO SPLIT : VIDÉO SBX À GAUCHE + CARTE GENRES/BPM/BIO À DROITE -->
-      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        
-        <!-- Bloc Gauche : Vidéo SBX Radio (sans poster photo pour éviter tout affichage photo) -->
-        <div class="lg:col-span-7 rounded-[24px] overflow-hidden bg-[#141417] border border-white/10 flex items-center justify-center relative min-h-[300px] sm:min-h-[420px]">
+      <div class="hero-grid">
+        <!-- Vidéo SBX en MP4 -->
+        <div class="video-box">
           <video
-            id="heroSbxVideo"
+            id="sbxHeroVideo"
             controls
             autoplay
             muted
             loop
             playsinline
             preload="auto"
-            class="w-full h-full object-cover bg-black"
           >
-            <source src="SBX%20RADIO%2016:9%20leger.mov" type="video/mp4" />
-            <source src="SBX%20RADIO%2016:9%20leger.mov" type="video/quicktime" />
+            <source src="SBX%20RADIO%20leger.mp4" type="video/mp4" />
           </video>
         </div>
 
-        <!-- Bloc Droit : Genres + BPM + Bio Complète + Bouton + vert lime -->
-        <div class="lg:col-span-5 rounded-[24px] bg-[#141417] border border-white/10 p-6 sm:p-8 flex flex-col justify-between relative">
-          <div class="space-y-6">
-            <div class="flex items-start justify-between gap-4">
-              <div class="space-y-2.5">
-                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">Genres</p>
-                <div class="flex flex-wrap gap-2">
-                  <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-[#5B61EB] text-white">
-                    Disco Noir
-                  </span>
-                  <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-[#5B61EB] text-white">
-                    Indie Dance
-                  </span>
-                  <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-[#5B61EB] text-white">
-                    EBM
-                  </span>
-                  <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-[#5B61EB] text-white">
-                    Remixes &amp; Édits
-                  </span>
+        <!-- Colonne droite : Genres, BPM, Bio aperçu + bouton "+" et Player SoundCloud -->
+        <div class="right-column">
+          <div class="bio-card">
+            <div>
+              <div class="meta-row">
+                <div>
+                  <p class="section-eyebrow">GENRES</p>
+                  <div class="genre-pills">
+                    <span class="pill-indigo">Disco Noir</span>
+                    <span class="pill-indigo">Indie Dance</span>
+                    <span class="pill-indigo">EBM</span>
+                  </div>
+                </div>
+
+                <div class="bpm-box">
+                  <p class="section-eyebrow">BPM</p>
+                  <p class="bpm-value">120–138</p>
                 </div>
               </div>
 
-              <div class="text-right shrink-0">
-                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">BPM</p>
-                <p class="font-display text-xl sm:text-2xl font-bold text-white mt-1.5">120–138</p>
+              <div style="margin-top: 18px;">
+                <p class="section-eyebrow">BIOGRAPHIE</p>
+                <p class="bio-preview">
+                  Auteur et compositeur, Aliou prolonge sur la piste son amour de l’écriture : un jeu d’assemblage bien à lui, aux gimmicks accrocheurs et élans plus intimes. Binôme sur le projet de sa sœur Marguerite Thiam pendant deux ans de tournée, il s’est aussi nourri de collaborations studio très variées, de Twinsmatic à Feu! Chatterton. Il retient de ses rencontres un certain goût pour le grand écart : synthés séquencés et percussions vivantes se croisent dans ses sets, au fil d’une sélection riche de trouvailles et remixes. Avec, souvent bien sûr, une de ses compositions, bouclée le matin même... &lt;3
+                </p>
               </div>
             </div>
 
-            <!-- Bio Complète -->
-            <div class="space-y-2.5 pt-2">
-              <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">Bio Complète</p>
-              <p id="fullBioText" class="bio-fade text-sm sm:text-[15px] text-zinc-200 leading-relaxed max-h-[165px] overflow-hidden transition-all duration-300">
-                Auteur et compositeur, Aliou prolonge sur la piste son amour de l’écriture : un jeu d’assemblage bien à lui, aux gimmicks accrocheurs et élans plus intimes. Binôme sur le projet de sa sœur Marguerite Thiam pendant deux ans de tournée, il s’est aussi nourri de collaborations studio très variées, de Twinsmatic à Feu! Chatterton. Il retient de ses rencontres un certain goût pour le grand écart : synthés séquencés et percussions vivantes se croisent dans ses sets, au fil d’une sélection riche de trouvailles et remixes. Avec, souvent bien sûr, une de ses compositions, bouclée le matin même... &lt;3
-              </p>
-            </div>
-          </div>
-
-          <!-- Bouton rond vert lime "+" -->
-          <div class="flex justify-end pt-4">
-            <button type="button" id="bioExpandBtn" onclick="toggleBioExpand()" aria-label="Lire toute la bio" class="w-10 h-10 rounded-full bg-[#C8F938] hover:brightness-110 active:scale-95 text-black flex items-center justify-center font-bold shadow-lg transition cursor-pointer">
-              <svg id="bioPlusIcon" class="w-5 h-5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 5v14M5 12h14" />
+            <button type="button" class="bio-plus-btn" onclick="openBioDrawer()" aria-label="Ouvrir la biographie complète">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
               </svg>
             </button>
           </div>
+
+          <!-- Accès direct à un set SoundCloud sur la page profil -->
+          <div class="quick-set-card">
+            <div class="quick-set-top">
+              <span class="quick-set-badge">SET EN ÉCOUTE • EBM / CLUB</span>
+              <a href="https://soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm" target="_blank" rel="noopener noreferrer" class="quick-set-link">
+                SoundCloud ↗
+              </a>
+            </div>
+            <iframe
+              width="100%"
+              height="120"
+              scrolling="no"
+              frameborder="no"
+              allow="autoplay"
+              style="border-radius: 12px;"
+              src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
+            ></iframe>
+          </div>
         </div>
+      </div>
 
-      </section>
-
-      <!-- ICÔNES RÉSEAUX SOUS LA VIDÉO : SOUNDCLOUD & INSTAGRAM -->
-      <div class="flex items-center gap-5 px-2 -mt-2">
-        <a href="https://soundcloud.com/nathanthiam" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud" title="SoundCloud" class="text-zinc-300 hover:text-[#C8F938] transition">
-          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+      <!-- Icônes réseaux : uniquement SoundCloud & Instagram -->
+      <div class="socials-row">
+        <a href="https://soundcloud.com/nathanthiam" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud" class="social-icon-link">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
             <path d="M11.56 8.87V17h8.76c1.85 0 3.35-1.5 3.35-3.35 0-1.72-1.3-3.13-2.97-3.32-.41-2.55-2.62-4.5-5.29-4.5-1.58 0-3 .69-3.98 1.78-.12-.02-.25-.04-.37-.04-.28 0-.5.22-.5.5v.8zm-2.1 1.48c-.28 0-.5.22-.5.5V17h1v-6.15c0-.28-.22-.5-.5-.5zm-2.1 1.3c-.28 0-.5.22-.5.5V17h1v-4.85c0-.28-.22-.5-.5-.5zm-2.1 1.1c-.28 0-.5.22-.5.5V17h1v-3.75c0-.28-.22-.5-.5-.5zm-2.1 1.25c-.28 0-.5.22-.5.5V17h1v-2.5c0-.28-.22-.5-.5-.5z"/>
           </svg>
         </a>
-
-        <a href="https://www.instagram.com/nathanthiam/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="text-zinc-300 hover:text-[#C8F938] transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+        <a href="https://www.instagram.com/nathanthiam/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-icon-link">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
             <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
             <circle cx="12" cy="12" r="4" />
             <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
@@ -246,185 +1191,144 @@ html_content = """<!DOCTYPE html>
         </a>
       </div>
 
-      <!-- MENU D'ONGLETS EN BAS DE LA PAGE 2 (CHAQUE CLIC OUVRE SA PAGE DÉDIÉE) -->
-      <nav aria-label="Navigation catégories" class="flex items-center justify-center gap-7 sm:gap-12 flex-wrap pt-4 pb-2 border-t border-white/10">
-        <button type="button" onclick="openSubPage('videos')" class="text-base sm:text-lg font-medium text-zinc-400 hover:text-white transition cursor-pointer">
-          Vidéos
-        </button>
-        <button type="button" onclick="openSubPage('musique')" class="text-base sm:text-lg font-medium text-zinc-400 hover:text-white transition cursor-pointer">
-          Musique
-        </button>
-        <button type="button" onclick="openSubPage('beenthere')" class="text-base sm:text-lg font-medium text-zinc-400 hover:text-white transition cursor-pointer">
-          Been there
-        </button>
-        <button type="button" onclick="openSubPage('photos')" class="text-base sm:text-lg font-medium text-zinc-400 hover:text-white transition cursor-pointer">
-          Photos
-        </button>
+      <!-- Barre d'onglets : ouvre uniquement la page dédiée, rien en dessous -->
+      <nav class="tabs-bar" aria-label="Sections">
+        <button type="button" class="tab-btn" onclick="openCategoryPage('videos')">Vidéos</button>
+        <button type="button" class="tab-btn" onclick="openCategoryPage('musique')">Musique</button>
+        <button type="button" class="tab-btn" onclick="openCategoryPage('beenthere')">Been there</button>
+        <button type="button" class="tab-btn" onclick="openCategoryPage('photos')">Photos</button>
       </nav>
-
     </div>
+  </section>
+
+
+  <!-- =====================================================================
+       PANNEAU BIOGRAPHIE COMPLÈTE (ANIMATION AU CLIC SUR LE + VERT LIME)
+  ====================================================================== -->
+  <div id="bioDrawerBackdrop" onclick="handleBackdropClick(event)">
+    <aside class="bio-drawer-panel" role="dialog" aria-modal="true" aria-label="Biographie">
+      <div class="bio-drawer-header">
+        <h3 class="bio-drawer-title">Biographie</h3>
+        <button type="button" class="bio-close-btn" onclick="closeBioDrawer()" aria-label="Fermer la biographie">✕</button>
+      </div>
+
+      <div class="bio-drawer-body">
+        <div>
+          <p class="bio-drawer-label">BIOGRAPHIE COMPLÈTE</p>
+          <p class="bio-drawer-text">
+            Auteur et compositeur, Aliou prolonge sur la piste son amour de l’écriture : un jeu d’assemblage bien à lui, aux gimmicks accrocheurs et élans plus intimes. Binôme sur le projet de sa sœur Marguerite Thiam pendant deux ans de tournée, il s’est aussi nourri de collaborations studio très variées, de Twinsmatic à Feu! Chatterton. Il retient de ses rencontres un certain goût pour le grand écart : synthés séquencés et percussions vivantes se croisent dans ses sets, au fil d’une sélection riche de trouvailles et remixes. Avec, souvent bien sûr, une de ses compositions, bouclée le matin même... &lt;3
+          </p>
+        </div>
+      </div>
+    </aside>
   </div>
 
 
   <!-- =====================================================================
-       PAGES DÉDIÉES PAR CATÉGORIE (S'OUVRENT UNIQUEMENT AU CLIC, RIEN EN DESSOUS)
+       PAGES DÉDIÉES PAR CATÉGORIE (S'AFFICHENT UNIQUEMENT AU CLIC)
   ====================================================================== -->
-  <div id="subPageContainer" class="hidden min-h-screen w-full bg-[#050505] text-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-8 pb-16 space-y-8">
-
-      <!-- Barre supérieure commune aux sous-pages avec retour au profil & navigation -->
-      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
-        <div class="flex items-center gap-3.5">
-          <button type="button" onclick="backToProfile()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+  <section id="subPageView" class="hidden">
+    <div class="container-main">
+      <header class="sub-header">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <button type="button" class="btn-back-profile" onclick="goToProfile()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
             </svg>
             <span>Profil</span>
           </button>
-          <span class="font-display text-xl sm:text-2xl font-bold text-white">Aliou</span>
+          <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; text-transform: uppercase;">ALIOU</span>
         </div>
 
-        <nav class="flex items-center gap-5 sm:gap-8 flex-wrap">
-          <button type="button" data-tab="videos" onclick="openSubPage('videos')" class="sub-tab text-sm sm:text-base font-medium text-zinc-400 hover:text-white transition cursor-pointer">
-            Vidéos
-          </button>
-          <button type="button" data-tab="musique" onclick="openSubPage('musique')" class="sub-tab text-sm sm:text-base font-medium text-zinc-400 hover:text-white transition cursor-pointer">
-            Musique
-          </button>
-          <button type="button" data-tab="beenthere" onclick="openSubPage('beenthere')" class="sub-tab text-sm sm:text-base font-medium text-zinc-400 hover:text-white transition cursor-pointer">
-            Been there
-          </button>
-          <button type="button" data-tab="photos" onclick="openSubPage('photos')" class="sub-tab text-sm sm:text-base font-medium text-zinc-400 hover:text-white transition cursor-pointer">
-            Photos
-          </button>
+        <nav class="sub-nav" aria-label="Navigation catégories">
+          <button type="button" data-cat="videos" class="tab-btn" onclick="openCategoryPage('videos')">Vidéos</button>
+          <button type="button" data-cat="musique" class="tab-btn" onclick="openCategoryPage('musique')">Musique</button>
+          <button type="button" data-cat="beenthere" class="tab-btn" onclick="openCategoryPage('beenthere')">Been there</button>
+          <button type="button" data-cat="photos" class="tab-btn" onclick="openCategoryPage('photos')">Photos</button>
         </nav>
       </header>
 
-
-      <!-- 1. SOUS-PAGE VIDÉOS -->
-      <section id="page-videos" class="sub-page hidden space-y-6">
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Vidéos</h2>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div class="lg:col-span-7 rounded-[24px] overflow-hidden bg-[#141417] border border-white/10">
-            <video
-              id="mainGalleryPlayer"
-              controls
-              playsinline
-              preload="metadata"
-              class="w-full aspect-video object-cover bg-black"
-            >
-              <source id="mainGallerySource" src="SBX%20RADIO%2016:9%20leger.mov" type="video/mp4" />
+      <!-- 1. VIDÉOS -->
+      <div id="cat-videos" class="cat-panel hidden">
+        <h2 class="sub-section-title">Vidéos</h2>
+        <div class="videos-layout">
+          <div class="player-card">
+            <video id="galleryVideoEl" controls playsinline preload="metadata">
+              <source id="galleryVideoSrc" src="SBX%20RADIO%20leger.mp4" type="video/mp4" />
             </video>
-            <div class="px-5 py-3.5 bg-[#141417] flex items-center justify-between gap-3">
-              <p id="mainGalleryCaption" class="text-sm font-semibold text-white">SBX Radio — Live Session (16:9)</p>
-              <span id="mainGalleryTag" class="px-3 py-0.5 rounded-full text-[11px] font-bold uppercase bg-[#5B61EB] text-white">LIVE SET</span>
+            <div class="player-caption">
+              <p id="galleryVideoCaption" style="font-size: 14px; font-weight: 600;">SBX Radio — Live Session</p>
+              <span id="galleryVideoTag" class="tag-pill-sm">LIVE SET</span>
             </div>
           </div>
 
-          <div id="videoPlaylist" class="lg:col-span-5 space-y-3">
-            <button
-              type="button"
-              onclick="selectVideo(this, 'SBX%20RADIO%2016:9%20leger.mov', 'SBX Radio — Live Session (16:9)', 'LIVE SET')"
-              class="video-card w-full text-left rounded-[20px] p-3.5 bg-[#C8F938] text-black flex items-center gap-3.5 transition cursor-pointer"
-            >
-              <div class="w-24 h-16 rounded-xl overflow-hidden bg-black shrink-0 flex items-center justify-center text-xs font-bold text-[#C8F938]">
-                SBX
-              </div>
-              <div class="flex-1 min-w-0 space-y-1">
-                <div class="flex justify-end">
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-[#5B61EB] text-white">LIVE SET</span>
+          <div class="playlist-col">
+            <button type="button" class="video-item active" onclick="pickVideo(this, 'SBX%20RADIO%20leger.mp4', 'SBX Radio — Live Session', 'LIVE SET')">
+              <div class="video-thumb-badge">SBX</div>
+              <div style="flex: 1; min-width: 0;">
+                <div style="display: flex; justify-content: flex-end; margin-bottom: 4px;">
+                  <span class="tag-pill-sm">LIVE SET</span>
                 </div>
-                <p class="font-semibold text-sm leading-snug truncate">SBX Radio — Live Session</p>
-                <p class="text-xs opacity-75">Format 16:9</p>
+                <p style="font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">SBX Radio — Live Session</p>
+                <p style="font-size: 11.5px; opacity: 0.72;">Session live</p>
               </div>
             </button>
 
-            <button
-              type="button"
-              onclick="selectVideo(this, 'LA%20203%2016:9.mp4', 'La 203 Festiv’ — Extrait Live', 'FESTIVAL')"
-              class="video-card w-full text-left rounded-[20px] p-3.5 bg-[#161619] hover:bg-[#1E1E23] text-white border border-white/10 flex items-center gap-3.5 transition cursor-pointer"
-            >
-              <div class="w-24 h-16 rounded-xl overflow-hidden bg-zinc-900 shrink-0 flex items-center justify-center text-xs text-zinc-400">
-                16:9
-              </div>
-              <div class="flex-1 min-w-0 space-y-1">
-                <div class="flex justify-end">
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-[#5B61EB] text-white">FESTIVAL</span>
+            <button type="button" class="video-item" onclick="pickVideo(this, 'LA%20203%2016:9.mp4', 'La 203 Festiv’ — Extrait Live', 'FESTIVAL')">
+              <div class="video-thumb-badge">16:9</div>
+              <div style="flex: 1; min-width: 0;">
+                <div style="display: flex; justify-content: flex-end; margin-bottom: 4px;">
+                  <span class="tag-pill-sm">FESTIVAL</span>
                 </div>
-                <p class="font-semibold text-sm leading-snug truncate">La 203 Festiv’</p>
-                <p class="text-xs text-zinc-400">Extrait vidéo</p>
+                <p style="font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">La 203 Festiv’</p>
+                <p style="font-size: 11.5px; color: var(--text-muted);">Extrait vidéo</p>
               </div>
             </button>
 
-            <button
-              type="button"
-              onclick="selectVideo(this, 'LONDON%20BOAT%2016:9%20leger.mov', 'London Boat — Set Londres', 'LONDRES')"
-              class="video-card w-full text-left rounded-[20px] p-3.5 bg-[#161619] hover:bg-[#1E1E23] text-white border border-white/10 flex items-center gap-3.5 transition cursor-pointer"
-            >
-              <div class="w-24 h-16 rounded-xl overflow-hidden bg-zinc-900 shrink-0 flex items-center justify-center text-xs text-zinc-400">
-                16:9
-              </div>
-              <div class="flex-1 min-w-0 space-y-1">
-                <div class="flex justify-end">
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-[#5B61EB] text-white">LONDRES</span>
+            <button type="button" class="video-item" onclick="pickVideo(this, 'LONDON%20BOAT%2016:9%20leger.mov', 'London Boat — Set Londres', 'LONDRES')">
+              <div class="video-thumb-badge">16:9</div>
+              <div style="flex: 1; min-width: 0;">
+                <div style="display: flex; justify-content: flex-end; margin-bottom: 4px;">
+                  <span class="tag-pill-sm">LONDRES</span>
                 </div>
-                <p class="font-semibold text-sm leading-snug truncate">London Boat</p>
-                <p class="text-xs text-zinc-400">Extrait vidéo</p>
+                <p style="font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">London Boat</p>
+                <p style="font-size: 11.5px; color: var(--text-muted);">Extrait vidéo</p>
               </div>
             </button>
 
-            <button
-              type="button"
-              onclick="selectVideo(this, 'SOLIDAYS%20PART%202%20leger.mov', 'Solidays — Sur scène & platines', 'FESTIVAL')"
-              class="video-card w-full text-left rounded-[20px] p-3.5 bg-[#161619] hover:bg-[#1E1E23] text-white border border-white/10 flex items-center gap-3.5 transition cursor-pointer"
-            >
-              <div class="w-24 h-16 rounded-xl overflow-hidden bg-zinc-900 shrink-0 flex items-center justify-center text-xs text-zinc-400">
-                LIVE
-              </div>
-              <div class="flex-1 min-w-0 space-y-1">
-                <div class="flex justify-end">
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-[#5B61EB] text-white">FESTIVAL</span>
+            <button type="button" class="video-item" onclick="pickVideo(this, 'SOLIDAYS%20PART%202%20leger.mov', 'Solidays — Sur scène & platines', 'FESTIVAL')">
+              <div class="video-thumb-badge">LIVE</div>
+              <div style="flex: 1; min-width: 0;">
+                <div style="display: flex; justify-content: flex-end; margin-bottom: 4px;">
+                  <span class="tag-pill-sm">FESTIVAL</span>
                 </div>
-                <p class="font-semibold text-sm leading-snug truncate">Solidays (Part 2)</p>
-                <p class="text-xs text-zinc-400">Extrait live</p>
+                <p style="font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Solidays (Part 2)</p>
+                <p style="font-size: 11.5px; color: var(--text-muted);">Extrait live</p>
               </div>
             </button>
 
-            <button
-              type="button"
-              onclick="selectVideo(this, 'SOLIDAYS%209:16%20leger.mov', 'Solidays — Format Vertical 9:16', 'FESTIVAL')"
-              class="video-card w-full text-left rounded-[20px] p-3.5 bg-[#161619] hover:bg-[#1E1E23] text-white border border-white/10 flex items-center gap-3.5 transition cursor-pointer"
-            >
-              <div class="w-24 h-16 rounded-xl overflow-hidden bg-zinc-900 shrink-0 flex items-center justify-center text-xs text-zinc-400">
-                9:16
-              </div>
-              <div class="flex-1 min-w-0 space-y-1">
-                <div class="flex justify-end">
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-[#5B61EB] text-white">FESTIVAL</span>
+            <button type="button" class="video-item" onclick="pickVideo(this, 'SOLIDAYS%209:16%20leger.mov', 'Solidays — Format Vertical 9:16', 'FESTIVAL')">
+              <div class="video-thumb-badge">9:16</div>
+              <div style="flex: 1; min-width: 0;">
+                <div style="display: flex; justify-content: flex-end; margin-bottom: 4px;">
+                  <span class="tag-pill-sm">FESTIVAL</span>
                 </div>
-                <p class="font-semibold text-sm leading-snug truncate">Solidays (Format 9:16)</p>
-                <p class="text-xs text-zinc-400">Extrait vertical</p>
+                <p style="font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Solidays (Format 9:16)</p>
+                <p style="font-size: 11.5px; color: var(--text-muted);">Extrait vertical</p>
               </div>
             </button>
           </div>
         </div>
-      </section>
+      </div>
 
-
-      <!-- 2. SOUS-PAGE MUSIQUE (2 SETS + 1 COMPO/REMIX SOUNDCLOUD) -->
-      <section id="page-musique" class="sub-page hidden space-y-6">
-        <div class="flex items-baseline justify-between gap-4 flex-wrap">
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Musique</h2>
-          <span class="text-xs sm:text-sm text-zinc-400">DJ Sets &amp; Production</span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Set 1 : Dark Club Energy / EBM -->
-          <div class="rounded-[24px] bg-[#141417] border border-white/10 p-5 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#5B61EB] text-white">DJ Set • Dark Club Energy / EBM</span>
-              <a href="https://soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm" target="_blank" rel="noopener noreferrer" class="text-xs text-zinc-300 hover:text-[#C8F938] font-medium shrink-0">
+      <!-- 2. MUSIQUE -->
+      <div id="cat-musique" class="cat-panel hidden">
+        <h2 class="sub-section-title">Musique</h2>
+        <div class="music-grid">
+          <div class="music-card">
+            <div class="music-card-top">
+              <span class="pill-indigo">DJ Set • Dark Club Energy / EBM</span>
+              <a href="https://soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm" target="_blank" rel="noopener noreferrer" style="font-size: 12px; color: var(--text-muted);">
                 SoundCloud ↗
               </a>
             </div>
@@ -434,16 +1338,15 @@ html_content = """<!DOCTYPE html>
               scrolling="no"
               frameborder="no"
               allow="autoplay"
-              class="rounded-xl"
+              style="border-radius: 14px;"
               src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
             ></iframe>
           </div>
 
-          <!-- Set 2 : Disco Noir & Indie Dance -->
-          <div class="rounded-[24px] bg-[#141417] border border-white/10 p-5 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#5B61EB] text-white">DJ Set • Disco Noir &amp; Indie Dance</span>
-              <a href="https://soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance" target="_blank" rel="noopener noreferrer" class="text-xs text-zinc-300 hover:text-[#C8F938] font-medium shrink-0">
+          <div class="music-card">
+            <div class="music-card-top">
+              <span class="pill-indigo">DJ Set • Disco Noir &amp; Indie Dance</span>
+              <a href="https://soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance" target="_blank" rel="noopener noreferrer" style="font-size: 12px; color: var(--text-muted);">
                 SoundCloud ↗
               </a>
             </div>
@@ -453,16 +1356,15 @@ html_content = """<!DOCTYPE html>
               scrolling="no"
               frameborder="no"
               allow="autoplay"
-              class="rounded-xl"
+              style="border-radius: 14px;"
               src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
             ></iframe>
           </div>
 
-          <!-- Compo / Remix : Too Many Nights (Nu Funk Remix) -->
-          <div class="md:col-span-2 rounded-[24px] bg-[#141417] border border-white/10 p-5 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full text-xs font-bold uppercase bg-[#C8F938] text-black">Compo / Remix • Aliou ft. Dtweezer — Too Many Nights</span>
-              <a href="https://soundcloud.com/nathanthiam/aliou-ft-dtweezer-too-many-nights-nu-funk-remix" target="_blank" rel="noopener noreferrer" class="text-xs text-zinc-300 hover:text-[#C8F938] font-medium shrink-0">
+          <div class="music-card full-span">
+            <div class="music-card-top">
+              <span class="venue-badge-lime">COMPO / REMIX • ALIOU FT. DTWEEZER — TOO MANY NIGHTS</span>
+              <a href="https://soundcloud.com/nathanthiam/aliou-ft-dtweezer-too-many-nights-nu-funk-remix" target="_blank" rel="noopener noreferrer" style="font-size: 12px; color: var(--text-muted);">
                 SoundCloud ↗
               </a>
             </div>
@@ -472,262 +1374,218 @@ html_content = """<!DOCTYPE html>
               scrolling="no"
               frameborder="no"
               allow="autoplay"
-              class="rounded-xl"
+              style="border-radius: 14px;"
               src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/aliou-ft-dtweezer-too-many-nights-nu-funk-remix&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
             ></iframe>
           </div>
         </div>
-      </section>
+      </div>
 
-
-      <!-- 3. SOUS-PAGE BEEN THERE (LIEUX & SCÈNES) -->
-      <section id="page-beenthere" class="sub-page hidden space-y-6">
-        <div class="flex items-baseline justify-between gap-4 flex-wrap">
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Been there</h2>
-          <span class="text-xs sm:text-sm text-zinc-400">Clubs, festivals &amp; scènes</span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div class="rounded-[22px] bg-[#141417] border border-white/10 p-6 space-y-3">
-            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-[#C8F938] text-black">Paris • Clubs &amp; Quais</span>
-            <p class="text-sm sm:text-base text-zinc-200 leading-relaxed">
+      <!-- 3. BEEN THERE -->
+      <div id="cat-beenthere" class="cat-panel hidden">
+        <h2 class="sub-section-title">Been there</h2>
+        <div class="venues-grid">
+          <div class="venue-card">
+            <span class="venue-badge-lime">PARIS • CLUBS &amp; QUAIS</span>
+            <p class="venue-list">
               La Communion / Debonair (Cité de la Mode) • Le Trabendo • Le Cargo • Club Haussmann • Folies Pigalle • Pop-up du Label • Papillon
             </p>
           </div>
 
-          <div class="rounded-[22px] bg-[#141417] border border-white/10 p-6 space-y-3">
-            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-[#5B61EB] text-white">Salles &amp; Festivals</span>
-            <p class="text-sm sm:text-base text-zinc-200 leading-relaxed">
+          <div class="venue-card">
+            <span class="venue-badge-indigo">SALLES &amp; FESTIVALS</span>
+            <p class="venue-list">
               L’Olympia • Le Bataclan • La Cigale • Solidays • Rock en Seine • Fête de l’Humanité • Printemps de Bourges • Nuits de Fourvière • Musilac • Cabourg Mon Amour • La 203 Festiv’
             </p>
           </div>
 
-          <div class="rounded-[22px] bg-[#141417] border border-white/10 p-6 space-y-3">
-            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-white text-black">International &amp; Résidences</span>
-            <p class="text-sm sm:text-base text-zinc-200 leading-relaxed">
+          <div class="venue-card">
+            <span class="venue-badge-white">INTERNATIONAL &amp; RÉSIDENCES</span>
+            <p class="venue-list">
               Marseille • Montreux Jazz Festival • Les Nuits Botaniques (Bruxelles) • Stereo Covent Garden &amp; London Boat (Londres) • Zandari Festa · Musinsa Garage (Séoul)
             </p>
           </div>
         </div>
-      </section>
+      </div>
 
-
-      <!-- 4. SOUS-PAGE PHOTOS -->
-      <section id="page-photos" class="sub-page hidden space-y-6">
-        <div class="flex items-center justify-between">
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Photos</h2>
-          <button type="button" onclick="openLightbox(0)" class="text-sm text-zinc-300 hover:text-white inline-flex items-center gap-1.5 transition cursor-pointer">
-            <span>Ouvrir en plein écran</span>
-            <span>›</span>
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div onclick="openLightbox(0)" class="group relative aspect-[3/4] rounded-[24px] overflow-hidden bg-[#141417] border border-white/10 cursor-pointer">
-            <img src="photo%20d'accueil%20pres.jpg" alt="Portrait Presse" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" />
-            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-end justify-between">
+      <!-- 4. PHOTOS -->
+      <div id="cat-photos" class="cat-panel hidden">
+        <h2 class="sub-section-title">Photos</h2>
+        <div class="photos-grid">
+          <div class="photo-tile" onclick="openLightbox(0)">
+            <img src="photo%20d'accueil%20pres.jpg" alt="Portrait officiel" />
+            <div class="photo-overlay">
               <div>
-                <p class="text-[11px] font-bold uppercase text-[#C8F938]">Presse</p>
-                <p class="text-sm font-semibold text-white">Portrait officiel</p>
+                <p class="photo-cat">PRESSE</p>
+                <p class="photo-name">Portrait officiel</p>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-black/70 border border-white/20 text-[11px] font-medium">01 / 05</span>
+              <span class="photo-index">01 / 05</span>
             </div>
           </div>
 
-          <div onclick="openLightbox(1)" class="group relative aspect-[3/4] rounded-[24px] overflow-hidden bg-[#141417] border border-white/10 cursor-pointer">
-            <img src="OLYMPIA.PNG" alt="L'Olympia" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" />
-            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-end justify-between">
+          <div class="photo-tile" onclick="openLightbox(1)">
+            <img src="OLYMPIA.PNG" alt="L'Olympia" />
+            <div class="photo-overlay">
               <div>
-                <p class="text-[11px] font-bold uppercase text-[#C8F938]">Paris</p>
-                <p class="text-sm font-semibold text-white">L’Olympia</p>
+                <p class="photo-cat">PARIS</p>
+                <p class="photo-name">L’Olympia</p>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-black/70 border border-white/20 text-[11px] font-medium">02 / 05</span>
+              <span class="photo-index">02 / 05</span>
             </div>
           </div>
 
-          <div onclick="openLightbox(2)" class="group relative aspect-[3/4] rounded-[24px] overflow-hidden bg-[#141417] border border-white/10 cursor-pointer">
-            <img src="SHUKRAN%20STEREO.jpg" alt="Shukran Stereo" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" />
-            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-end justify-between">
+          <div class="photo-tile" onclick="openLightbox(2)">
+            <img src="SHUKRAN%20STEREO.jpg" alt="Shukran Stereo" />
+            <div class="photo-overlay">
               <div>
-                <p class="text-[11px] font-bold uppercase text-[#C8F938]">Club &amp; Soirée</p>
-                <p class="text-sm font-semibold text-white">Shukran Stereo</p>
+                <p class="photo-cat">CLUB &amp; SOIRÉE</p>
+                <p class="photo-name">Shukran Stereo</p>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-black/70 border border-white/20 text-[11px] font-medium">03 / 05</span>
+              <span class="photo-index">03 / 05</span>
             </div>
           </div>
 
-          <div onclick="openLightbox(3)" class="group relative aspect-[3/4] rounded-[24px] overflow-hidden bg-[#141417] border border-white/10 cursor-pointer">
-            <img src="in%20the%20studio%20twinsmatic.jpeg" alt="En studio avec Twinsmatic" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" />
-            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-end justify-between">
+          <div class="photo-tile" onclick="openLightbox(3)">
+            <img src="in%20the%20studio%20twinsmatic.jpeg" alt="Twinsmatic" />
+            <div class="photo-overlay">
               <div>
-                <p class="text-[11px] font-bold uppercase text-[#C8F938]">Studio</p>
-                <p class="text-sm font-semibold text-white">Twinsmatic</p>
+                <p class="photo-cat">STUDIO</p>
+                <p class="photo-name">Twinsmatic</p>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-black/70 border border-white/20 text-[11px] font-medium">04 / 05</span>
+              <span class="photo-index">04 / 05</span>
             </div>
           </div>
 
-          <div onclick="openLightbox(4)" class="group relative aspect-[3/4] rounded-[24px] overflow-hidden bg-[#141417] border border-white/10 cursor-pointer">
+          <div class="photo-tile" onclick="openLightbox(4)">
             <img
               src="FETE-DE-L-HUMA.jpg"
-              onerror="this.onerror=null;this.src='https://placehold.co/600x800/161619/C8F938?text=FETE+DE+L%27HUMA';"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x800/141417/C8F938?text=FETE+DE+L%27HUMA';"
               alt="Fête de l'Huma"
-              class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
             />
-            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-end justify-between">
+            <div class="photo-overlay">
               <div>
-                <p class="text-[11px] font-bold uppercase text-[#C8F938]">Festival</p>
-                <p class="text-sm font-semibold text-white">Fête de l’Huma</p>
+                <p class="photo-cat">FESTIVAL</p>
+                <p class="photo-name">Fête de l’Huma</p>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-black/70 border border-white/20 text-[11px] font-medium">05 / 05</span>
+              <span class="photo-index">05 / 05</span>
             </div>
           </div>
         </div>
-      </section>
-
+      </div>
     </div>
-  </div>
+  </section>
 
 
-  <!-- LIGHTBOX PLEIN ÉCRAN POUR LES PHOTOS -->
-  <div id="photoLightbox" class="hidden fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4">
-    <button type="button" onclick="closeLightbox()" aria-label="Fermer" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg cursor-pointer">✕</button>
-    <button type="button" onclick="stepLightbox(-1)" aria-label="Précédente" class="absolute left-4 sm:left-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xl cursor-pointer">‹</button>
-    <div class="max-w-3xl max-h-[85vh] flex flex-col items-center gap-3">
-      <img id="lightboxImg" src="" alt="" class="max-h-[75vh] w-auto rounded-2xl object-contain" />
-      <p id="lightboxLabel" class="text-sm font-semibold text-white"></p>
+  <!-- LIGHTBOX PHOTOS -->
+  <div id="lightboxModal">
+    <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Fermer">✕</button>
+    <button type="button" class="lightbox-nav prev" onclick="stepLightbox(-1)" aria-label="Précédente">‹</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImage" src="" alt="" />
+      <p id="lightboxCaption" style="font-size: 14px; font-weight: 600;"></p>
     </div>
-    <button type="button" onclick="stepLightbox(1)" aria-label="Suivante" class="absolute right-4 sm:right-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xl cursor-pointer">›</button>
+    <button type="button" class="lightbox-nav next" onclick="stepLightbox(1)" aria-label="Suivante">›</button>
   </div>
 
   <script>
-    // Page 1 -> Page 2
-    function openProfile() {
-      document.getElementById('landingView').classList.add('hidden');
-      document.getElementById('subPageContainer').classList.add('hidden');
-      document.getElementById('profileView').classList.remove('hidden');
-      const heroVid = document.getElementById('heroSbxVideo');
-      if (heroVid) {
-        heroVid.play().catch(() => {});
-      }
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
-
-    // Page 2 -> Page 1
-    function backToLanding() {
-      const heroVid = document.getElementById('heroSbxVideo');
-      if (heroVid) heroVid.pause();
+    function goToLanding() {
+      const vid = document.getElementById('sbxHeroVideo');
+      if (vid) vid.pause();
+      document.body.classList.remove('dark-mode');
       document.getElementById('profileView').classList.add('hidden');
-      document.getElementById('subPageContainer').classList.add('hidden');
+      document.getElementById('subPageView').classList.add('hidden');
       document.getElementById('landingView').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    // Sous-page -> Page 2 (Profil)
-    function backToProfile() {
-      const galleryVid = document.getElementById('mainGalleryPlayer');
-      if (galleryVid) galleryVid.pause();
-      document.getElementById('subPageContainer').classList.add('hidden');
+    function goToProfile() {
+      const gVid = document.getElementById('galleryVideoEl');
+      if (gVid) gVid.pause();
+      document.body.classList.add('dark-mode');
+      document.getElementById('landingView').classList.add('hidden');
+      document.getElementById('subPageView').classList.add('hidden');
       document.getElementById('profileView').classList.remove('hidden');
-      const heroVid = document.getElementById('heroSbxVideo');
-      if (heroVid) {
-        heroVid.play().catch(() => {});
-      }
+      const vid = document.getElementById('sbxHeroVideo');
+      if (vid) vid.play().catch(() => {});
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    // Ouvrir une seule page catégorie dédiée (rien en dessous)
-    function openSubPage(pageKey) {
-      const heroVid = document.getElementById('heroSbxVideo');
-      if (heroVid) heroVid.pause();
+    function openCategoryPage(categoryKey) {
+      const vid = document.getElementById('sbxHeroVideo');
+      if (vid) vid.pause();
 
+      document.body.classList.add('dark-mode');
       document.getElementById('landingView').classList.add('hidden');
       document.getElementById('profileView').classList.add('hidden');
-      document.getElementById('subPageContainer').classList.remove('hidden');
+      document.getElementById('subPageView').classList.remove('hidden');
 
-      document.querySelectorAll('.sub-page').forEach(sec => sec.classList.add('hidden'));
-      const target = document.getElementById('page-' + pageKey);
-      if (target) target.classList.remove('hidden');
+      document.querySelectorAll('.cat-panel').forEach(panel => panel.classList.add('hidden'));
+      const activePanel = document.getElementById('cat-' + categoryKey);
+      if (activePanel) activePanel.classList.remove('hidden');
 
-      document.querySelectorAll('.sub-tab').forEach(btn => {
-        if (btn.dataset.tab === pageKey) {
-          btn.classList.remove('text-zinc-400');
-          btn.classList.add('text-[#C8F938]');
-        } else {
-          btn.classList.remove('text-[#C8F938]');
-          btn.classList.add('text-zinc-400');
-        }
+      document.querySelectorAll('.sub-nav .tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === categoryKey);
       });
 
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    // Déployer / replier la bio complète
-    function toggleBioExpand() {
-      const bio = document.getElementById('fullBioText');
-      const icon = document.getElementById('bioPlusIcon');
-      const isExpanded = bio.classList.contains('expanded');
+    function openBioDrawer() {
+      document.getElementById('bioDrawerBackdrop').classList.add('open');
+    }
 
-      if (isExpanded) {
-        bio.classList.remove('expanded');
-        bio.style.maxHeight = '165px';
-        icon.style.transform = 'rotate(0deg)';
-      } else {
-        bio.classList.add('expanded');
-        bio.style.maxHeight = '1000px';
-        icon.style.transform = 'rotate(45deg)';
+    function closeBioDrawer() {
+      document.getElementById('bioDrawerBackdrop').classList.remove('open');
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target.id === 'bioDrawerBackdrop') {
+        closeBioDrawer();
       }
     }
 
-    // Sélection d'une vidéo dans la sous-page Vidéos
-    function selectVideo(btn, src, caption, tag) {
-      document.querySelectorAll('.video-card').forEach(card => {
-        card.classList.remove('bg-[#C8F938]', 'text-black');
-        card.classList.add('bg-[#161619]', 'text-white', 'border', 'border-white/10');
-      });
+    function pickVideo(btn, src, caption, tag) {
+      document.querySelectorAll('.video-item').forEach(item => item.classList.remove('active'));
+      btn.classList.add('active');
 
-      btn.classList.remove('bg-[#161619]', 'text-white', 'border', 'border-white/10');
-      btn.classList.add('bg-[#C8F938]', 'text-black');
-
-      const player = document.getElementById('mainGalleryPlayer');
-      const source = document.getElementById('mainGallerySource');
+      const player = document.getElementById('galleryVideoEl');
+      const source = document.getElementById('galleryVideoSrc');
       source.src = src;
       player.load();
       player.play().catch(() => {});
 
-      document.getElementById('mainGalleryCaption').textContent = caption;
-      document.getElementById('mainGalleryTag').textContent = tag;
+      document.getElementById('galleryVideoCaption').textContent = caption;
+      document.getElementById('galleryVideoTag').textContent = tag;
     }
 
-    // Lightbox Photos
-    const galleryPhotos = [
+    const photosData = [
       { src: "photo%20d'accueil%20pres.jpg", label: "Portrait officiel — Presse" },
       { src: "OLYMPIA.PNG", label: "L’Olympia — Paris" },
       { src: "SHUKRAN%20STEREO.jpg", label: "Shukran Stereo" },
       { src: "in%20the%20studio%20twinsmatic.jpeg", label: "En studio — Twinsmatic" },
       { src: "FETE-DE-L-HUMA.jpg", label: "Fête de l’Huma" }
     ];
-    let currentPhotoIdx = 0;
+    let photoIdx = 0;
 
     function openLightbox(idx) {
-      currentPhotoIdx = idx;
-      updateLightbox();
-      document.getElementById('photoLightbox').classList.remove('hidden');
+      photoIdx = idx;
+      renderLightbox();
+      document.getElementById('lightboxModal').classList.add('open');
     }
 
     function closeLightbox() {
-      document.getElementById('photoLightbox').classList.add('hidden');
+      document.getElementById('lightboxModal').classList.remove('open');
     }
 
-    function stepLightbox(dir) {
-      currentPhotoIdx = (currentPhotoIdx + dir + galleryPhotos.length) % galleryPhotos.length;
-      updateLightbox();
+    function stepLightbox(delta) {
+      photoIdx = (photoIdx + delta + photosData.length) % photosData.length;
+      renderLightbox();
     }
 
-    function updateLightbox() {
-      const item = galleryPhotos[currentPhotoIdx];
-      document.getElementById('lightboxImg').src = item.src;
-      document.getElementById('lightboxLabel').textContent = item.label;
+    function renderLightbox() {
+      const current = photosData[photoIdx];
+      document.getElementById('lightboxImage').src = current.src;
+      document.getElementById('lightboxCaption').textContent = current.label;
     }
   </script>
 </body>
@@ -735,6 +1593,6 @@ html_content = """<!DOCTYPE html>
 """
 
 with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
+    f.write(html_code)
 
-print("index.html generated successfully")
+print("Clean index.html written.")
