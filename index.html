@@ -58,6 +58,9 @@
       text-decoration: none;
     }
 
+    /* =====================================================================
+       ANIMATIONS D'ENTRÉE PROGRESSIVES
+    ====================================================================== */
     @keyframes fadeSlideUp {
       0% {
         opacity: 0;
@@ -108,6 +111,45 @@
       transform: translateY(0);
     }
 
+    /* =====================================================================
+       PAGE 1 : INTRO
+    ====================================================================== */
+    #introPage {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      width: 100%;
+      height: 100dvh;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    #introPage.slide-out {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .intro-card {
+      position: relative;
+      width: 100%;
+      max-width: 1120px;
+      min-height: 500px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #1B1C20;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      padding: 36px 46px;
+      gap: 32px;
+    }
+
     .intro-card::before,
     .blurred-photo-panel::before {
       content: "";
@@ -137,12 +179,41 @@
       pointer-events: none;
     }
 
+    .intro-left {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      color: #FFFFFF;
+    }
+
     .intro-role {
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--lime);
+    }
+
+    .intro-name {
+      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+      font-size: clamp(48px, 5.4vw, 68px);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      color: #FFFFFF;
+    }
+
+    .intro-loc {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14.5px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 2px;
     }
 
     .intro-loc svg {
@@ -152,6 +223,63 @@
       flex-shrink: 0;
     }
 
+    .intro-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .intro-tag {
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(8px);
+    }
+
+    .intro-cta {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #08080A;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .intro-cta:hover {
+      background: var(--lime);
+      color: #08080A;
+      transform: translateY(-1px);
+    }
+
+    .intro-right {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .intro-photo {
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 4 / 5;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+      background: #222328;
+    }
+
     .intro-photo img {
       width: 100%;
       height: 100%;
@@ -159,12 +287,15 @@
       display: block;
     }
 
+    /* =====================================================================
+       PAGE PRINCIPALE
+    ====================================================================== */
     #mainSite {
       width: 100%;
       min-height: 100vh;
       background: #FFFFFF;
       color: var(--ink-dark);
-      opacity: 1;
+      opacity: 0;
       transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -173,6 +304,7 @@
     }
 
     .site-shell {
+      width: 100%;
       max-width: 1440px;
       margin: 0 auto;
       padding: 28px 34px 96px;
@@ -539,6 +671,9 @@
       color: #08080A;
     }
 
+    /* =====================================================================
+       MODALE BIO
+    ====================================================================== */
     #bioModalBackdrop {
       position: fixed;
       inset: 0;
@@ -661,6 +796,9 @@
       color: rgba(255, 255, 255, 0.94);
     }
 
+    /* =====================================================================
+       SECTIONS : PHOTOS - MUSIQUE - VENUES - VIDEOS
+    ====================================================================== */
     .content-sections {
       display: flex;
       flex-direction: column;
@@ -699,6 +837,7 @@
       color: var(--ink-muted);
     }
 
+    /* Musique */
     .music-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -733,6 +872,7 @@
       color: #08080A;
     }
 
+    /* Videos */
     .videos-grid {
       display: grid;
       grid-template-columns: 1.32fr 0.98fr;
@@ -848,6 +988,9 @@
       color: #08080A;
     }
 
+    /* =====================================================================
+       PHOTOS : CENTRE NET + LATÉRALES FLOUTÉES + VIGNETTES
+    ====================================================================== */
     .lens-photos-stage {
       position: relative;
       width: 100%;
@@ -1047,16 +1190,9 @@
       font-weight: 600;
     }
 
-    .strip-card-count {
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      font-size: 10.5px;
-      font-weight: 600;
-      flex-shrink: 0;
-    }
-
+    /* =====================================================================
+       VENUES : DÉFILEMENT CONTINU VERS LA GAUCHE EN BOUCLE
+    ====================================================================== */
     .venues-marquee-viewport {
       position: relative;
       width: 100%;
@@ -1074,13 +1210,13 @@
       will-change: transform;
     }
 
-    .venues-marquee-viewport:hover .venues-marquee-track {
-      animation-play-state: paused;
-    }
-
     @keyframes marqueeLeft {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
     }
 
     .venue-marquee-card {
@@ -1108,6 +1244,9 @@
       color: var(--lime);
     }
 
+    /* =====================================================================
+       LIGHTBOX PHOTOS
+    ====================================================================== */
     #lightboxOverlay {
       position: fixed;
       inset: 0;
@@ -1200,8 +1339,14 @@
       justify-content: center;
     }
 
+    /* =====================================================================
+       MOBILE RESPONSIVE
+    ====================================================================== */
     @media (max-width: 860px) {
-      #introPage { padding: 14px; }
+      #introPage {
+        padding: 14px;
+      }
+
       .intro-card {
         grid-template-columns: 1fr;
         min-height: auto;
@@ -1209,33 +1354,142 @@
         gap: 20px;
         border-radius: 24px;
       }
-      .intro-right { order: -1; justify-content: center; }
-      .intro-photo { max-width: 220px; }
-      .site-shell { padding: 18px 16px 48px; gap: 24px; }
-      .hero-grid { grid-template-columns: 1fr; }
-      .video-card { min-height: 250px; }
-      .sub-hero-bar { flex-direction: column; align-items: center; gap: 14px; }
-      .socials-cluster { width: 100%; justify-content: center; }
-      .nav-pills-cluster { width: 100%; justify-content: center; gap: 8px; }
-      .nav-widget-btn { padding: 8px 12px; font-size: 14px; }
-      .music-grid, .videos-grid { grid-template-columns: 1fr; }
-      .epk-section { min-height: auto; }
-      .lens-photos-stage { height: 360px; }
-      .lens-slide.is-center { width: 74vw; height: 330px; }
-      .lens-slide.is-prev, .lens-slide.is-next { width: 44vw; height: 250px; }
-      .lens-thumb-btn { width: 44px; height: 32px; }
-      .video-stage video { min-height: 220px; }
-      .venue-marquee-card { flex: 0 0 205px; }
-      #bioModalBackdrop { padding: 16px; align-items: center; justify-content: center; }
-      .bio-modal-box { max-width: 100%; }
+
+      .intro-right {
+        order: -1;
+        justify-content: center;
+      }
+
+      .intro-photo {
+        max-width: 220px;
+      }
+
+      .site-shell {
+        padding: 18px 16px 48px;
+        gap: 24px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .video-card {
+        min-height: 250px;
+      }
+
+      .sub-hero-bar {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .socials-cluster {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .nav-pills-cluster {
+        width: 100%;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .nav-widget-btn {
+        padding: 8px 12px;
+        font-size: 14px;
+      }
+
+      .music-grid,
+      .videos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .epk-section {
+        min-height: auto;
+      }
+
+      .lens-photos-stage {
+        height: 360px;
+      }
+
+      .lens-slide.is-center {
+        width: 74vw;
+        height: 330px;
+      }
+
+      .lens-slide.is-prev,
+      .lens-slide.is-next {
+        width: 44vw;
+        height: 250px;
+      }
+
+      .lens-thumb-btn {
+        width: 44px;
+        height: 32px;
+      }
+
+      .video-stage video {
+        min-height: 220px;
+      }
+
+      .venue-marquee-card {
+        flex: 0 0 205px;
+      }
+
+      #bioModalBackdrop {
+        padding: 16px;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .bio-modal-box {
+        max-width: 100%;
+      }
     }
   </style>
 </head>
-<body>
+<body class="lock-scroll">
 
-  <main id="mainSite" class="visible">
+  <!-- PAGE 1 : INTRO -->
+  <section id="introPage" aria-label="Introduction">
+    <div class="intro-card">
+      <div class="intro-left">
+        <span class="intro-role stagger-intro d-1">ELECTRONIC PRESS KIT</span>
+        <h1 class="intro-name stagger-intro d-2">Aliou</h1>
+        <p class="intro-loc stagger-intro d-3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.355-6-11a6 6 0 1112 0c0 5.645-6 11-6 11z" />
+            <circle cx="12" cy="10" r="2.2" />
+          </svg>
+          <span>Marseille &amp; Paris, France</span>
+        </p>
+        <div class="intro-tags stagger-intro d-4">
+          <span class="intro-tag">Disco Noir</span>
+          <span class="intro-tag">Indie Dance</span>
+          <span class="intro-tag">EBM</span>
+          <span class="intro-tag">120–140 BPM</span>
+        </div>
+        <button type="button" class="intro-cta stagger-intro d-5" onclick="enterProfile()">
+          <span>Entrer sur le profil</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="intro-right stagger-intro d-3">
+        <div class="intro-photo">
+          <img src="alioustereo.jpg" alt="Aliou — Shukran Stereo" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SITE PRINCIPAL -->
+  <main id="mainSite">
     <div class="site-shell">
 
+      <!-- Top Bar -->
       <header class="profile-header reveal-stage r-1">
         <div class="profile-header-left">
           <button type="button" class="btn-back-intro" onclick="returnToIntro()" aria-label="Retour à l'intro">
@@ -1252,6 +1506,7 @@
         </div>
       </header>
 
+      <!-- Hero -->
       <section class="hero-grid">
         <div class="video-card reveal-stage r-2" onclick="toggleSbxMute()">
           <div class="video-fallback-bg">
@@ -1286,6 +1541,7 @@
         </div>
 
         <div class="hero-right-stack">
+          <!-- Carte Bio -->
           <div class="blurred-photo-panel bio-panel reveal-stage r-3">
             <div class="panel-inner">
               <div class="meta-split">
@@ -1319,6 +1575,7 @@
             </button>
           </div>
 
+          <!-- Lecteur SoundCloud Hero -->
           <div class="blurred-photo-panel sc-mini-panel reveal-stage r-4">
             <div class="panel-inner">
               <div class="sc-mini-header">
@@ -1342,6 +1599,7 @@
         </div>
       </section>
 
+      <!-- Barre de navigation -->
       <div class="sub-hero-bar reveal-stage r-5">
         <div class="socials-cluster">
           <a href="https://soundcloud.com/nathanthiam" target="_blank" rel="noopener noreferrer" class="social-pill-btn" aria-label="SoundCloud">
@@ -1377,8 +1635,10 @@
         </nav>
       </div>
 
+      <!-- SECTIONS -->
       <div class="content-sections">
 
+        <!-- 1. PHOTOS -->
         <section id="sec-photos" class="epk-section scroll-reveal">
           <div class="epk-section-head">
             <h3 class="epk-section-title">Photos</h3>
@@ -1388,6 +1648,7 @@
           <div id="lensThumbsBar" class="lens-thumbs-bar"></div>
         </section>
 
+        <!-- 2. MUSIQUE -->
         <section id="sec-musique" class="epk-section scroll-reveal">
           <div class="epk-section-head">
             <h3 class="epk-section-title">Musique</h3>
@@ -1460,6 +1721,7 @@
           </div>
         </section>
 
+        <!-- 3. VENUES -->
         <section id="sec-venues" class="epk-section scroll-reveal">
           <div class="epk-section-head">
             <h3 class="epk-section-title">Venues</h3>
@@ -1469,68 +1731,12 @@
           <div class="venues-marquee-viewport" aria-label="Bandeau défilant des venues">
             <div id="venuesMarqueeTrack" class="venues-marquee-track">
               <div class="venue-marquee-card">
-                <img src="bataclan.png" alt="Le Bataclan" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Concert</p>
-                    <p class="strip-card-title">Le Bataclan</p>
-                  </div>
-                  <span class="strip-card-count">01 / 12</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card">
-                <img src="cargoalioufriends.jpg" alt="Cargo — Aliou & Friends" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Cargo — Aliou &amp; Friends</p>
-                  </div>
-                  <span class="strip-card-count">02 / 12</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card">
-                <img src="cargopixel.jpg" alt="Cargo Pixel" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Cargo Pixel</p>
-                  </div>
-                  <span class="strip-card-count">03 / 12</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card">
-                <img src="chezpapillon.jpg" alt="Chez Papillon" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Chez Papillon</p>
-                  </div>
-                  <span class="strip-card-count">04 / 12</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card">
-                <img src="communion.jpg" alt="Communion" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Communion</p>
-                  </div>
-                  <span class="strip-card-count">05 / 12</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card">
                 <img src="foliespigalle.jpg" alt="Folies Pigalle" />
                 <div class="strip-card-footer">
                   <div>
                     <p class="strip-card-cat">Club</p>
                     <p class="strip-card-title">Folies Pigalle</p>
                   </div>
-                  <span class="strip-card-count">06 / 12</span>
                 </div>
               </div>
 
@@ -1541,40 +1747,6 @@
                     <p class="strip-card-cat">Club</p>
                     <p class="strip-card-title">La Chambre Froide</p>
                   </div>
-                  <span class="strip-card-count">07 / 12</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card">
-                <img src="montreuxjazz.jpg" alt="Montreux Jazz" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Concert</p>
-                    <p class="strip-card-title">Montreux Jazz</p>
-                  </div>
-                  <span class="strip-card-count">08 / 12</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card">
-                <img src="mouvradio.jpg" alt="Mouv' Radio" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Radio</p>
-                    <p class="strip-card-title">Mouv’ Radio</p>
-                  </div>
-                  <span class="strip-card-count">09 / 12</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card">
-                <img src="shukran folies.png" alt="Shukran Folies" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Shukran Folies</p>
-                  </div>
-                  <span class="strip-card-count">10 / 12</span>
                 </div>
               </div>
 
@@ -1585,7 +1757,6 @@
                     <p class="strip-card-cat">Festival</p>
                     <p class="strip-card-title">Solidays</p>
                   </div>
-                  <span class="strip-card-count">11 / 12</span>
                 </div>
               </div>
 
@@ -1596,66 +1767,91 @@
                     <p class="strip-card-cat">Festival</p>
                     <p class="strip-card-title">Zandari Seoul</p>
                   </div>
-                  <span class="strip-card-count">12 / 12</span>
                 </div>
               </div>
 
-              <!-- Série 2 -->
-              <div class="venue-marquee-card" aria-hidden="true">
-                <img src="bataclan.png" alt="" />
+              <div class="venue-marquee-card">
+                <img src="bataclan.png" alt="Le Bataclan" />
                 <div class="strip-card-footer">
                   <div>
                     <p class="strip-card-cat">Concert</p>
                     <p class="strip-card-title">Le Bataclan</p>
                   </div>
-                  <span class="strip-card-count">01 / 12</span>
                 </div>
               </div>
 
-              <div class="venue-marquee-card" aria-hidden="true">
-                <img src="cargoalioufriends.jpg" alt="" />
+              <div class="venue-marquee-card">
+                <img src="montreuxjazz.jpg" alt="Montreux Jazz" />
+                <div class="strip-card-footer">
+                  <div>
+                    <p class="strip-card-cat">Concert</p>
+                    <p class="strip-card-title">Montreux Jazz</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="venue-marquee-card">
+                <img src="cargoalioufriends.jpg" alt="Cargo — Aliou & Friends" />
                 <div class="strip-card-footer">
                   <div>
                     <p class="strip-card-cat">Club</p>
                     <p class="strip-card-title">Cargo — Aliou &amp; Friends</p>
                   </div>
-                  <span class="strip-card-count">02 / 12</span>
                 </div>
               </div>
 
-              <div class="venue-marquee-card" aria-hidden="true">
-                <img src="cargopixel.jpg" alt="" />
+              <div class="venue-marquee-card">
+                <img src="cargopixel.jpg" alt="Cargo Pixel" />
                 <div class="strip-card-footer">
                   <div>
                     <p class="strip-card-cat">Club</p>
                     <p class="strip-card-title">Cargo Pixel</p>
                   </div>
-                  <span class="strip-card-count">03 / 12</span>
                 </div>
               </div>
 
-              <div class="venue-marquee-card" aria-hidden="true">
-                <img src="chezpapillon.jpg" alt="" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Chez Papillon</p>
-                  </div>
-                  <span class="strip-card-count">04 / 12</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card" aria-hidden="true">
-                <img src="communion.jpg" alt="" />
+              <div class="venue-marquee-card">
+                <img src="communion.jpg" alt="Communion" />
                 <div class="strip-card-footer">
                   <div>
                     <p class="strip-card-cat">Club</p>
                     <p class="strip-card-title">Communion</p>
                   </div>
-                  <span class="strip-card-count">05 / 12</span>
                 </div>
               </div>
 
+              <div class="venue-marquee-card">
+                <img src="shukran folies.png" alt="Shukran Folies" />
+                <div class="strip-card-footer">
+                  <div>
+                    <p class="strip-card-cat">Club</p>
+                    <p class="strip-card-title">Shukran Folies</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="venue-marquee-card">
+                <img src="mouvradio.jpg" alt="Mouv' Radio" />
+                <div class="strip-card-footer">
+                  <div>
+                    <p class="strip-card-cat">Radio</p>
+                    <p class="strip-card-title">Mouv’ Radio</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="venue-marquee-card">
+                <img src="chezpapillon.jpg" alt="Chez Papillon" />
+                <div class="strip-card-footer">
+                  <div>
+                    <p class="strip-card-cat">Club</p>
+                    <p class="strip-card-title">Chez Papillon</p>
+                  </div>
+                </div>
+              </div>
+
+
+              <!-- Série 2 -->
               <div class="venue-marquee-card" aria-hidden="true">
                 <img src="foliespigalle.jpg" alt="" />
                 <div class="strip-card-footer">
@@ -1663,7 +1859,6 @@
                     <p class="strip-card-cat">Club</p>
                     <p class="strip-card-title">Folies Pigalle</p>
                   </div>
-                  <span class="strip-card-count">06 / 12</span>
                 </div>
               </div>
 
@@ -1674,40 +1869,6 @@
                     <p class="strip-card-cat">Club</p>
                     <p class="strip-card-title">La Chambre Froide</p>
                   </div>
-                  <span class="strip-card-count">07 / 12</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card" aria-hidden="true">
-                <img src="montreuxjazz.jpg" alt="" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Concert</p>
-                    <p class="strip-card-title">Montreux Jazz</p>
-                  </div>
-                  <span class="strip-card-count">08 / 12</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card" aria-hidden="true">
-                <img src="mouvradio.jpg" alt="" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Radio</p>
-                    <p class="strip-card-title">Mouv’ Radio</p>
-                  </div>
-                  <span class="strip-card-count">09 / 12</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card" aria-hidden="true">
-                <img src="shukran folies.png" alt="" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Shukran Folies</p>
-                  </div>
-                  <span class="strip-card-count">10 / 12</span>
                 </div>
               </div>
 
@@ -1718,7 +1879,6 @@
                     <p class="strip-card-cat">Festival</p>
                     <p class="strip-card-title">Solidays</p>
                   </div>
-                  <span class="strip-card-count">11 / 12</span>
                 </div>
               </div>
 
@@ -1729,13 +1889,94 @@
                     <p class="strip-card-cat">Festival</p>
                     <p class="strip-card-title">Zandari Seoul</p>
                   </div>
-                  <span class="strip-card-count">12 / 12</span>
                 </div>
               </div>
+
+              <div class="venue-marquee-card" aria-hidden="true">
+                <img src="bataclan.png" alt="" />
+                <div class="strip-card-footer">
+                  <div>
+                    <p class="strip-card-cat">Concert</p>
+                    <p class="strip-card-title">Le Bataclan</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="venue-marquee-card" aria-hidden="true">
+                <img src="montreuxjazz.jpg" alt="" />
+                <div class="strip-card-footer">
+                  <div>
+                    <p class="strip-card-cat">Concert</p>
+                    <p class="strip-card-title">Montreux Jazz</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="venue-marquee-card" aria-hidden="true">
+                <img src="cargoalioufriends.jpg" alt="" />
+                <div class="strip-card-footer">
+                  <div>
+                    <p class="strip-card-cat">Club</p>
+                    <p class="strip-card-title">Cargo — Aliou &amp; Friends</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="venue-marquee-card" aria-hidden="true">
+                <img src="cargopixel.jpg" alt="" />
+                <div class="strip-card-footer">
+                  <div>
+                    <p class="strip-card-cat">Club</p>
+                    <p class="strip-card-title">Cargo Pixel</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="venue-marquee-card" aria-hidden="true">
+                <img src="communion.jpg" alt="" />
+                <div class="strip-card-footer">
+                  <div>
+                    <p class="strip-card-cat">Club</p>
+                    <p class="strip-card-title">Communion</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="venue-marquee-card" aria-hidden="true">
+                <img src="shukran folies.png" alt="" />
+                <div class="strip-card-footer">
+                  <div>
+                    <p class="strip-card-cat">Club</p>
+                    <p class="strip-card-title">Shukran Folies</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="venue-marquee-card" aria-hidden="true">
+                <img src="mouvradio.jpg" alt="" />
+                <div class="strip-card-footer">
+                  <div>
+                    <p class="strip-card-cat">Radio</p>
+                    <p class="strip-card-title">Mouv’ Radio</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="venue-marquee-card" aria-hidden="true">
+                <img src="chezpapillon.jpg" alt="" />
+                <div class="strip-card-footer">
+                  <div>
+                    <p class="strip-card-cat">Club</p>
+                    <p class="strip-card-title">Chez Papillon</p>
+                  </div>
+                </div>
+              </div>
+
             </div>
           </div>
         </section>
 
+        <!-- 4. VIDEOS -->
         <section id="sec-videos" class="epk-section scroll-reveal">
           <div class="epk-section-head">
             <h3 class="epk-section-title">Videos</h3>
@@ -1744,6 +1985,9 @@
 
           <div class="videos-grid">
             <div class="video-stage">
+              <div id="playlistBlackPlaceholder" style="display: none; width: 100%; min-height: 520px; background: #000000; align-items: center; justify-content: center; flex-direction: column; gap: 8px; color: rgba(255,255,255,0.45); font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase;">
+                <span>Vidéo à mettre</span>
+              </div>
               <video id="playlistVideoPlayer" controls playsinline preload="metadata">
                 <source id="playlistVideoSrc" src="alousbxradio.mp4" type="video/mp4" />
               </video>
@@ -1754,7 +1998,7 @@
             </div>
 
             <div class="video-list-col">
-              <button type="button" class="video-row-btn active" onclick="chooseVideo(this, 'alousbxradio.mp4', 'SBX Radio', 'LIVE SET')">
+              <button type="button" class="video-row-btn active" onclick="chooseVideo(this, 'alousbxradio.mp4', 'SBX Radio', 'LIVE SET', false)">
                 <div class="video-row-thumb">
                   <img src="alioustereo.jpg" alt="SBX Radio" />
                   <div class="video-play-overlay"><span class="video-play-circle">▶</span></div>
@@ -1767,52 +2011,52 @@
                 </div>
               </button>
 
-              <button type="button" class="video-row-btn" onclick="chooseVideo(this, 'alioulondonboat.mov', 'SHUKRAN Presents Aliou — London', 'LONDRES')">
-                <div class="video-row-thumb">
-                  <img src="alioustereo.jpg" alt="SHUKRAN Presents Aliou — London" />
-                  <div class="video-play-overlay"><span class="video-play-circle">▶</span></div>
+              <button type="button" class="video-row-btn" onclick="chooseVideo(this, '', 'SHUKRAN Presents Aliou — London', 'LONDRES', true)">
+                <div class="video-row-thumb" style="background: #000000;">
+                  <span style="font-size: 9.5px; color: rgba(255,255,255,0.55); text-align: center; padding: 0 4px;">Vidéo à mettre</span>
                 </div>
                 <div style="flex: 1; min-width: 0;">
-                  <div style="display: flex; justify-content: flex-end; margin-bottom: 4px;">
+                  <div style="display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 4px;">
+                    <span style="font-size: 10.5px; color: #71717A; font-style: italic;">Vidéo à mettre</span>
                     <span class="pill-indigo" style="font-size: 10px; padding: 3px 9px;">LONDRES</span>
                   </div>
                   <p style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">SHUKRAN Presents Aliou — London</p>
                 </div>
               </button>
 
-              <button type="button" class="video-row-btn" onclick="chooseVideo(this, 'alousolidays1.mov', 'Solidays - Comme Les Grands Tour', 'FESTIVAL')">
-                <div class="video-row-thumb">
-                  <img src="solidays.jpeg" alt="Solidays - Comme Les Grands Tour" />
-                  <div class="video-play-overlay"><span class="video-play-circle">▶</span></div>
+              <button type="button" class="video-row-btn" onclick="chooseVideo(this, '', 'Solidays - Comme Les Grands Tour', 'FESTIVAL', true)">
+                <div class="video-row-thumb" style="background: #000000;">
+                  <span style="font-size: 9.5px; color: rgba(255,255,255,0.55); text-align: center; padding: 0 4px;">Vidéo à mettre</span>
                 </div>
                 <div style="flex: 1; min-width: 0;">
-                  <div style="display: flex; justify-content: flex-end; margin-bottom: 4px;">
+                  <div style="display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 4px;">
+                    <span style="font-size: 10.5px; color: #71717A; font-style: italic;">Vidéo à mettre</span>
                     <span class="pill-indigo" style="font-size: 10px; padding: 3px 9px;">FESTIVAL</span>
                   </div>
                   <p style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Solidays - Comme Les Grands Tour</p>
                 </div>
               </button>
 
-              <button type="button" class="video-row-btn" onclick="chooseVideo(this, 'alousolidays2.mov', 'Solidays - CamionScratch x DTWEEZER', 'FESTIVAL')">
-                <div class="video-row-thumb">
-                  <img src="solidays.jpeg" alt="Solidays - CamionScratch x DTWEEZER" />
-                  <div class="video-play-overlay"><span class="video-play-circle">▶</span></div>
+              <button type="button" class="video-row-btn" onclick="chooseVideo(this, '', 'Solidays - CamionScratch x DTWEEZER', 'FESTIVAL', true)">
+                <div class="video-row-thumb" style="background: #000000;">
+                  <span style="font-size: 9.5px; color: rgba(255,255,255,0.55); text-align: center; padding: 0 4px;">Vidéo à mettre</span>
                 </div>
                 <div style="flex: 1; min-width: 0;">
-                  <div style="display: flex; justify-content: flex-end; margin-bottom: 4px;">
+                  <div style="display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 4px;">
+                    <span style="font-size: 10.5px; color: #71717A; font-style: italic;">Vidéo à mettre</span>
                     <span class="pill-indigo" style="font-size: 10px; padding: 3px 9px;">FESTIVAL</span>
                   </div>
                   <p style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Solidays - CamionScratch x DTWEEZER</p>
                 </div>
               </button>
 
-              <button type="button" class="video-row-btn" onclick="chooseVideo(this, 'alioula203crea.mp4', 'La 203 Festival', 'FESTIVAL')">
-                <div class="video-row-thumb">
-                  <img src="cabourgmonamour.jpg" alt="La 203 Festival" />
-                  <div class="video-play-overlay"><span class="video-play-circle">▶</span></div>
+              <button type="button" class="video-row-btn" onclick="chooseVideo(this, '', 'La 203 Festival', 'FESTIVAL', true)">
+                <div class="video-row-thumb" style="background: #000000;">
+                  <span style="font-size: 9.5px; color: rgba(255,255,255,0.55); text-align: center; padding: 0 4px;">Vidéo à mettre</span>
                 </div>
                 <div style="flex: 1; min-width: 0;">
-                  <div style="display: flex; justify-content: flex-end; margin-bottom: 4px;">
+                  <div style="display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 4px;">
+                    <span style="font-size: 10.5px; color: #71717A; font-style: italic;">Vidéo à mettre</span>
                     <span class="pill-indigo" style="font-size: 10px; padding: 3px 9px;">FESTIVAL</span>
                   </div>
                   <p style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">La 203 Festival</p>
@@ -1826,6 +2070,7 @@
     </div>
   </main>
 
+  <!-- MODALE BIO -->
   <div id="bioModalBackdrop" onclick="closeBioOnBackdrop(event)">
     <div class="blurred-photo-panel bio-modal-box" role="dialog" aria-modal="true" aria-label="Biographie">
       <div class="bio-modal-content">
@@ -1850,6 +2095,7 @@
     </div>
   </div>
 
+  <!-- LIGHTBOX PHOTOS -->
   <div id="lightboxOverlay">
     <button type="button" class="lb-close" onclick="closeLightbox()" aria-label="Fermer">✕</button>
     <button type="button" class="lb-arrow left" onclick="moveLightbox(-1)" aria-label="Précédente">‹</button>
@@ -1976,7 +2222,7 @@
       const intro = document.getElementById('introPage');
       const mainSite = document.getElementById('mainSite');
 
-      if (intro) intro.classList.add('slide-out');
+      intro.classList.add('slide-out');
       document.body.classList.remove('lock-scroll');
       mainSite.classList.add('visible');
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1988,7 +2234,23 @@
     }
 
     function returnToIntro() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const intro = document.getElementById('introPage');
+      const mainSite = document.getElementById('mainSite');
+
+      if (sbxVideo) {
+        sbxVideo.pause();
+        sbxVideo.muted = true;
+        updateSbxSoundBadge();
+      }
+      if (galleryVideo) galleryVideo.pause();
+      scWidgets.forEach(w => w.pause());
+
+      document.querySelectorAll('.nav-widget-btn').forEach(b => b.classList.remove('active'));
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      mainSite.classList.remove('visible');
+      intro.classList.remove('slide-out');
+      document.body.classList.add('lock-scroll');
     }
 
     function scrollToSection(sectionId, btn) {
@@ -2044,7 +2306,7 @@
       });
     }
 
-    function chooseVideo(btn, src, title, badge) {
+    function chooseVideo(btn, src, title, badge, isPlaceholder) {
       document.querySelectorAll('.video-row-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
 
@@ -2054,11 +2316,21 @@
       }
       scWidgets.forEach(w => w.pause());
 
+      const blackBox = document.getElementById('playlistBlackPlaceholder');
       const source = document.getElementById('playlistVideoSrc');
-      source.src = src;
-      galleryVideo.muted = false;
-      galleryVideo.load();
-      galleryVideo.play().catch(() => {});
+
+      if (isPlaceholder) {
+        galleryVideo.pause();
+        galleryVideo.style.display = 'none';
+        if (blackBox) blackBox.style.display = 'flex';
+      } else {
+        if (blackBox) blackBox.style.display = 'none';
+        galleryVideo.style.display = 'block';
+        source.src = src;
+        galleryVideo.muted = false;
+        galleryVideo.load();
+        galleryVideo.play().catch(() => {});
+      }
 
       document.getElementById('playlistVideoTitle').textContent = title;
       document.getElementById('playlistVideoBadge').textContent = badge;
@@ -2066,9 +2338,9 @@
 
     const photoGallery = [
       { src: "aliouphotopres.jpg", filename: "aliouphotopres.jpg", cat: "Presse", title: "Photo officielle", label: "Presse — Photo officielle" },
+      { src: "aliouolympia.PNG", filename: "aliouolympia.PNG", cat: "Concert", title: "L’Olympia", label: "Concert — L’Olympia" },
       { src: "alioufetadelhuma.jpeg", filename: "alioufetadelhuma.jpeg", cat: "Festival", title: "Fête de l’Huma", label: "Festival — Fête de l’Huma" },
       { src: "aliouinthestudio.jpeg", filename: "aliouinthestudio.jpeg", cat: "Lifestyle", title: "En studio", label: "Lifestyle — En studio" },
-      { src: "aliouolympia.PNG", filename: "aliouolympia.PNG", cat: "Concert", title: "L’Olympia", label: "Concert — L’Olympia" },
       { src: "alioustereo.jpg", filename: "alioustereo.jpg", cat: "Club", title: "Stereo Covent Garden London", label: "Club — Stereo Covent Garden London" },
       { src: "cabourgmonamour.jpg", filename: "cabourgmonamour.jpg", cat: "Festival", title: "Cabourg Mon Amour", label: "Festival — Cabourg Mon Amour" },
       { src: "cargo.jpg", filename: "cargo.jpg", cat: "Club", title: "Cargo Paris", label: "Club — Cargo Paris" },
