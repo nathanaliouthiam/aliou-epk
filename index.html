@@ -1,955 +1,54 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aliou — DJ & Producteur | EPK</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://w.soundcloud.com/player/api.js"></script>
-
-  <style>
-    :root {
-      --lime: #C8F938;
-      --lime-hover: #B5E625;
-      --indigo: #5B61EB;
-      --bg-white: #FFFFFF;
-      --ink-dark: #0A0A0D;
-      --ink-muted: #5A5C66;
-      --border-light: rgba(0, 0, 0, 0.08);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg-white);
-      color: var(--ink-dark);
-      font-family: 'DM Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    body {
-      background-color: var(--bg-white);
-      color: var(--ink-dark);
-      overflow-x: hidden;
-    }
-
-    body.lock-scroll {
-      height: 100dvh;
-      overflow: hidden;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      background: none;
-      color: inherit;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* =====================================================================
-       ANIMATIONS D'ENTRÉE PROGRESSIVES (STAGGERED REVEAL)
-    ====================================================================== */
-    @keyframes fadeSlideUp {
-      0% {
-        opacity: 0;
-        transform: translateY(16px) scale(0.985);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .stagger-intro {
-      opacity: 0;
-      animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .d-1 { animation-delay: 0.05s; }
-    .d-2 { animation-delay: 0.13s; }
-    .d-3 { animation-delay: 0.21s; }
-    .d-4 { animation-delay: 0.29s; }
-    .d-5 { animation-delay: 0.37s; }
-
-    .reveal-stage {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    #mainSite.visible .reveal-stage {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    #mainSite.visible .r-1 { transition-delay: 0.08s; }
-    #mainSite.visible .r-2 { transition-delay: 0.16s; }
-    #mainSite.visible .r-3 { transition-delay: 0.24s; }
-    #mainSite.visible .r-4 { transition-delay: 0.32s; }
-    #mainSite.visible .r-5 { transition-delay: 0.40s; }
-
-    .scroll-reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .scroll-reveal.in-view {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* =====================================================================
-       PAGE 1 : INTRO (FOND BLANC + HALO FLOU PHOTO + ZÉRO SCROLL)
-    ====================================================================== */
-    #introPage {
-      position: fixed;
-      inset: 0;
-      z-index: 40;
-      width: 100%;
-      height: 100dvh;
-      background: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-    }
-
-    #introPage.slide-out {
-      transform: translateY(-100%);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .intro-card {
-      position: relative;
-      width: 100%;
-      max-width: 960px;
-      min-height: 500px;
-      border-radius: 28px;
-      overflow: hidden;
-      background: #1B1C20;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      align-items: center;
-      padding: 36px 46px;
-      gap: 32px;
-    }
-
-    .intro-card::before,
-    .blurred-photo-panel::before {
-      content: "";
-      position: absolute;
-      inset: -45px;
-      background-image: url("aliouphotopres.jpg");
-      background-size: cover;
-      background-position: center;
-      filter: blur(48px) saturate(1.2) brightness(0.64);
-      transform: scale(1.14);
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .intro-card::after,
-    .blurred-photo-panel::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        125deg,
-        rgba(15, 16, 20, 0.78) 0%,
-        rgba(24, 25, 30, 0.58) 55%,
-        rgba(18, 19, 24, 0.46) 100%
-      );
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .intro-left {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 14px;
-      color: #FFFFFF;
-    }
-
-    .intro-role {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--lime);
-    }
-
-    .intro-name {
-      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
-      font-size: clamp(48px, 5.4vw, 68px);
-      font-weight: 700;
-      line-height: 0.98;
-      letter-spacing: -0.035em;
-      color: #FFFFFF;
-    }
-
-    .intro-loc {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 14.5px;
-      font-weight: 400;
-      color: rgba(255, 255, 255, 0.88);
-      margin-top: 2px;
-    }
-
-    .intro-loc svg {
-      width: 15px;
-      height: 15px;
-      color: rgba(255, 255, 255, 0.72);
-      flex-shrink: 0;
-    }
-
-    .intro-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .intro-tag {
-      padding: 6px 15px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(8px);
-    }
-
-    .intro-cta {
-      margin-top: 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 26px;
-      border-radius: 999px;
-      background: #FFFFFF;
-      color: #08080A;
-      font-size: 14px;
-      font-weight: 600;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
-      transition: transform 0.18s ease, background-color 0.18s ease;
-    }
-
-    .intro-cta:hover {
-      background: var(--lime);
-      color: #08080A;
-      transform: translateY(-1px);
-    }
-
-    .intro-right {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-    }
-
-    .intro-photo {
-      width: 100%;
-      max-width: 300px;
-      aspect-ratio: 4 / 5;
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
-      background: #222328;
-    }
-
-    .intro-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* =====================================================================
-       PAGE PRINCIPALE (FOND BLANC GLOBAL + ENCADRÉS FOND FLOU PHOTO)
-    ====================================================================== */
-    #mainSite {
-      width: 100%;
-      min-height: 100vh;
-      background: #FFFFFF;
-      color: var(--ink-dark);
-      opacity: 0;
-      transition: opacity 0.45s ease 0.1s;
-    }
-
-    #mainSite.visible {
-      opacity: 1;
-    }
-
-    .site-shell {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 24px 28px 72px;
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
-
-    .profile-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .profile-header-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .btn-back-intro {
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      background: #F3F4F6;
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #111115;
-      transition: background-color 0.18s ease, transform 0.18s ease;
-    }
-
-    .btn-back-intro:hover {
-      background: #E5E7EB;
-      transform: translateX(-2px);
-    }
-
-    .profile-name {
-      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
-      font-size: clamp(34px, 4.2vw, 50px);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1;
-      color: var(--ink-dark);
-    }
-
-    .profile-header-right {
-      text-align: right;
-      line-height: 1.35;
-    }
-
-    .profile-header-right .loc {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink-dark);
-    }
-
-    .profile-header-right .role {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.18fr 1.02fr;
-      gap: 22px;
-      align-items: stretch;
-    }
-
-    .video-card {
-      position: relative;
-      border-radius: 24px;
-      overflow: hidden;
-      background: #0D0D10;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 430px;
-      cursor: pointer;
-    }
-
-    .video-card video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      background: #000000;
-      pointer-events: none;
-    }
-
-    .video-sound-pill {
-      position: absolute;
-      right: 14px;
-      bottom: 14px;
-      z-index: 4;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 13px;
-      border-radius: 999px;
-      background: rgba(16, 17, 22, 0.68);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #FFFFFF;
-      font-size: 11.5px;
-      font-weight: 600;
-      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-    }
-
-    .video-sound-pill:hover {
-      background: rgba(255, 255, 255, 0.18);
-      transform: translateY(-1px);
-    }
-
-    .video-sound-pill.active-sound {
-      background: var(--lime);
-      border-color: var(--lime);
-      color: #08080A;
-    }
-
-    .hero-right-stack {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .blurred-photo-panel {
-      position: relative;
-      border-radius: 24px;
-      overflow: hidden;
-      background: #1C1D22;
-      color: #FFFFFF;
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.08);
-    }
-
-    .panel-inner {
-      position: relative;
-      z-index: 2;
-    }
-
-    .bio-panel {
-      flex: 1;
-      padding: 24px 26px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .meta-split {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .eyebrow-label {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.62);
-      margin-bottom: 8px;
-    }
-
-    .pills-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .pill-indigo {
-      padding: 5px 13px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      background: var(--indigo);
-      color: #FFFFFF;
-    }
-
-    .bpm-display {
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    .bpm-number {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #FFFFFF;
-    }
-
-    .bio-snippet {
-      font-size: 13.8px;
-      line-height: 1.54;
-      color: rgba(255, 255, 255, 0.92);
-      display: -webkit-box;
-      -webkit-line-clamp: 7;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      padding-right: 46px;
-      mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
-    }
-
-    .bio-expand-btn {
-      position: absolute;
-      right: 20px;
-      bottom: 20px;
-      z-index: 3;
-      width: 38px;
-      height: 38px;
-      border-radius: 999px;
-      background: var(--lime);
-      color: #08080A;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-      transition: transform 0.18s ease, background-color 0.18s ease;
-    }
-
-    .bio-expand-btn:hover {
-      background: var(--lime-hover);
-      transform: scale(1.07);
-    }
-
-    .sc-mini-panel {
-      padding: 14px 16px;
-    }
-
-    .sc-mini-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .sc-mini-tag {
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      background: var(--lime);
-      color: #08080A;
-    }
-
-    .sc-mini-ext {
-      font-size: 11.5px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.72);
-      transition: color 0.15s ease;
-    }
-
-    .sc-mini-ext:hover {
-      color: #FFFFFF;
-    }
-
-    .sub-hero-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      padding: 16px 4px;
-      border-top: 1px solid var(--border-light);
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .socials-cluster {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .social-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      background: #F4F5F7;
-      color: #111115;
-      font-size: 13px;
-      font-weight: 600;
-      transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
-    }
-
-    .social-pill-btn:hover {
-      background: var(--lime);
-      color: #08080A;
-      transform: translateY(-1px);
-    }
-
-    .nav-pills-cluster {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
-
-    .nav-widget-btn {
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-size: 15.5px;
-      font-weight: 600;
-      color: #1E1F24;
-      background: transparent;
-      transition: background-color 0.18s ease, color 0.18s ease, transform 0.16s ease;
-    }
-
-    .nav-widget-btn:hover {
-      background: var(--lime);
-      color: #08080A;
-      transform: translateY(-1px);
-    }
-
-    .nav-widget-btn.active {
-      background: var(--lime);
-      color: #08080A;
-    }
-
-    /* =====================================================================
-       PANNEAU BIOGRAPHIE CENTRÉ + BOUTON COPIER POUR BOOKERS
-    ====================================================================== */
-    #bioModalBackdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 70;
-      background: rgba(255, 255, 255, 0.6);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    #bioModalBackdrop.open {
-      display: flex;
-      animation: fadeOverlay 0.22s ease forwards;
-    }
-
-    @keyframes fadeOverlay {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .bio-modal-box {
-      position: relative;
-      width: 100%;
-      max-width: 540px;
-      height: auto;
-      max-height: 86vh;
-      border-radius: 26px;
-      overflow: hidden;
-      background: #1B1C20;
-      color: #FFFFFF;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.24);
-      transform: translateY(16px) scale(0.97);
-      opacity: 0;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
-    }
-
-    #bioModalBackdrop.open .bio-modal-box {
-      transform: translateY(0) scale(1);
-      opacity: 1;
-    }
-
-    .bio-modal-content {
-      position: relative;
-      z-index: 2;
-      padding: 26px 28px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .bio-modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .bio-modal-title {
-      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
-      font-size: 24px;
-      font-weight: 700;
-      color: #FFFFFF;
-    }
-
-    .bio-modal-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .bio-copy-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #FFFFFF;
-      font-size: 12.5px;
-      font-weight: 600;
-      transition: background-color 0.18s ease, color 0.18s ease, transform 0.16s ease;
-    }
-
-    .bio-copy-btn:hover {
-      background: rgba(255, 255, 255, 0.24);
-    }
-
-    .bio-copy-btn.copied {
-      background: var(--lime);
-      border-color: var(--lime);
-      color: #08080A;
-    }
-
-    .bio-modal-close {
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      background: var(--lime);
-      color: #08080A;
-      font-size: 15px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.16s ease, background-color 0.16s ease;
-    }
-
-    .bio-modal-close:hover {
-      background: var(--lime-hover);
-      transform: scale(1.07);
-    }
-
-    .bio-modal-text {
-      font-size: 14.5px;
-      line-height: 1.66;
-      color: rgba(255, 255, 255, 0.94);
-    }
-
-    /* =====================================================================
-       SECTIONS DE HAUT EN BAS : PHOTOS - MUSIQUE - VENUES - VIDEOS
-    ====================================================================== */
-    .content-sections {
-      display: flex;
-      flex-direction: column;
-      gap: 60px;
-      padding-top: 8px;
-    }
-
-    .epk-section {
-      scroll-margin-top: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .epk-section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .epk-section-title {
-      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
-      font-size: clamp(28px, 3.6vw, 38px);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      color: var(--ink-dark);
-    }
-
-    .epk-section-sub {
-      font-size: 13.5px;
-      color: var(--ink-muted);
-    }
-
-    /* Musique */
-    .music-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .music-box {
-      padding: 18px;
-    }
-
-    .music-box.wide {
-      grid-column: 1 / -1;
-    }
-
-    .music-box-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .badge-lime-pill {
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      background: var(--lime);
-      color: #08080A;
-    }
-
-    /* Videos */
-    .videos-grid {
-      display: grid;
-      grid-template-columns: 1.32fr 0.98fr;
-      gap: 22px;
-      align-items: start;
-    }
-
-    .video-stage {
-      border-radius: 24px;
-      overflow: hidden;
-      background: #121317;
-      color: #FFFFFF;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.1);
-    }
-
-    .video-stage video {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      display: block;
-      background: #000000;
-    }
-
-    .video-stage-bar {
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .video-list-col {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .video-row-btn {
-      width: 100%;
-      text-align: left;
-      border-radius: 20px;
-      padding: 10px 14px;
-      background: #F4F5F7;
-      color: var(--ink-dark);
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
-    }
-
-    .video-row-btn:hover {
-      background: #E8EAEF;
-    }
-
-    .video-row-btn.active {
-      background: var(--lime);
-      color: #08080A;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
-    }
-
-    .video-row-thumb {
-      position: relative;
-      width: 92px;
-      height: 58px;
-      border-radius: 12px;
-      background: #141519;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .video-row-thumb video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      pointer-events: none;
-    }
-
-    .video-play-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.34);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.18s ease, transform 0.18s ease;
-    }
-
-    .video-row-btn:hover .video-play-overlay {
-      background: rgba(0, 0, 0, 0.48);
-    }
-
-    .video-play-circle {
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.92);
-      color: #08080A;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      line-height: 1;
-      padding-left: 2px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
-    }
-
-    .video-row-btn.active .video-play-circle {
-      background: var(--lime);
-      color: #08080A;
-    }
-
-    /* =====================================================================
+with open("index.html", "r", encoding="utf-8") as f:
+    html = f.read()
+
+# 1. Widen container & reduce side whitespace cleanly without overflow
+html = html.replace(
+    ".site-shell {\n      max-width: 1140px;\n      margin: 0 auto;\n      padding: 24px 28px 72px;",
+    ".site-shell {\n      width: 100%;\n      max-width: 1380px;\n      margin: 0 auto;\n      padding: 24px 28px 88px;"
+)
+html = html.replace(
+    ".intro-card {\n      position: relative;\n      width: 100%;\n      max-width: 960px;",
+    ".intro-card {\n      position: relative;\n      width: 100%;\n      max-width: 1140px;"
+)
+
+# 2. Enhance video playback reliability for alousbxradio.mp4 & all videos (poster fallback, clean src without #t=0.5 lock, reload + retry)
+old_sbx_video = """          <video
+            id="sbxMainVideo"
+            autoplay
+            muted
+            loop
+            playsinline
+            webkit-playsinline
+            preload="auto"
+          >
+            <source src="alousbxradio.mp4#t=0.5" type="video/mp4" />
+          </video>"""
+
+new_sbx_video = """          <video
+            id="sbxMainVideo"
+            poster="alioustereo.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            webkit-playsinline
+            preload="auto"
+          >
+            <source src="alousbxradio.mp4" type="video/mp4" />
+          </video>"""
+
+assert old_sbx_video in html, "old_sbx_video not found"
+html = html.replace(old_sbx_video, new_sbx_video)
+
+# Also make sure gallery player and thumbnails use clean paths with poster fallback
+html = html.replace('src="alousbxradio.mp4#t=0.5"', 'src="alousbxradio.mp4"')
+html = html.replace('src="alioulondonboat.mov#t=0.5"', 'src="alioulondonboat.mov"')
+html = html.replace('src="alousolidays1.mov#t=0.5"', 'src="alousolidays1.mov"')
+html = html.replace('src="alousolidays2.mov#t=0.5"', 'src="alousolidays2.mov"')
+html = html.replace('src="alioula203crea.mp4#t=0.5"', 'src="alioula203crea.mp4"')
+
+# 3. Replace Photos section with Amelie Lens style centered carousel + blurred side cards + bottom thumbnail strip (starting at index 2 = alioustereo.jpg, order preserved, no "Open gallery")
+old_photos_css = """    /* =====================================================================
        PHOTOS : BANDEAU DÉFILANT HORIZONTAL (CLIC + LIGHTBOX)
     ====================================================================== */
     .carousel-controls {
@@ -1050,441 +149,288 @@
       font-size: 10.5px;
       font-weight: 600;
       flex-shrink: 0;
+    }"""
+
+new_photos_css = """    /* =====================================================================
+       PHOTOS : STYLE AMÉLIE LENS (CENTRE NET + LATÉRALES FLOUTÉES + VIGNETTES)
+    ====================================================================== */
+    .epk-section {
+      scroll-margin-top: 24px;
+      min-height: 76vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+      padding: 16px 0;
     }
 
-    /* =====================================================================
-       VENUES : DÉFILEMENT CONTINU VERS LA GAUCHE EN BOUCLE (NON CLIQUABLE)
-    ====================================================================== */
-    .venues-marquee-viewport {
+    .lens-photos-stage {
       position: relative;
       width: 100%;
-      overflow: hidden;
-      padding-bottom: 8px;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
-    }
-
-    .venues-marquee-track {
+      height: 540px;
       display: flex;
-      gap: 18px;
-      width: max-content;
-      animation: marqueeLeft 46s linear infinite;
-      will-change: transform;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 26px;
     }
 
-    .venues-marquee-viewport:hover .venues-marquee-track {
-      animation-play-state: paused;
-    }
-
-    @keyframes marqueeLeft {
-      0% {
-        transform: translateX(0);
-      }
-      100% {
-        transform: translateX(-50%);
-      }
-    }
-
-    .venue-marquee-card {
-      position: relative;
-      flex: 0 0 250px;
-      aspect-ratio: 3 / 4;
+    .lens-slide {
+      position: absolute;
+      top: 50%;
+      left: 50%;
       border-radius: 22px;
       overflow: hidden;
-      background: #15161A;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
-      user-select: none;
-      -webkit-user-select: none;
+      background: #141519;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.22);
+      transform: translate(-50%, -50%) scale(0.76);
+      opacity: 0;
+      filter: blur(7px) brightness(0.62);
       pointer-events: none;
+      transition:
+        transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.42s ease,
+        filter 0.42s ease;
+      cursor: pointer;
+      user-select: none;
     }
 
-    .venue-marquee-card img {
+    .lens-slide img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      -webkit-user-drag: none;
     }
 
-    .venue-marquee-card .strip-card-title {
-      color: var(--lime);
+    .lens-slide.is-center {
+      width: min(460px, 44vw);
+      height: 510px;
+      z-index: 4;
+      opacity: 1;
+      filter: none;
+      transform: translate(-50%, -50%) scale(1);
+      pointer-events: auto;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.26);
     }
 
-    /* =====================================================================
-       LIGHTBOX PHOTOS + BOUTON TÉLÉCHARGER
-    ====================================================================== */
-    #lightboxOverlay {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      background: rgba(10, 10, 14, 0.94);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+    .lens-slide.is-prev {
+      width: min(350px, 30vw);
+      height: 410px;
+      z-index: 3;
+      opacity: 0.72;
+      filter: blur(5px) brightness(0.72);
+      transform: translate(calc(-50% - min(420px, 36vw)), -50%) scale(0.95);
+      pointer-events: auto;
+    }
+
+    .lens-slide.is-next {
+      width: min(350px, 30vw);
+      height: 410px;
+      z-index: 3;
+      opacity: 0.72;
+      filter: blur(5px) brightness(0.72);
+      transform: translate(calc(-50% + min(420px, 36vw)), -50%) scale(0.95);
+      pointer-events: auto;
+    }
+
+    .lens-slide.is-far-prev {
+      width: min(290px, 24vw);
+      height: 350px;
+      z-index: 2;
+      opacity: 0.35;
+      filter: blur(8px) brightness(0.58);
+      transform: translate(calc(-50% - min(670px, 56vw)), -50%) scale(0.88);
+      pointer-events: auto;
+    }
+
+    .lens-slide.is-far-next {
+      width: min(290px, 24vw);
+      height: 350px;
+      z-index: 2;
+      opacity: 0.35;
+      filter: blur(8px) brightness(0.58);
+      transform: translate(calc(-50% + min(670px, 56vw)), -50%) scale(0.88);
+      pointer-events: auto;
+    }
+
+    .lens-slide.is-center:hover .lens-dl-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .lens-dl-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 5;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(14, 15, 19, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #FFFFFF;
-    }
-
-    #lightboxOverlay.open {
-      display: flex;
-    }
-
-    .lb-wrap {
-      max-width: 820px;
-      max-height: 88vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .lb-wrap img {
-      max-height: 72vh;
-      max-width: 100%;
-      border-radius: 18px;
-      object-fit: contain;
-    }
-
-    .lb-bottom-bar {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .lb-download-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: var(--lime);
-      color: #08080A;
-      font-size: 12.5px;
-      font-weight: 600;
-      transition: background-color 0.18s ease, transform 0.16s ease;
+      justify-content: center;
+      opacity: 0.9;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
     }
 
-    .lb-download-btn:hover {
-      background: var(--lime-hover);
+    .lens-dl-badge:hover {
+      background: var(--lime);
+      color: #08080A;
+      transform: scale(1.06);
+    }
+
+    .lens-counter-pill {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      z-index: 5;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(10, 11, 14, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .lens-thumbs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 2px;
+    }
+
+    .lens-thumb-btn {
+      width: 56px;
+      height: 40px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      opacity: 0.58;
+      background: #141519;
+      transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .lens-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lens-thumb-btn:hover {
+      opacity: 0.9;
       transform: translateY(-1px);
     }
 
-    .lb-arrow {
-      position: fixed;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 42px;
-      height: 42px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
+    .lens-thumb-btn.active {
+      opacity: 1;
+      border-color: var(--lime);
+      transform: translateY(-2px);
+    }
+
+    .strip-card-footer {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 16px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0));
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
       color: #FFFFFF;
-      font-size: 20px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    .lb-arrow.left { left: 18px; }
-    .lb-arrow.right { right: 18px; }
-
-    .lb-close {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      width: 38px;
-      height: 38px;
-      border-radius: 999px;
-      background: var(--lime);
-      color: #08080A;
-      font-size: 16px;
+    .strip-card-cat {
+      font-size: 10px;
       font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 2px;
     }
 
-    /* =====================================================================
-       RÈGLES RESPONSIVE MOBILE / IPHONE (ISOLÉES POUR NE PAS TOUCHER L'ORDI)
-    ====================================================================== */
-    @media (max-width: 860px) {
-      #introPage {
-        padding: 14px;
-      }
+    .strip-card-title {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
 
-      .intro-card {
-        grid-template-columns: 1fr;
-        min-height: auto;
-        padding: 24px 20px;
-        gap: 20px;
-        border-radius: 24px;
-      }
+    .strip-card-count {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 10.5px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }"""
 
-      .intro-right {
-        order: -1;
-        justify-content: center;
-      }
+assert old_photos_css in html, "old_photos_css not found"
+html = html.replace(old_photos_css, new_photos_css)
 
-      .intro-photo {
-        max-width: 220px;
-      }
+# Also remove duplicate .epk-section rule if present later
+html = html.replace(
+    """    .epk-section {
+      scroll-margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }""",
+    ""
+)
 
-      .site-shell {
-        padding: 18px 16px 48px;
-        gap: 24px;
-      }
+# Make videos stage & music cards taller/larger to match Amelie Lens scale
+html = html.replace(
+    ".video-stage video {\n      width: 100%;\n      aspect-ratio: 16 / 9;\n      display: block;\n      background: #000000;\n    }",
+    ".video-stage video {\n      width: 100%;\n      min-height: 460px;\n      max-height: 620px;\n      object-fit: cover;\n      display: block;\n      background: #000000;\n    }"
+)
 
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .video-card {
-        min-height: 250px;
-      }
-
-      .sub-hero-bar {
-        flex-direction: column;
-        align-items: center;
-        gap: 14px;
-      }
-
-      .socials-cluster {
-        width: 100%;
-        justify-content: center;
-      }
-
-      .nav-pills-cluster {
-        width: 100%;
-        justify-content: center;
-        gap: 8px;
-      }
-
-      .nav-widget-btn {
-        padding: 8px 12px;
-        font-size: 14px;
-      }
-
-      .music-grid,
-      .videos-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .strip-card {
+# Mobile responsive adjustment for lens carousel
+old_mobile_strip = """      .strip-card {
         flex: 0 0 68%;
         min-width: 210px;
+      }"""
+
+new_mobile_strip = """      .epk-section {
+        min-height: auto;
       }
 
-      .venue-marquee-card {
-        flex: 0 0 205px;
+      .lens-photos-stage {
+        height: 360px;
       }
 
-      #bioModalBackdrop {
-        padding: 16px;
-        align-items: center;
-        justify-content: center;
+      .lens-slide.is-center {
+        width: 74vw;
+        height: 330px;
       }
 
-      .bio-modal-box {
-        max-width: 100%;
+      .lens-slide.is-prev,
+      .lens-slide.is-next {
+        width: 44vw;
+        height: 250px;
       }
-    }
-  </style>
-</head>
-<body class="lock-scroll">
 
-  <!-- =====================================================================
-       PAGE INTRO (FOND BLANC + HALO FLOU PHOTO + ANIMATION EN CASCADE)
-  ====================================================================== -->
-  <section id="introPage">
-    <div class="intro-card">
-      <div class="intro-left">
-        <span class="intro-role stagger-intro d-1">DJ • PRODUCTEUR</span>
-        <h1 class="intro-name stagger-intro d-2">Aliou</h1>
-        <div class="intro-loc stagger-intro d-3">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.35-6-10a6 6 0 1112 0c0 4.65-6 10-6 10z" />
-            <circle cx="12" cy="11" r="2.2" />
-          </svg>
-          <span>Marseille &amp; Paris, France</span>
-        </div>
+      .lens-thumb-btn {
+        width: 44px;
+        height: 32px;
+      }
 
-        <div class="intro-tags stagger-intro d-4">
-          <span class="intro-tag">Disco Noir</span>
-          <span class="intro-tag">Indie Dance</span>
-          <span class="intro-tag">EBM</span>
-        </div>
+      .video-stage video {
+        min-height: 220px;
+      }"""
 
-        <button type="button" class="intro-cta stagger-intro d-5" onclick="enterProfile()">
-          <span>Voir le profil</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
-          </svg>
-        </button>
-      </div>
+assert old_mobile_strip in html, "old_mobile_strip not found"
+html = html.replace(old_mobile_strip, new_mobile_strip)
 
-      <div class="intro-right stagger-intro d-2">
-        <div class="intro-photo">
-          <img
-            src="aliouphotopres.jpg"
-            onerror="this.onerror=null;this.src='https://placehold.co/600x750/222328/FFFFFF?text=Aliou';"
-            alt="Aliou — Photo de presse"
-          />
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- =====================================================================
-       SITE PRINCIPAL (FOND BLANC + ENCADRÉS FOND FLOU PHOTO)
-  ====================================================================== -->
-  <main id="mainSite">
-    <div class="site-shell">
-
-      <!-- Top Bar -->
-      <header class="profile-header reveal-stage r-1">
-        <div class="profile-header-left">
-          <button type="button" class="btn-back-intro" onclick="returnToIntro()" aria-label="Retour à l'intro">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-          <h2 class="profile-name">Aliou</h2>
-        </div>
-
-        <div class="profile-header-right">
-          <p class="loc">Marseille &amp; Paris, France</p>
-          <p class="role">DJ &amp; Producteur</p>
-        </div>
-      </header>
-
-      <!-- Hero : Vidéo SBX muette par défaut en boucle + Bio remplie + Player SoundCloud -->
-      <section class="hero-grid">
-        <div class="video-card reveal-stage r-2" onclick="toggleSbxMute()">
-          <video
-            id="sbxMainVideo"
-            autoplay
-            muted
-            loop
-            playsinline
-            webkit-playsinline
-            preload="auto"
-          >
-            <source src="alousbxradio.mp4#t=0.5" type="video/mp4" />
-          </video>
-
-          <button type="button" id="sbxSoundToggleBtn" class="video-sound-pill" onclick="event.stopPropagation(); toggleSbxMute();" aria-label="Activer ou couper le son de la vidéo">
-            <svg id="sbxSoundSvg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
-              <line x1="23" y1="9" x2="17" y2="15" />
-              <line x1="17" y1="9" x2="23" y2="15" />
-            </svg>
-            <span id="sbxSoundLabel">Activer le son</span>
-          </button>
-        </div>
-
-        <div class="hero-right-stack">
-          <!-- Carte Bio -->
-          <div class="blurred-photo-panel bio-panel reveal-stage r-3">
-            <div class="panel-inner">
-              <div class="meta-split">
-                <div>
-                  <p class="eyebrow-label">GENRES</p>
-                  <div class="pills-row">
-                    <span class="pill-indigo">Disco Noir</span>
-                    <span class="pill-indigo">Indie Dance</span>
-                    <span class="pill-indigo">EBM</span>
-                  </div>
-                </div>
-
-                <div class="bpm-display">
-                  <p class="eyebrow-label">BPM</p>
-                  <p class="bpm-number">120–140</p>
-                </div>
-              </div>
-
-              <div style="margin-top: 16px;">
-                <p class="eyebrow-label">BIOGRAPHIE</p>
-                <p class="bio-snippet">
-                  Auteur et compositeur, Aliou prolonge sur la piste son amour de l’écriture : un jeu d’assemblage bien à lui, aux gimmicks accrocheurs et élans plus intimes. Binôme sur le projet de sa sœur Marguerite Thiam pendant deux ans de tournée, il s’est aussi nourri de collaborations studio très variées, de Twinsmatic à Feu! Chatterton. Il retient de ses rencontres un certain goût pour le grand écart : synthés séquencés et percussions vivantes se croisent dans ses sets, au fil d’une sélection riche de trouvailles et remixes. Avec, souvent bien sûr, une de ses compositions, bouclée le matin même... &lt;3
-                </p>
-              </div>
-            </div>
-
-            <button type="button" class="bio-expand-btn" onclick="openBioModal()" aria-label="Lire la biographie complète">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
-              </svg>
-            </button>
-          </div>
-
-          <!-- Lecteur SoundCloud Hero -->
-          <div class="blurred-photo-panel sc-mini-panel reveal-stage r-4">
-            <div class="panel-inner">
-              <div class="sc-mini-header">
-                <span class="sc-mini-tag">DJ SET • EBM / CLUB</span>
-                <a href="https://soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
-                  SoundCloud ↗
-                </a>
-              </div>
-              <iframe
-                id="scWidgetHero"
-                width="100%"
-                height="120"
-                scrolling="no"
-                frameborder="no"
-                allow="autoplay"
-                style="border-radius: 14px; display: block;"
-                src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
-              ></iframe>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Barre de navigation : Réseaux + Onglets (Photos - Musique - Venues - Videos) -->
-      <div class="sub-hero-bar reveal-stage r-5">
-        <div class="socials-cluster">
-          <a href="https://soundcloud.com/nathanthiam" target="_blank" rel="noopener noreferrer" class="social-pill-btn" aria-label="SoundCloud">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M11.56 8.87V17h8.76c1.85 0 3.35-1.5 3.35-3.35 0-1.72-1.3-3.13-2.97-3.32-.41-2.55-2.62-4.5-5.29-4.5-1.58 0-3 .69-3.98 1.78-.12-.02-.25-.04-.37-.04-.28 0-.5.22-.5.5v.8zm-2.1 1.48c-.28 0-.5.22-.5.5V17h1v-6.15c0-.28-.22-.5-.5-.5zm-2.1 1.3c-.28 0-.5.22-.5.5V17h1v-4.85c0-.28-.22-.5-.5-.5zm-2.1 1.1c-.28 0-.5.22-.5.5V17h1v-3.75c0-.28-.22-.5-.5-.5zm-2.1 1.25c-.28 0-.5.22-.5.5V17h1v-2.5c0-.28-.22-.5-.5-.5z"/>
-            </svg>
-            <span>SoundCloud</span>
-          </a>
-
-          <a href="https://www.instagram.com/nathanthiam/" target="_blank" rel="noopener noreferrer" class="social-pill-btn" aria-label="Instagram">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-            </svg>
-            <span>Instagram</span>
-          </a>
-        </div>
-
-        <nav class="nav-pills-cluster" aria-label="Sections de l'EPK">
-          <button type="button" data-nav="sec-photos" class="nav-widget-btn" onclick="scrollToSection('sec-photos', this)">
-            Photos
-          </button>
-          <button type="button" data-nav="sec-musique" class="nav-widget-btn" onclick="scrollToSection('sec-musique', this)">
-            Musique
-          </button>
-          <button type="button" data-nav="sec-venues" class="nav-widget-btn" onclick="scrollToSection('sec-venues', this)">
-            Venues
-          </button>
-          <button type="button" data-nav="sec-videos" class="nav-widget-btn" onclick="scrollToSection('sec-videos', this)">
-            Videos
-          </button>
-        </nav>
-      </div>
-
-      <!-- =================================================================
-           SECTIONS DE HAUT EN BAS : PHOTOS - MUSIQUE - VENUES - VIDEOS
-      ================================================================== -->
-      <div class="content-sections">
-
-        <!-- 1. PHOTOS -->
+# Replace Photos HTML block
+old_photos_html = """        <!-- 1. PHOTOS -->
         <section id="sec-photos" class="epk-section scroll-reveal">
           <div class="epk-section-head">
             <h3 class="epk-section-title">Photos</h3>
@@ -1616,750 +562,24 @@
               </div>
             </div>
           </div>
-        </section>
+        </section>"""
 
-        <!-- 2. MUSIQUE -->
-        <section id="sec-musique" class="epk-section scroll-reveal">
+new_photos_html = """        <!-- 1. PHOTOS (STYLE AMÉLIE LENS : CENTRE NET + CÔTÉS FLOUTÉS CLIQUABLES + VIGNETTES) -->
+        <section id="sec-photos" class="epk-section scroll-reveal">
           <div class="epk-section-head">
-            <h3 class="epk-section-title">Musique</h3>
-            <span class="epk-section-sub">DJ Sets &amp; Productions</span>
+            <h3 class="epk-section-title">Photos</h3>
+            <span id="lensPhotoCaption" class="epk-section-sub">Club — Stereo Covent Garden London</span>
           </div>
 
-          <div class="music-grid">
-            <div class="blurred-photo-panel music-box">
-              <div class="panel-inner">
-                <div class="music-box-top">
-                  <span class="pill-indigo">DJ Set • EBM</span>
-                  <a href="https://soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
-                    SoundCloud ↗
-                  </a>
-                </div>
-                <iframe
-                  id="scWidget1"
-                  width="100%"
-                  height="166"
-                  scrolling="no"
-                  frameborder="no"
-                  allow="autoplay"
-                  style="border-radius: 14px; display: block;"
-                  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
-                ></iframe>
-              </div>
-            </div>
-
-            <div class="blurred-photo-panel music-box">
-              <div class="panel-inner">
-                <div class="music-box-top">
-                  <span class="pill-indigo">DJ Set • Disco Noir &amp; Indie Dance</span>
-                  <a href="https://soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
-                    SoundCloud ↗
-                  </a>
-                </div>
-                <iframe
-                  id="scWidget2"
-                  width="100%"
-                  height="166"
-                  scrolling="no"
-                  frameborder="no"
-                  allow="autoplay"
-                  style="border-radius: 14px; display: block;"
-                  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
-                ></iframe>
-              </div>
-            </div>
-
-            <div class="blurred-photo-panel music-box wide">
-              <div class="panel-inner">
-                <div class="music-box-top">
-                  <span class="badge-lime-pill">CLUB REMIX • Aliou — TOO MANY NIGHTS</span>
-                  <a href="https://soundcloud.com/nathanthiam/aliou-ft-dtweezer-too-many-nights-nu-funk-remix" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
-                    SoundCloud ↗
-                  </a>
-                </div>
-                <iframe
-                  id="scWidget3"
-                  width="100%"
-                  height="166"
-                  scrolling="no"
-                  frameborder="no"
-                  allow="autoplay"
-                  style="border-radius: 14px; display: block;"
-                  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/aliou-ft-dtweezer-too-many-nights-nu-funk-remix&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
-                ></iframe>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 3. VENUES (DÉFILEMENT CONTINU VERS LA GAUCHE EN BOUCLE, NON CLIQUABLE) -->
-        <section id="sec-venues" class="epk-section scroll-reveal">
-          <div class="epk-section-head">
-            <h3 class="epk-section-title">Venues</h3>
-            <span class="epk-section-sub">Clubs, Concerts &amp; Festivals</span>
-          </div>
-
-          <div class="venues-marquee-viewport" aria-label="Bandeau défilant des venues">
-            <div id="venuesMarqueeTrack" class="venues-marquee-track">
-              <!-- Série 1 -->
-              <div class="venue-marquee-card">
-                <img src="foliespigalle.jpg" alt="Folies Pigalle" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Folies Pigalle</p>
-                  </div>
-                  <span class="strip-card-count">01 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card">
-                <img src="lachambrefroide.jpg" alt="La Chambre Froide" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">La Chambre Froide</p>
-                  </div>
-                  <span class="strip-card-count">02 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card">
-                <img src="solidays.jpeg" alt="Solidays" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Festival</p>
-                    <p class="strip-card-title">Solidays</p>
-                  </div>
-                  <span class="strip-card-count">03 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card">
-                <img src="zandari.jpeg" alt="Zandari Seoul" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Festival</p>
-                    <p class="strip-card-title">Zandari Seoul</p>
-                  </div>
-                  <span class="strip-card-count">04 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card">
-                <img src="bataclan.png" alt="Le Bataclan" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Concert</p>
-                    <p class="strip-card-title">Le Bataclan</p>
-                  </div>
-                  <span class="strip-card-count">05 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card">
-                <img src="montreuxjazz.jpg" alt="Montreux Jazz" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Concert</p>
-                    <p class="strip-card-title">Montreux Jazz</p>
-                  </div>
-                  <span class="strip-card-count">06 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card">
-                <img src="cargoalioufriends.jpg" alt="Cargo — Aliou & Friends" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Cargo — Aliou &amp; Friends</p>
-                  </div>
-                  <span class="strip-card-count">07 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card">
-                <img src="cargopixel.jpg" alt="Cargo Pixel" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Cargo Pixel</p>
-                  </div>
-                  <span class="strip-card-count">08 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card">
-                <img src="communion.jpg" alt="Communion" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Communion</p>
-                  </div>
-                  <span class="strip-card-count">09 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card">
-                <img src="shukranfolies.png" alt="Shukran Folies" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Shukran Folies</p>
-                  </div>
-                  <span class="strip-card-count">10 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card">
-                <img src="mouvradio.jpg" alt="Mouv' Radio" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Radio</p>
-                    <p class="strip-card-title">Mouv’ Radio</p>
-                  </div>
-                  <span class="strip-card-count">11 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card">
-                <img src="chezpapillon.jpg" alt="Chez Papillon" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Chez Papillon</p>
-                  </div>
-                  <span class="strip-card-count">12 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card">
-                <img src="debonair.jpg" alt="Debonair" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Debonair</p>
-                  </div>
-                  <span class="strip-card-count">13 / 13</span>
-                </div>
-              </div>
-
-              <!-- Série 2 (dupliquée pour boucle continue sans coupure) -->
-              <div class="venue-marquee-card" aria-hidden="true">
-                <img src="foliespigalle.jpg" alt="" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Folies Pigalle</p>
-                  </div>
-                  <span class="strip-card-count">01 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card" aria-hidden="true">
-                <img src="lachambrefroide.jpg" alt="" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">La Chambre Froide</p>
-                  </div>
-                  <span class="strip-card-count">02 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card" aria-hidden="true">
-                <img src="solidays.jpeg" alt="" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Festival</p>
-                    <p class="strip-card-title">Solidays</p>
-                  </div>
-                  <span class="strip-card-count">03 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card" aria-hidden="true">
-                <img src="zandari.jpeg" alt="" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Festival</p>
-                    <p class="strip-card-title">Zandari Seoul</p>
-                  </div>
-                  <span class="strip-card-count">04 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card" aria-hidden="true">
-                <img src="bataclan.png" alt="" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Concert</p>
-                    <p class="strip-card-title">Le Bataclan</p>
-                  </div>
-                  <span class="strip-card-count">05 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card" aria-hidden="true">
-                <img src="montreuxjazz.jpg" alt="" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Concert</p>
-                    <p class="strip-card-title">Montreux Jazz</p>
-                  </div>
-                  <span class="strip-card-count">06 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card" aria-hidden="true">
-                <img src="cargoalioufriends.jpg" alt="" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Cargo — Aliou &amp; Friends</p>
-                  </div>
-                  <span class="strip-card-count">07 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card" aria-hidden="true">
-                <img src="cargopixel.jpg" alt="" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Cargo Pixel</p>
-                  </div>
-                  <span class="strip-card-count">08 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card" aria-hidden="true">
-                <img src="communion.jpg" alt="" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Communion</p>
-                  </div>
-                  <span class="strip-card-count">09 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card" aria-hidden="true">
-                <img src="shukranfolies.png" alt="" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Shukran Folies</p>
-                  </div>
-                  <span class="strip-card-count">10 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card" aria-hidden="true">
-                <img src="mouvradio.jpg" alt="" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Radio</p>
-                    <p class="strip-card-title">Mouv’ Radio</p>
-                  </div>
-                  <span class="strip-card-count">11 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card" aria-hidden="true">
-                <img src="chezpapillon.jpg" alt="" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Chez Papillon</p>
-                  </div>
-                  <span class="strip-card-count">12 / 13</span>
-                </div>
-              </div>
-
-              <div class="venue-marquee-card" aria-hidden="true">
-                <img src="debonair.jpg" alt="" />
-                <div class="strip-card-footer">
-                  <div>
-                    <p class="strip-card-cat">Club</p>
-                    <p class="strip-card-title">Debonair</p>
-                  </div>
-                  <span class="strip-card-count">13 / 13</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 4. VIDEOS -->
-        <section id="sec-videos" class="epk-section scroll-reveal">
-          <div class="epk-section-head">
-            <h3 class="epk-section-title">Videos</h3>
-            <span class="epk-section-sub">Live sets &amp; extraits scène</span>
-          </div>
-
-          <div class="videos-grid">
-            <div class="video-stage">
-              <video id="playlistVideoPlayer" controls playsinline preload="metadata">
-                <source id="playlistVideoSrc" src="alousbxradio.mp4#t=0.5" type="video/mp4" />
-              </video>
-              <div class="video-stage-bar">
-                <p id="playlistVideoTitle" style="font-size: 14px; font-weight: 600;">SBX Radio</p>
-                <span id="playlistVideoBadge" class="pill-indigo">LIVE SET</span>
-              </div>
-            </div>
-
-            <div class="video-list-col">
-              <button type="button" class="video-row-btn active" onclick="chooseVideo(this, 'alousbxradio.mp4', 'SBX Radio', 'LIVE SET')">
-                <div class="video-row-thumb">
-                  <video src="alousbxradio.mp4#t=0.5" muted playsinline preload="metadata"></video>
-                  <div class="video-play-overlay"><span class="video-play-circle">▶</span></div>
-                </div>
-                <div style="flex: 1; min-width: 0;">
-                  <div style="display: flex; justify-content: flex-end; margin-bottom: 4px;">
-                    <span class="pill-indigo" style="font-size: 10px; padding: 3px 9px;">LIVE SET</span>
-                  </div>
-                  <p style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">SBX Radio</p>
-                </div>
-              </button>
-
-              <button type="button" class="video-row-btn" onclick="chooseVideo(this, 'alioulondonboat.mov', 'SHUKRAN Presents Aliou — London', 'LONDRES')">
-                <div class="video-row-thumb">
-                  <video src="alioulondonboat.mov#t=0.5" muted playsinline preload="metadata"></video>
-                  <div class="video-play-overlay"><span class="video-play-circle">▶</span></div>
-                </div>
-                <div style="flex: 1; min-width: 0;">
-                  <div style="display: flex; justify-content: flex-end; margin-bottom: 4px;">
-                    <span class="pill-indigo" style="font-size: 10px; padding: 3px 9px;">LONDRES</span>
-                  </div>
-                  <p style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">SHUKRAN Presents Aliou — London</p>
-                </div>
-              </button>
-
-              <button type="button" class="video-row-btn" onclick="chooseVideo(this, 'alousolidays1.mov', 'Solidays - Comme Les Grands Tour', 'FESTIVAL')">
-                <div class="video-row-thumb">
-                  <video src="alousolidays1.mov#t=0.5" muted playsinline preload="metadata"></video>
-                  <div class="video-play-overlay"><span class="video-play-circle">▶</span></div>
-                </div>
-                <div style="flex: 1; min-width: 0;">
-                  <div style="display: flex; justify-content: flex-end; margin-bottom: 4px;">
-                    <span class="pill-indigo" style="font-size: 10px; padding: 3px 9px;">FESTIVAL</span>
-                  </div>
-                  <p style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Solidays - Comme Les Grands Tour</p>
-                </div>
-              </button>
-
-              <button type="button" class="video-row-btn" onclick="chooseVideo(this, 'alousolidays2.mov', 'Solidays - CamionScratch x DTWEEZER', 'FESTIVAL')">
-                <div class="video-row-thumb">
-                  <video src="alousolidays2.mov#t=0.5" muted playsinline preload="metadata"></video>
-                  <div class="video-play-overlay"><span class="video-play-circle">▶</span></div>
-                </div>
-                <div style="flex: 1; min-width: 0;">
-                  <div style="display: flex; justify-content: flex-end; margin-bottom: 4px;">
-                    <span class="pill-indigo" style="font-size: 10px; padding: 3px 9px;">FESTIVAL</span>
-                  </div>
-                  <p style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Solidays - CamionScratch x DTWEEZER</p>
-                </div>
-              </button>
-
-              <button type="button" class="video-row-btn" onclick="chooseVideo(this, 'alioula203crea.mp4', 'La 203 Festival', 'FESTIVAL')">
-                <div class="video-row-thumb">
-                  <video src="alioula203crea.mp4#t=0.5" muted playsinline preload="metadata"></video>
-                  <div class="video-play-overlay"><span class="video-play-circle">▶</span></div>
-                </div>
-                <div style="flex: 1; min-width: 0;">
-                  <div style="display: flex; justify-content: flex-end; margin-bottom: 4px;">
-                    <span class="pill-indigo" style="font-size: 10px; padding: 3px 9px;">FESTIVAL</span>
-                  </div>
-                  <p style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">La 203 Festival</p>
-                </div>
-              </button>
-            </div>
-          </div>
-        </section>
-
-      </div>
-    </div>
-  </main>
-
-
-  <!-- =====================================================================
-       PANNEAU BIOGRAPHIE CENTRÉ + OPTION COPIER POUR LES BOOKERS
-  ====================================================================== -->
-  <div id="bioModalBackdrop" onclick="closeBioOnBackdrop(event)">
-    <div class="blurred-photo-panel bio-modal-box" role="dialog" aria-modal="true" aria-label="Biographie">
-      <div class="bio-modal-content">
-        <div class="bio-modal-head">
-          <h3 class="bio-modal-title">Biographie</h3>
-          <div class="bio-modal-actions">
-            <button type="button" id="copyBioBtn" class="bio-copy-btn" onclick="copyBioText()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-                <rect x="9" y="9" width="13" height="13" rx="2" />
-                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
-              </svg>
-              <span id="copyBioLabel">Copier</span>
-            </button>
-            <button type="button" class="bio-modal-close" onclick="closeBioModal()" aria-label="Fermer">✕</button>
-          </div>
-        </div>
-        <p class="eyebrow-label" style="margin-bottom: 0;">BIOGRAPHIE COMPLÈTE</p>
-        <p id="fullBioParagraph" class="bio-modal-text">
-          Auteur et compositeur, Aliou prolonge sur la piste son amour de l’écriture : un jeu d’assemblage bien à lui, aux gimmicks accrocheurs et élans plus intimes. Binôme sur le projet de sa sœur Marguerite Thiam pendant deux ans de tournée, il s’est aussi nourri de collaborations studio très variées, de Twinsmatic à Feu! Chatterton. Il retient de ses rencontres un certain goût pour le grand écart : synthés séquencés et percussions vivantes se croisent dans ses sets, au fil d’une sélection riche de trouvailles et remixes. Avec, souvent bien sûr, une de ses compositions, bouclée le matin même... &lt;3
-        </p>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- =====================================================================
-       LIGHTBOX PHOTOS + BOUTON TÉLÉCHARGER
-  ====================================================================== -->
-  <div id="lightboxOverlay">
-    <button type="button" class="lb-close" onclick="closeLightbox()" aria-label="Fermer">✕</button>
-    <button type="button" class="lb-arrow left" onclick="moveLightbox(-1)" aria-label="Précédente">‹</button>
-    <div class="lb-wrap">
-      <img id="lbImage" src="" alt="" />
-      <div class="lb-bottom-bar">
-        <p id="lbText" style="font-size: 14px; font-weight: 600;"></p>
-        <a id="lbDownloadBtn" href="" download class="lb-download-btn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" />
-          </svg>
-          <span>Télécharger</span>
-        </a>
-      </div>
-    </div>
-    <button type="button" class="lb-arrow right" onclick="moveLightbox(1)" aria-label="Suivante">›</button>
-  </div>
-
-  <script>
-    const sbxVideo = document.getElementById('sbxMainVideo');
-    const galleryVideo = document.getElementById('playlistVideoPlayer');
-    let scWidgets = [];
-
-    function updateSbxSoundBadge() {
-      const btn = document.getElementById('sbxSoundToggleBtn');
-      const svg = document.getElementById('sbxSoundSvg');
-      const label = document.getElementById('sbxSoundLabel');
-      if (!sbxVideo || !btn || !svg || !label) return;
-
-      if (sbxVideo.muted) {
-        btn.classList.remove('active-sound');
-        label.textContent = 'Activer le son';
-        svg.innerHTML = `
-          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
-          <line x1="23" y1="9" x2="17" y2="15" />
-          <line x1="17" y1="9" x2="23" y2="15" />
-        `;
-      } else {
-        btn.classList.add('active-sound');
-        label.textContent = 'Son activé';
-        svg.innerHTML = `
-          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19.07 4.93a10 10 0 010 14.14" />
-        `;
-      }
-    }
-
-    function toggleSbxMute() {
-      if (!sbxVideo) return;
-      sbxVideo.muted = !sbxVideo.muted;
-      if (!sbxVideo.muted) {
-        sbxVideo.volume = 1;
-        sbxVideo.play().catch(() => {});
-        scWidgets.forEach(w => w.pause());
-      }
-      updateSbxSoundBadge();
-    }
-
-    function freezeVideoThumbs() {
-      document.querySelectorAll('.video-row-thumb video').forEach(vid => {
-        vid.muted = true;
-        vid.pause();
-        const seekToStart = () => {
-          try {
-            if (vid.readyState >= 1 && Math.abs(vid.currentTime - 0.5) > 0.1) {
-              vid.currentTime = 0.5;
-            }
-          } catch (e) {}
-        };
-        vid.addEventListener('loadedmetadata', seekToStart, { once: true });
-        vid.addEventListener('loadeddata', seekToStart, { once: true });
-        if (vid.readyState >= 1) seekToStart();
-      });
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      updateSbxSoundBadge();
-      freezeVideoThumbs();
-
-      if (sbxVideo) {
-        sbxVideo.muted = true;
-        sbxVideo.play().catch(() => {});
-      }
-
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in-view');
-          }
-        });
-      }, { threshold: 0.12 });
-
-      document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
-
-      if (window.SC && window.SC.Widget) {
-        ['scWidgetHero', 'scWidget1', 'scWidget2', 'scWidget3'].forEach(id => {
-          const iframe = document.getElementById(id);
-          if (iframe) {
-            const widget = SC.Widget(iframe);
-            widget.bind(SC.Widget.Events.PLAY, () => {
-              if (sbxVideo) {
-                sbxVideo.muted = true;
-                updateSbxSoundBadge();
-              }
-              if (galleryVideo) galleryVideo.muted = true;
-              scWidgets.forEach(other => {
-                if (other !== widget) other.pause();
-              });
-            });
-            scWidgets.push(widget);
-          }
-        });
-      }
-
-      if (galleryVideo) {
-        galleryVideo.addEventListener('play', () => {
-          if (sbxVideo) {
-            sbxVideo.muted = true;
-            updateSbxSoundBadge();
-          }
-          if (!galleryVideo.muted) {
-            scWidgets.forEach(w => w.pause());
-          }
-        });
-      }
-    });
-
-    function enterProfile() {
-      const intro = document.getElementById('introPage');
-      const mainSite = document.getElementById('mainSite');
-
-      intro.classList.add('slide-out');
-      document.body.classList.remove('lock-scroll');
-      mainSite.classList.add('visible');
-      window.scrollTo({ top: 0, behavior: 'instant' });
-
-      if (sbxVideo) {
-        sbxVideo.muted = true;
-        sbxVideo.play().catch(() => {});
-        updateSbxSoundBadge();
-      }
-      freezeVideoThumbs();
-    }
-
-    function returnToIntro() {
-      const intro = document.getElementById('introPage');
-      const mainSite = document.getElementById('mainSite');
-
-      if (sbxVideo) {
-        sbxVideo.pause();
-        sbxVideo.muted = true;
-        updateSbxSoundBadge();
-      }
-      if (galleryVideo) galleryVideo.pause();
-      scWidgets.forEach(w => w.pause());
-
-      document.querySelectorAll('.nav-widget-btn').forEach(b => b.classList.remove('active'));
-
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      mainSite.classList.remove('visible');
-      intro.classList.remove('slide-out');
-      document.body.classList.add('lock-scroll');
-    }
-
-    function scrollToSection(sectionId, btn) {
-      document.querySelectorAll('.nav-widget-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-
-      const target = document.getElementById(sectionId);
-      if (target) {
-        target.classList.add('in-view');
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-
-    function scrollStrip(stripId, direction) {
-      const strip = document.getElementById(stripId);
-      if (!strip) return;
-      const step = Math.max(280, strip.clientWidth * 0.72);
-      strip.scrollBy({ left: direction * step, behavior: 'smooth' });
-    }
-
-    function openBioModal() {
-      document.getElementById('bioModalBackdrop').classList.add('open');
-    }
-
-    function closeBioModal() {
-      document.getElementById('bioModalBackdrop').classList.remove('open');
-    }
-
-    function closeBioOnBackdrop(e) {
-      if (e.target.id === 'bioModalBackdrop') {
-        closeBioModal();
-      }
-    }
-
-    function copyBioText() {
-      const text = document.getElementById('fullBioParagraph').innerText.trim();
-      const btn = document.getElementById('copyBioBtn');
-      const label = document.getElementById('copyBioLabel');
-
-      navigator.clipboard.writeText(text).then(() => {
-        btn.classList.add('copied');
-        label.textContent = 'Copié !';
-        setTimeout(() => {
-          btn.classList.remove('copied');
-          label.textContent = 'Copier';
-        }, 2000);
-      }).catch(() => {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        btn.classList.add('copied');
-        label.textContent = 'Copié !';
-        setTimeout(() => {
-          btn.classList.remove('copied');
-          label.textContent = 'Copier';
-        }, 2000);
-      });
-    }
-
-    function chooseVideo(btn, src, title, badge) {
-      document.querySelectorAll('.video-row-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      if (sbxVideo) {
-        sbxVideo.muted = true;
-        updateSbxSoundBadge();
-      }
-      scWidgets.forEach(w => w.pause());
-
-      const source = document.getElementById('playlistVideoSrc');
-      source.src = src + '#t=0.5';
-      galleryVideo.muted = false;
-      galleryVideo.load();
-      galleryVideo.play().catch(() => {});
-
-      document.getElementById('playlistVideoTitle').textContent = title;
-      document.getElementById('playlistVideoBadge').textContent = badge;
-    }
-
-    const photoGallery = [
+          <div id="lensPhotosStage" class="lens-photos-stage"></div>
+          <div id="lensThumbsBar" class="lens-thumbs-bar"></div>
+        </section>"""
+
+assert old_photos_html in html, "old_photos_html not found"
+html = html.replace(old_photos_html, new_photos_html)
+
+# Replace JS photo carousel & video retry logic
+old_js_tail = """    const photoGallery = [
       { src: "aliouphotopres.jpg", filename: "aliouphotopres.jpg", label: "Presse — Portrait officiel" },
       { src: "aliouolympia.PNG", filename: "aliouolympia.PNG", label: "Concert — L’Olympia" },
       { src: "alioustereo.jpg", filename: "alioustereo.jpg", label: "Club — Stereo Covent Garden London" },
@@ -2399,7 +619,169 @@
       const dlBtn = document.getElementById('lbDownloadBtn');
       dlBtn.href = item.src;
       dlBtn.setAttribute('download', item.filename);
+    }"""
+
+new_js_tail = """    const photoGallery = [
+      { src: "aliouphotopres.jpg", filename: "aliouphotopres.jpg", cat: "Presse", title: "Portrait officiel", label: "Presse — Portrait officiel" },
+      { src: "aliouolympia.PNG", filename: "aliouolympia.PNG", cat: "Concert", title: "L’Olympia", label: "Concert — L’Olympia" },
+      { src: "alioustereo.jpg", filename: "alioustereo.jpg", cat: "Club", title: "Stereo Covent Garden London", label: "Club — Stereo Covent Garden London" },
+      { src: "stereolux.jpg", filename: "stereolux.jpg", cat: "Concert", title: "Stereolux Nantes", label: "Concert — Stereolux Nantes" },
+      { src: "alioufetadelhuma.jpeg", filename: "alioufetadelhuma.jpeg", cat: "Festival", title: "Fête de l’Huma", label: "Festival — Fête de l’Huma" },
+      { src: "cabourgmonamour.jpg", filename: "cabourgmonamour.jpg", cat: "Festival", title: "Cabourg Mon Amour", label: "Festival — Cabourg Mon Amour" },
+      { src: "cargo.jpg", filename: "cargo.jpg", cat: "Club", title: "Cargo Paris", label: "Club — Cargo Paris" },
+      { src: "inouispdb.jpg", filename: "inouispdb.jpg", cat: "Festival", title: "Les Inouïs du Printemps de Bourges", label: "Festival — Les Inouïs du Printemps de Bourges" },
+      { src: "aliouinthestudio.jpeg", filename: "aliouinthestudio.jpeg", cat: "Lifestyle", title: "En studio", label: "Lifestyle — En studio" },
+      { src: "generationsradio.jpg", filename: "generationsradio.jpg", cat: "Radio", title: "Générations Radio", label: "Radio — Générations Radio" },
+      { src: "palaismaillot.jpg", filename: "palaismaillot.jpg", cat: "Club", title: "Palais Maillot", label: "Club — Palais Maillot" }
+    ];
+
+    let activePhotoIndex = 2; // Démarre sur alioustereo.jpg (Shukran / Stereo) sans changer l'ordre
+
+    function getCircularOffset(idx, centerIdx, total) {
+      let diff = idx - centerIdx;
+      const half = Math.floor(total / 2);
+      if (diff > half) diff -= total;
+      if (diff < -half) diff += total;
+      return diff;
     }
-  </script>
-</body>
-</html>
+
+    function renderLensCarousel() {
+      const stage = document.getElementById('lensPhotosStage');
+      const thumbsBar = document.getElementById('lensThumbsBar');
+      const caption = document.getElementById('lensPhotoCaption');
+      if (!stage || !thumbsBar) return;
+
+      const total = photoGallery.length;
+      if (caption) {
+        caption.textContent = photoGallery[activePhotoIndex].label;
+      }
+
+      stage.innerHTML = photoGallery.map((item, idx) => {
+        const offset = getCircularOffset(idx, activePhotoIndex, total);
+        let posClass = 'is-hidden';
+        if (offset === 0) posClass = 'is-center';
+        else if (offset === -1) posClass = 'is-prev';
+        else if (offset === 1) posClass = 'is-next';
+        else if (offset === -2) posClass = 'is-far-prev';
+        else if (offset === 2) posClass = 'is-far-next';
+
+        const num = String(idx + 1).padStart(2, '0');
+        const totalStr = String(total).padStart(2, '0');
+
+        return `
+          <div class="lens-slide ${posClass}" onclick="handleLensSlideClick(${idx}, ${offset})">
+            <img src="${item.src}" alt="${item.title}" />
+            ${offset === 0 ? `
+              <a
+                href="${item.src}"
+                download="${item.filename}"
+                class="lens-dl-badge"
+                title="Télécharger la photo"
+                aria-label="Télécharger la photo"
+                onclick="event.stopPropagation();"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" />
+                </svg>
+              </a>
+              <span class="lens-counter-pill">${num} / ${totalStr}</span>
+              <div class="strip-card-footer">
+                <div>
+                  <p class="strip-card-cat">${item.cat}</p>
+                  <p class="strip-card-title">${item.title}</p>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      thumbsBar.innerHTML = photoGallery.map((item, idx) => `
+        <button
+          type="button"
+          class="lens-thumb-btn ${idx === activePhotoIndex ? 'active' : ''}"
+          onclick="setActivePhoto(${idx})"
+          aria-label="${item.title}"
+        >
+          <img src="${item.src}" alt="${item.title}" />
+        </button>
+      `).join('');
+    }
+
+    function handleLensSlideClick(idx, offset) {
+      if (offset !== 0) {
+        activePhotoIndex = idx;
+        renderLensCarousel();
+      } else {
+        openLightbox('photos', idx);
+      }
+    }
+
+    function setActivePhoto(idx) {
+      activePhotoIndex = (idx + photoGallery.length) % photoGallery.length;
+      renderLensCarousel();
+    }
+
+    function forcePlaySbxVideo() {
+      if (!sbxVideo) return;
+      sbxVideo.muted = true;
+      sbxVideo.load();
+      sbxVideo.play().catch(() => {
+        const retryOnInteraction = () => {
+          sbxVideo.play().catch(() => {});
+          window.removeEventListener('pointerdown', retryOnInteraction);
+          window.removeEventListener('touchstart', retryOnInteraction);
+        };
+        window.addEventListener('pointerdown', retryOnInteraction, { once: true });
+        window.addEventListener('touchstart', retryOnInteraction, { once: true });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderLensCarousel();
+      forcePlaySbxVideo();
+    });
+
+    let lbIndex = 2;
+
+    function openLightbox(galleryKey, idx) {
+      if (galleryKey !== 'photos') return;
+      lbIndex = idx;
+      syncLightbox();
+      document.getElementById('lightboxOverlay').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxOverlay').classList.remove('open');
+    }
+
+    function moveLightbox(step) {
+      lbIndex = (lbIndex + step + photoGallery.length) % photoGallery.length;
+      activePhotoIndex = lbIndex;
+      renderLensCarousel();
+      syncLightbox();
+    }
+
+    function syncLightbox() {
+      const item = photoGallery[lbIndex];
+      document.getElementById('lbImage').src = item.src;
+      document.getElementById('lbText').textContent = item.label;
+
+      const dlBtn = document.getElementById('lbDownloadBtn');
+      dlBtn.href = item.src;
+      dlBtn.setAttribute('download', item.filename);
+    }"""
+
+assert old_js_tail in html, "old_js_tail not found"
+html = html.replace(old_js_tail, new_js_tail)
+
+# Ensure enterProfile also calls forcePlaySbxVideo
+html = html.replace(
+    "      if (sbxVideo) {\n        sbxVideo.muted = true;\n        sbxVideo.play().catch(() => {});\n        updateSbxSoundBadge();\n      }",
+    "      if (sbxVideo) {\n        forcePlaySbxVideo();\n        updateSbxSoundBadge();\n      }"
+)
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html)
+
+print("Updated index.html with Amelie Lens photo carousel, wider layout, and SBX video fallback/autoplay handling.")
