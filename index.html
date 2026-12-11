@@ -37,7 +37,7 @@
     body {
       background-color: var(--bg-white);
       color: var(--ink-dark);
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     body.lock-scroll {
@@ -307,10 +307,10 @@
       width: 100%;
       max-width: 1440px;
       margin: 0 auto;
-      padding: 28px 34px 96px;
+      padding: 20px 34px 72px;
       display: flex;
       flex-direction: column;
-      gap: 32px;
+      gap: 20px;
     }
 
     .profile-header {
@@ -372,102 +372,41 @@
     .hero-grid {
       display: grid;
       grid-template-columns: 1.18fr 1.02fr;
-      gap: 22px;
+      gap: 20px;
       align-items: stretch;
     }
 
-    .video-card {
+    .photo-pres-card {
       position: relative;
       border-radius: 24px;
       overflow: hidden;
-      background: #0D0D10;
+      background: #141519;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 500px;
+      min-height: 410px;
+      max-height: 455px;
       cursor: pointer;
     }
 
-    .video-card video {
-      position: relative;
-      z-index: 2;
+    .photo-pres-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 22%;
       display: block;
-      pointer-events: none;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .video-fallback-bg {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background-image: url("alioustereo.jpg");
-      background-size: cover;
-      background-position: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-      color: #FFFFFF;
-    }
-
-    .video-fallback-bg::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: rgba(10, 11, 15, 0.56);
-    }
-
-    .video-fallback-inner {
-      position: relative;
-      z-index: 2;
-      max-width: 340px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .video-sound-pill {
-      position: absolute;
-      right: 14px;
-      bottom: 14px;
-      z-index: 4;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 13px;
-      border-radius: 999px;
-      background: rgba(16, 17, 22, 0.68);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #FFFFFF;
-      font-size: 11.5px;
-      font-weight: 600;
-      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-    }
-
-    .video-sound-pill:hover {
-      background: rgba(255, 255, 255, 0.18);
-      transform: translateY(-1px);
-    }
-
-    .video-sound-pill.active-sound {
-      background: var(--lime);
-      border-color: var(--lime);
-      color: #08080A;
+    .photo-pres-card:hover img {
+      transform: scale(1.018);
     }
 
     .hero-right-stack {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
+      min-height: 410px;
+      max-height: 455px;
     }
 
     .blurred-photo-panel {
@@ -482,15 +421,19 @@
     .panel-inner {
       position: relative;
       z-index: 2;
-    }
-
-    .bio-panel {
-      flex: 1;
-      padding: 24px 26px 24px;
+      height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+    }
+
+    .bio-panel {
+      flex: 1 1 auto;
+      padding: 20px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
     }
 
     .meta-split {
@@ -502,12 +445,12 @@
 
     .eyebrow-label {
       font-family: 'DM Sans', sans-serif;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: rgba(255, 255, 255, 0.62);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .pills-row {
@@ -539,22 +482,22 @@
     }
 
     .bio-snippet {
-      font-size: 13.8px;
-      line-height: 1.54;
+      font-size: 13.4px;
+      line-height: 1.48;
       color: rgba(255, 255, 255, 0.92);
       display: -webkit-box;
-      -webkit-line-clamp: 7;
+      -webkit-line-clamp: 6;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      padding-right: 46px;
-      mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+      padding-right: 48px;
+      mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
     }
 
     .bio-expand-btn {
       position: absolute;
-      right: 20px;
-      bottom: 20px;
+      right: 18px;
+      bottom: 18px;
       z-index: 3;
       width: 38px;
       height: 38px;
@@ -574,7 +517,8 @@
     }
 
     .sc-mini-panel {
-      padding: 14px 16px;
+      flex: 0 0 auto;
+      padding: 12px 16px;
     }
 
     .sc-mini-header {
@@ -582,7 +526,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .sc-mini-tag {
@@ -613,7 +557,7 @@
       justify-content: space-between;
       gap: 20px;
       flex-wrap: wrap;
-      padding: 16px 4px;
+      padding: 12px 4px;
       border-top: 1px solid var(--border-light);
       border-bottom: 1px solid var(--border-light);
     }
@@ -797,7 +741,7 @@
     }
 
     /* =====================================================================
-       SECTIONS : PHOTOS - MUSIQUE - VENUES - VIDEOS
+       SECTIONS : VENUES - MUSIQUE - PHOTOS - VIDEOS
     ====================================================================== */
     .content-sections {
       display: flex;
@@ -837,6 +781,17 @@
       color: var(--ink-muted);
     }
 
+    .badge-lime-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--lime);
+      color: #08080A;
+    }
+
     /* Musique */
     .music-grid {
       display: grid;
@@ -859,17 +814,6 @@
       gap: 10px;
       margin-bottom: 12px;
       flex-wrap: wrap;
-    }
-
-    .badge-lime-pill {
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      background: var(--lime);
-      color: #08080A;
     }
 
     /* Videos */
@@ -1348,9 +1292,26 @@
     }
 
     /* =====================================================================
-       MOBILE RESPONSIVE
+       IPHONE / MOBILE ONLY (VERSION ORDI NON CONCERNÉE)
     ====================================================================== */
     @media (max-width: 860px) {
+      html,
+      body {
+        width: 100%;
+        max-width: 100vw;
+        overflow-x: hidden !important;
+        overscroll-behavior-x: none;
+        touch-action: pan-y;
+      }
+
+      #mainSite,
+      .site-shell,
+      .content-sections,
+      .epk-section {
+        max-width: 100vw;
+        overflow-x: hidden;
+      }
+
       #introPage {
         padding: 14px;
       }
@@ -1373,22 +1334,41 @@
       }
 
       .site-shell {
-        padding: 18px 16px 48px;
-        gap: 24px;
+        padding: 16px 14px 48px;
+        gap: 18px;
       }
 
       .hero-grid {
         grid-template-columns: 1fr;
+        gap: 14px;
       }
 
-      .video-card {
-        min-height: 250px;
+      .photo-pres-card {
+        min-height: 230px;
+        max-height: 255px;
+      }
+
+      .hero-right-stack {
+        min-height: auto;
+        max-height: none;
+        gap: 12px;
+      }
+
+      .bio-panel {
+        padding: 18px 20px 18px;
+      }
+
+      .bio-snippet {
+        -webkit-line-clamp: 6;
+        font-size: 13px;
+        padding-right: 46px;
       }
 
       .sub-hero-bar {
         flex-direction: column;
         align-items: center;
-        gap: 14px;
+        gap: 12px;
+        padding: 10px 0;
       }
 
       .socials-cluster {
@@ -1399,12 +1379,12 @@
       .nav-pills-cluster {
         width: 100%;
         justify-content: center;
-        gap: 8px;
+        gap: 6px;
       }
 
       .nav-widget-btn {
-        padding: 8px 12px;
-        font-size: 14px;
+        padding: 7px 11px;
+        font-size: 13.5px;
       }
 
       .music-grid,
@@ -1414,46 +1394,89 @@
 
       .epk-section {
         min-height: auto;
+        padding: 8px 0;
+        gap: 16px;
       }
 
+      /* Been here! : visibilité immédiate et fluide sur iPhone */
+      #sec-venues.scroll-reveal,
+      #sec-venues.scroll-reveal.in-view {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .venues-marquee-viewport {
+        width: 100%;
+        max-width: 100%;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+
+      .venues-marquee-track {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 14px;
+        width: max-content;
+        animation: marqueeLeft 26s linear infinite !important;
+        transform: translate3d(0, 0, 0);
+      }
+
+      .venue-marquee-card {
+        flex: 0 0 185px;
+        width: 185px;
+        aspect-ratio: 3 / 4;
+      }
+
+      /* Photos : sans cadre gris fade, centrage strict et swipe tactile */
       .lens-photos-stage {
-        height: 300px;
+        height: 292px;
+        width: 100%;
+        background: transparent !important;
+        border-radius: 0;
+        -webkit-mask-image: none;
+        mask-image: none;
+        touch-action: pan-y;
       }
 
       .lens-slide {
-        width: 66vw;
-        height: 270px;
+        width: min(260px, 68vw);
+        height: 272px;
       }
 
       .lens-slide.is-center {
         transform: translate(-50%, -50%) scale(1);
       }
 
-      .lens-slide.is-prev,
-      .lens-slide.is-next {
-        opacity: 0.42;
-        transform: translate(calc(-50% + var(--mob-x, -56vw)), -50%) scale(0.84);
-      }
-
       .lens-slide.is-prev {
-        --mob-x: -56vw;
+        opacity: 0.36;
+        transform: translate(calc(-50% - min(225px, 60vw)), -50%) scale(0.84);
       }
 
       .lens-slide.is-next {
-        --mob-x: 56vw;
+        opacity: 0.36;
+        transform: translate(calc(-50% + min(225px, 60vw)), -50%) scale(0.84);
       }
 
       .lens-thumb-btn {
-        width: 44px;
-        height: 32px;
+        width: 42px;
+        height: 30px;
       }
 
-      .video-stage video {
+      /* Videos : centrage propre sur iPhone */
+      .video-stage {
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .video-stage video,
+      #playlistBlackPlaceholder {
+        width: 100%;
         min-height: 220px;
-      }
-
-      .venue-marquee-card {
-        flex: 0 0 205px;
+        max-height: 340px;
+        margin: 0 auto;
+        object-fit: cover;
       }
 
       #bioModalBackdrop {
@@ -1527,22 +1550,8 @@
 
       <!-- Hero -->
       <section class="hero-grid">
-        <div class="video-card reveal-stage r-2" onclick="toggleSbxMute()">
-          <div class="video-fallback-bg">
-            <div class="video-fallback-inner">
-              <span class="badge-lime-pill">SBX RADIO • ALIOU</span>
-              <p style="font-size: 13px; color: rgba(255,255,255,0.86);">
-                Si la vidéo reste noire sur ce navigateur, le fichier <em>alousbxradio.mp4</em> nécessite un encodage H.264 / AAC standard.
-              </p>
-            </div>
-          </div>
-          <video id="sbxMainVideo" autoplay muted loop playsinline preload="metadata" poster="alioustereo.jpg">
-            <source src="alousbxradio.mp4" type="video/mp4" />
-          </video>
-          <button type="button" id="sbxSoundToggleBtn" class="video-sound-pill" onclick="event.stopPropagation(); toggleSbxMute();" aria-label="Activer ou couper le son">
-            <svg id="sbxSoundSvg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"></svg>
-            <span id="sbxSoundLabel">Activer le son</span>
-          </button>
+        <div class="photo-pres-card reveal-stage r-2" onclick="playHeroSoundCloudFromCard()" role="button" tabindex="0" aria-label="Lancer le DJ set PWF Indie Dance Disco Noir">
+          <img src="aliouphotopres.jpg" alt="Aliou — Photo de présentation" />
         </div>
 
         <div class="hero-right-stack">
@@ -1565,10 +1574,10 @@
                 </div>
               </div>
 
-              <div style="margin-top: 16px;">
+              <div style="margin-top: 12px;">
                 <p class="eyebrow-label">BIOGRAPHIE</p>
                 <p class="bio-snippet">
-                  Auteur et compositeur le jour, Nathan Thiam devient « Aliou » pour la nuit et prolonge sur la piste son goût de l’écriture. Un jeu d’assemblage dont il a le secret, aux mélodies accrocheuses et élans plus intimes. Binôme sur le projet de sa sœur Marguerite Thiam pendant deux ans de tournée, il s’est aussi nourri de collaborations studio très variées, de Twinsmatic à Feu! Chatterton. Il a appris au contact de ces projets à faire dialoguer les genres : synthés séquencés et percussions vivantes se croisent dans ses sets, au fil d’une sélection riche de trouvailles et remixes. Avec, souvent bien sûr, une de ses compositions, bouclée le matin même... &lt;3
+                  Aliou a grandi au rythme des playlists et des boums, entre un père tourné vers le disco et le R&amp;B et une mère attachée aux variétés et à la pop-électro. À la sortie du bac, bien décidé à faire de la musique son métier, il croise Buniierin et @urumi (Girls Do It Better) qui repèrent tout de suite son instinct et le bookent très vite : « faut faire des sons, t’as le truc, viens jouer ». Il mixe depuis à peine une semaine quand il se retrouve à la Cité de la Mode, pendant qu’@urumi lui donne de vrais cours de set entre Communion et Debonair. Porté par cette dynamique et entouré d’ami·e·s organisateur·rice·s, il enchaîne d’une semaine à l’autre les soirées BDE de Sciences Po et le Silencio à Paris.
                 </p>
               </div>
             </div>
@@ -1580,24 +1589,24 @@
             </button>
           </div>
 
-          <!-- Lecteur SoundCloud Hero -->
+          <!-- Lecteur SoundCloud Hero (PWF Indie Dance Disco Noir) -->
           <div class="blurred-photo-panel sc-mini-panel reveal-stage r-4">
             <div class="panel-inner">
               <div class="sc-mini-header">
-                <span class="sc-mini-tag">DJ SET • EBM / CLUB</span>
-                <a href="https://soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
+                <span class="sc-mini-tag">PWF INDIE DANCE DISCO NOIR</span>
+                <a href="https://soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
                   SoundCloud ↗
                 </a>
               </div>
               <iframe
                 id="scWidgetHero"
                 width="100%"
-                height="120"
+                height="112"
                 scrolling="no"
                 frameborder="no"
                 allow="autoplay"
                 style="border-radius: 14px; display: block;"
-                src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
+                src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
               ></iframe>
             </div>
           </div>
@@ -1643,7 +1652,7 @@
       <!-- SECTIONS -->
       <div class="content-sections">
 
-        <!-- 3. VENUES -->
+        <!-- VENUES -->
         <section id="sec-venues" class="epk-section scroll-reveal">
           <div class="epk-section-head">
             <h3 class="epk-section-title">Been here!</h3>
@@ -1878,7 +1887,7 @@
           </div>
         </section>
 
-        <!-- 2. MUSIQUE -->
+        <!-- MUSIQUE (intact) -->
         <section id="sec-musique" class="epk-section scroll-reveal">
           <div class="epk-section-head">
             <h3 class="epk-section-title">Musique</h3>
@@ -1951,7 +1960,7 @@
           </div>
         </section>
 
-        <!-- 1. PHOTOS -->
+        <!-- PHOTOS -->
         <section id="sec-photos" class="epk-section scroll-reveal">
           <div class="epk-section-head">
             <h3 class="epk-section-title">Photos</h3>
@@ -1961,7 +1970,7 @@
           <div id="lensThumbsBar" class="lens-thumbs-bar"></div>
         </section>
 
-        <!-- 4. VIDEOS -->
+        <!-- VIDEOS -->
         <section id="sec-videos" class="epk-section scroll-reveal">
           <div class="epk-section-head">
             <h3 class="epk-section-title">Videos</h3>
@@ -2074,7 +2083,13 @@
         </div>
         <p class="eyebrow-label" style="margin-bottom: 0;">BIOGRAPHIE COMPLÈTE</p>
         <p id="fullBioParagraph" class="bio-modal-text">
-          Auteur et compositeur le jour, Nathan Thiam devient « Aliou » pour la nuit et prolonge sur la piste son goût de l’écriture. Un jeu d’assemblage dont il a le secret, aux mélodies accrocheuses et élans plus intimes. Binôme sur le projet de sa sœur Marguerite Thiam pendant deux ans de tournée, il s’est aussi nourri de collaborations studio très variées, de Twinsmatic à Feu! Chatterton. Il a appris au contact de ces projets à faire dialoguer les genres : synthés séquencés et percussions vivantes se croisent dans ses sets, au fil d’une sélection riche de trouvailles et remixes. Avec, souvent bien sûr, une de ses compositions, bouclée le matin même... &lt;3
+          Aliou a grandi au rythme des playlists et des boums, entre un père tourné vers le disco et le R&amp;B et une mère attachée aux variétés et à la pop-électro. À la sortie du bac, bien décidé à faire de la musique son métier, il croise Buniierin et @urumi (Girls Do It Better) qui repèrent tout de suite son instinct et le bookent très vite : « faut faire des sons, t’as le truc, viens jouer ». Il mixe depuis à peine une semaine quand il se retrouve à la Cité de la Mode, pendant qu’@urumi lui donne de vrais cours de set entre Communion et Debonair. Porté par cette dynamique et entouré d’ami·e·s organisateur·rice·s, il enchaîne d’une semaine à l’autre les soirées BDE de Sciences Po et le Silencio à Paris.
+          <br /><br />
+          Pour Aliou, écrire, composer et mixer se répondent intiment : une mélodie pensée pour la chanson peut guider la tension d’un break, tandis qu’une transition de club ou une trouvaille de crate-digging relance l’écriture d’un refrain. En studio, son parcours traverse des univers volontairement contrastés — de Marguerite Thiam (@margueritethiam) et Twinsmatic (@twinsmatic) à Feu! Chatterton (@feu_chatterton), Gaëtan Roussel (@gaetanroussel), Spri Noir, Laylow ou Maes. Avec sa sœur, le projet change d’échelle avec une signature chez le tourneur Corida et des années sur la route : festivals, salles et scènes où il joue aussi les DJ avec ses remixes, en gardant cette énergie directe et cette complicité de projet familial.
+          <br /><br />
+          De passage à Londres, il co-fonde Shukran Studio avec une idée claire : ne pas construire un projet fermé sur lui-même, mais créer un espace qui ouvre la porte et fait circuler l’énergie. Le format s’appuie sur un open deck tiré au sort qui bouscule les line-ups figés, entretient l’effet de surprise et donne aux DJs émergent·e·s une vraie piste ainsi qu’une captation vidéo pour lancer la machine.
+          <br /><br />
+          Aujourd’hui installé à Marseille, avec un futur EP solo sous son nom Nathan Thiam chez Céramique Records (@ceramiquerecords) en ligne de mire, Aliou garde le dancefloor au centre du jeu : faire danser, partager des trouvailles et faire de chaque set un moment vivant.
         </p>
       </div>
     </div>
@@ -2100,105 +2115,59 @@
   </div>
 
   <script>
-    const sbxVideo = document.getElementById('sbxMainVideo');
     const galleryVideo = document.getElementById('playlistVideoPlayer');
-    let scWidgets = [];
+    let scWidgets = {};
 
-    function updateSbxSoundBadge() {
-      const btn = document.getElementById('sbxSoundToggleBtn');
-      const svg = document.getElementById('sbxSoundSvg');
-      const label = document.getElementById('sbxSoundLabel');
-      if (!sbxVideo || !btn || !svg || !label) return;
-
-      if (sbxVideo.muted) {
-        btn.classList.remove('active-sound');
-        label.textContent = 'Activer le son';
-        svg.innerHTML = `
-          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
-          <line x1="23" y1="9" x2="17" y2="15" />
-          <line x1="17" y1="9" x2="23" y2="15" />
-        `;
-      } else {
-        btn.classList.add('active-sound');
-        label.textContent = 'Son activé';
-        svg.innerHTML = `
-          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19.07 4.93a10 10 0 010 14.14" />
-        `;
-      }
-    }
-
-    function toggleSbxMute() {
-      if (!sbxVideo) return;
-      sbxVideo.muted = !sbxVideo.muted;
-      if (!sbxVideo.muted) {
-        sbxVideo.volume = 1;
-        sbxVideo.play().catch(() => {});
-        scWidgets.forEach(w => w.pause());
-      }
-      updateSbxSoundBadge();
-    }
-
-    function forcePlaySbxVideo() {
-      if (!sbxVideo) return;
-      sbxVideo.muted = true;
-      sbxVideo.load();
-      sbxVideo.play().catch(() => {
-        const retryOnInteraction = () => {
-          sbxVideo.play().catch(() => {});
-          window.removeEventListener('pointerdown', retryOnInteraction);
-          window.removeEventListener('touchstart', retryOnInteraction);
-        };
-        window.addEventListener('pointerdown', retryOnInteraction, { once: true });
-        window.addEventListener('touchstart', retryOnInteraction, { once: true });
+    function playHeroSoundCloudFromCard() {
+      if (galleryVideo) galleryVideo.pause();
+      const heroWidget = scWidgets['scWidgetHero'];
+      Object.values(scWidgets).forEach(w => {
+        if (w !== heroWidget) w.pause();
       });
+      if (heroWidget) {
+        heroWidget.play();
+      }
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      updateSbxSoundBadge();
       renderLensCarousel();
-      forcePlaySbxVideo();
+      bindPhotoSwipe();
 
+      const isMobile = window.matchMedia('(max-width: 860px)').matches;
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || (isMobile && entry.target.id === 'sec-venues')) {
             entry.target.classList.add('in-view');
           }
         });
-      }, { threshold: 0.12 });
+      }, { threshold: isMobile ? 0.01 : 0.12 });
 
-      document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+      document.querySelectorAll('.scroll-reveal').forEach(el => {
+        if (isMobile && el.id === 'sec-venues') {
+          el.classList.add('in-view');
+        }
+        observer.observe(el);
+      });
 
       if (window.SC && window.SC.Widget) {
         ['scWidgetHero', 'scWidget1', 'scWidget2', 'scWidget3'].forEach(id => {
           const iframe = document.getElementById(id);
           if (iframe) {
             const widget = SC.Widget(iframe);
+            scWidgets[id] = widget;
             widget.bind(SC.Widget.Events.PLAY, () => {
-              if (sbxVideo) {
-                sbxVideo.muted = true;
-                updateSbxSoundBadge();
-              }
-              if (galleryVideo) galleryVideo.muted = true;
-              scWidgets.forEach(other => {
-                if (other !== widget) other.pause();
+              if (galleryVideo) galleryVideo.pause();
+              Object.entries(scWidgets).forEach(([otherId, otherWidget]) => {
+                if (otherId !== id) otherWidget.pause();
               });
             });
-            scWidgets.push(widget);
           }
         });
       }
 
       if (galleryVideo) {
         galleryVideo.addEventListener('play', () => {
-          if (sbxVideo) {
-            sbxVideo.muted = true;
-            updateSbxSoundBadge();
-          }
-          if (!galleryVideo.muted) {
-            scWidgets.forEach(w => w.pause());
-          }
+          Object.values(scWidgets).forEach(w => w.pause());
         });
       }
     });
@@ -2211,24 +2180,14 @@
       document.body.classList.remove('lock-scroll');
       mainSite.classList.add('visible');
       window.scrollTo({ top: 0, behavior: 'instant' });
-
-      if (sbxVideo) {
-        forcePlaySbxVideo();
-        updateSbxSoundBadge();
-      }
     }
 
     function returnToIntro() {
       const intro = document.getElementById('introPage');
       const mainSite = document.getElementById('mainSite');
 
-      if (sbxVideo) {
-        sbxVideo.pause();
-        sbxVideo.muted = true;
-        updateSbxSoundBadge();
-      }
       if (galleryVideo) galleryVideo.pause();
-      scWidgets.forEach(w => w.pause());
+      Object.values(scWidgets).forEach(w => w.pause());
 
       document.querySelectorAll('.nav-widget-btn').forEach(b => b.classList.remove('active'));
 
@@ -2295,11 +2254,7 @@
       document.querySelectorAll('.video-row-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
 
-      if (sbxVideo) {
-        sbxVideo.muted = true;
-        updateSbxSoundBadge();
-      }
-      scWidgets.forEach(w => w.pause());
+      Object.values(scWidgets).forEach(w => w.pause());
 
       const blackBox = document.getElementById('playlistBlackPlaceholder');
       const source = document.getElementById('playlistVideoSrc');
@@ -2351,7 +2306,6 @@
       if (!stage || !thumbsBar) return;
 
       const total = photoGallery.length;
-
       const totalStr = String(total).padStart(2, '0');
 
       if (!stage.dataset.mounted) {
@@ -2408,6 +2362,38 @@
           <img src="${item.src}" alt="${item.title}" />
         </button>
       `).join('');
+    }
+
+    function bindPhotoSwipe() {
+      const stage = document.getElementById('lensPhotosStage');
+      if (!stage) return;
+
+      let startX = 0;
+      let startY = 0;
+      let tracking = false;
+
+      stage.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        tracking = true;
+      }, { passive: true });
+
+      stage.addEventListener('touchend', (e) => {
+        if (!tracking || !e.changedTouches || e.changedTouches.length !== 1) return;
+        tracking = false;
+        const deltaX = e.changedTouches[0].clientX - startX;
+        const deltaY = e.changedTouches[0].clientY - startY;
+
+        if (Math.abs(deltaX) > 34 && Math.abs(deltaX) > Math.abs(deltaY) * 1.15) {
+          // Glissement du doigt vers la gauche -> photo suivante (à droite) ; vers la droite -> photo précédente (à gauche)
+          if (deltaX < 0) {
+            setActivePhoto(activePhotoIndex + 1);
+          } else {
+            setActivePhoto(activePhotoIndex - 1);
+          }
+        }
+      }, { passive: true });
     }
 
     function handleLensSlideClick(idx, offset) {
