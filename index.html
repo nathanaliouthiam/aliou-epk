@@ -486,11 +486,11 @@
 
     .bio-panel {
       flex: 1;
-      padding: 24px 26px 24px;
+      padding: 22px 24px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 10px;
     }
 
     .meta-split {
@@ -539,16 +539,16 @@
     }
 
     .bio-snippet {
-      font-size: 13.8px;
-      line-height: 1.54;
+      font-size: 14.2px;
+      line-height: 1.62;
       color: rgba(255, 255, 255, 0.92);
       display: -webkit-box;
-      -webkit-line-clamp: 7;
+      -webkit-line-clamp: 9;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      padding-right: 46px;
-      mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+      padding-right: 48px;
+      mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
     }
 
     .bio-expand-btn {
@@ -872,222 +872,204 @@
       color: #08080A;
     }
 
-    /* Videos */
-    .videos-grid {
-      display: grid;
-      grid-template-columns: 1.32fr 0.98fr;
-      gap: 22px;
-      align-items: start;
+    /* =====================================================================
+       GALLERY : FUSION PHOTOS + VIDEOS (AMÉLIE LENS RAW / LIME STYLE)
+    ====================================================================== */
+    .gallery-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
-    .video-stage {
-      border-radius: 24px;
-      overflow: hidden;
-      background: #121317;
+    .gallery-filters {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #111216;
+      padding: 5px;
+      border-radius: 999px;
+    }
+
+    .gallery-filter-btn {
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .gallery-filter-btn:hover {
       color: #FFFFFF;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.1);
     }
 
-    .video-stage video {
+    .gallery-filter-btn.active {
+      background: var(--lime);
+      color: #08080A;
+    }
+
+    .gallery-video-player-box {
+      border-radius: 22px;
+      overflow: hidden;
+      background: #0B0C0F;
+      color: #FFFFFF;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.14);
+      display: none;
+      flex-direction: column;
+    }
+
+    .gallery-video-player-box.open {
+      display: flex;
+    }
+
+    .gallery-video-player-box video {
       width: 100%;
-      min-height: 520px;
-      max-height: 680px;
+      max-height: 520px;
       object-fit: cover;
       display: block;
       background: #000000;
     }
 
-    .video-stage-bar {
-      padding: 14px 18px;
+    .gallery-video-player-bar {
+      padding: 12px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      background: #121318;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .video-list-col {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .video-row-btn {
-      width: 100%;
-      text-align: left;
-      border-radius: 20px;
-      padding: 10px 14px;
-      background: #F4F5F7;
-      color: var(--ink-dark);
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
-    }
-
-    .video-row-btn:hover {
-      background: #E8EAEF;
-    }
-
-    .video-row-btn.active {
-      background: var(--lime);
-      color: #08080A;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
-    }
-
-    .video-row-thumb {
-      position: relative;
-      width: 92px;
-      height: 58px;
-      border-radius: 12px;
-      background: #141519;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .video-row-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .video-play-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.34);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.18s ease, transform 0.18s ease;
-    }
-
-    .video-row-btn:hover .video-play-overlay {
-      background: rgba(0, 0, 0, 0.48);
-    }
-
-    .video-play-circle {
-      width: 28px;
-      height: 28px;
+    .gallery-close-video-btn {
+      padding: 6px 13px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.92);
-      color: #08080A;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      line-height: 1;
-      padding-left: 2px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
-    }
-
-    .video-row-btn.active .video-play-circle {
       background: var(--lime);
       color: #08080A;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
-    /* =====================================================================
-       PHOTOS : CARROUSEL FLUIDE APPLE-STYLE (TAILLE COMPACTE)
-    ====================================================================== */
     .lens-photos-stage {
       position: relative;
       width: 100%;
-      height: 420px;
+      height: 410px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       border-radius: 24px;
-      background: #F7F8FA;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 10%, #000 24%, #000 76%, rgba(0, 0, 0, 0.85) 90%, transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 10%, #000 24%, #000 76%, rgba(0, 0, 0, 0.85) 90%, transparent 100%);
+      background: #101115;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.88) 9%, #000 22%, #000 78%, rgba(0, 0, 0, 0.88) 91%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.88) 9%, #000 22%, #000 78%, rgba(0, 0, 0, 0.88) 91%, transparent 100%);
     }
 
     .lens-slide {
       position: absolute;
       top: 50%;
       left: 50%;
-      width: min(360px, 34vw);
-      height: 380px;
-      border-radius: 20px;
+      width: min(350px, 34vw);
+      height: 368px;
+      border-radius: 18px;
       overflow: hidden;
-      background: #141519;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.14);
+      background: #16171C;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
       transform: translate(-50%, -50%) scale(0.84);
       opacity: 0;
-      filter: blur(2px) brightness(0.82);
+      filter: grayscale(0.45) blur(1.8px) brightness(0.75);
       pointer-events: none;
       will-change: transform, opacity, filter;
       transition:
         transform 0.68s cubic-bezier(0.32, 0.72, 0, 1),
-        opacity 0.55s cubic-bezier(0.32, 0.72, 0, 1),
-        filter 0.55s cubic-bezier(0.32, 0.72, 0, 1),
-        box-shadow 0.55s cubic-bezier(0.32, 0.72, 0, 1);
+        opacity 0.52s cubic-bezier(0.32, 0.72, 0, 1),
+        filter 0.52s cubic-bezier(0.32, 0.72, 0, 1),
+        box-shadow 0.52s cubic-bezier(0.32, 0.72, 0, 1);
       cursor: pointer;
       user-select: none;
     }
 
-    .lens-slide img {
+    .lens-slide img,
+    .lens-slide video {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.68s cubic-bezier(0.32, 0.72, 0, 1);
     }
 
     .lens-slide.is-center {
       z-index: 4;
       opacity: 1;
-      filter: blur(0px) brightness(1);
+      filter: grayscale(0) blur(0px) brightness(1);
+      border-color: rgba(200, 249, 56, 0.55);
       transform: translate(-50%, -50%) scale(1);
       pointer-events: auto;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
     }
 
     .lens-slide.is-prev {
       z-index: 3;
       opacity: 0.52;
-      filter: blur(1.4px) brightness(0.92);
-      transform: translate(calc(-50% - min(340px, 31vw)), -50%) scale(0.88);
+      filter: grayscale(0.6) blur(1.2px) brightness(0.82);
+      transform: translate(calc(-50% - min(335px, 31vw)), -50%) scale(0.88);
       pointer-events: auto;
     }
 
     .lens-slide.is-prev:hover {
-      opacity: 0.72;
-      filter: blur(0.6px) brightness(0.96);
-      transform: translate(calc(-50% - min(340px, 31vw)), -50%) scale(0.9);
+      opacity: 0.78;
+      filter: grayscale(0.2) blur(0.4px) brightness(0.95);
+      transform: translate(calc(-50% - min(335px, 31vw)), -50%) scale(0.9);
     }
 
     .lens-slide.is-next {
       z-index: 3;
       opacity: 0.52;
-      filter: blur(1.4px) brightness(0.92);
-      transform: translate(calc(-50% + min(340px, 31vw)), -50%) scale(0.88);
+      filter: grayscale(0.6) blur(1.2px) brightness(0.82);
+      transform: translate(calc(-50% + min(335px, 31vw)), -50%) scale(0.88);
       pointer-events: auto;
     }
 
     .lens-slide.is-next:hover {
-      opacity: 0.72;
-      filter: blur(0.6px) brightness(0.96);
-      transform: translate(calc(-50% + min(340px, 31vw)), -50%) scale(0.9);
+      opacity: 0.78;
+      filter: grayscale(0.2) blur(0.4px) brightness(0.95);
+      transform: translate(calc(-50% + min(335px, 31vw)), -50%) scale(0.9);
     }
 
     .lens-slide.is-far-prev {
       z-index: 2;
-      opacity: 0.18;
-      filter: blur(2.6px) brightness(0.86);
-      transform: translate(calc(-50% - min(590px, 52vw)), -50%) scale(0.8);
+      opacity: 0.2;
+      filter: grayscale(0.8) blur(2.4px) brightness(0.75);
+      transform: translate(calc(-50% - min(580px, 52vw)), -50%) scale(0.8);
       pointer-events: auto;
     }
 
     .lens-slide.is-far-next {
       z-index: 2;
-      opacity: 0.18;
-      filter: blur(2.6px) brightness(0.86);
-      transform: translate(calc(-50% + min(590px, 52vw)), -50%) scale(0.8);
+      opacity: 0.2;
+      filter: grayscale(0.8) blur(2.4px) brightness(0.75);
+      transform: translate(calc(-50% + min(580px, 52vw)), -50%) scale(0.8);
       pointer-events: auto;
+    }
+
+    .lens-type-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 5;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(10, 11, 14, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--lime);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
     }
 
     .lens-dl-badge {
@@ -1098,7 +1080,7 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: rgba(14, 15, 19, 0.72);
+      background: rgba(14, 15, 19, 0.78);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.22);
       color: #FFFFFF;
@@ -1122,7 +1104,7 @@
       z-index: 5;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(10, 11, 14, 0.74);
+      background: rgba(10, 11, 14, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.18);
       color: #FFFFFF;
       font-size: 11px;
@@ -1140,7 +1122,8 @@
     }
 
     .lens-thumb-btn {
-      width: 62px;
+      position: relative;
+      width: 64px;
       height: 44px;
       border-radius: 10px;
       overflow: hidden;
@@ -1151,11 +1134,26 @@
       transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .lens-thumb-btn img {
+    .lens-thumb-btn img,
+    .lens-thumb-btn video {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    .lens-thumb-tag {
+      position: absolute;
+      bottom: 3px;
+      left: 4px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(10, 11, 14, 0.85);
+      color: var(--lime);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
     .lens-thumb-btn:hover {
@@ -1196,6 +1194,16 @@
     .strip-card-title {
       font-size: 13.5px;
       font-weight: 600;
+    }
+
+    .strip-card-count {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 10.5px;
+      font-weight: 600;
+      flex-shrink: 0;
     }
 
     /* =====================================================================
@@ -1555,10 +1563,15 @@
                 </div>
               </div>
 
-              <div style="margin-top: 16px;">
-                <p class="eyebrow-label">BIOGRAPHIE</p>
-                <p class="bio-snippet">
-                  Auteur et compositeur le jour, Nathan Thiam devient « Aliou » pour la nuit et prolonge sur la piste son sens de l’écriture. Un jeu d’assemblage bien à lui : gimmicks accrocheurs et élans plus intimes. Binôme sur le projet de sa sœur Marguerite Thiam pendant deux ans de tournée, il s’est aussi nourri de collaborations studio très variées, de Twinsmatic à Feu! Chatterton. Il retient de ses rencontres un certain goût pour le grand écart : synthés séquencés et percussions vivantes se croisent dans ses sets, au fil d’une sélection riche de trouvailles et remixes. Avec, souvent bien sûr, une de ses compositions, bouclée le matin même... &lt;3
+              <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 10px;">
+                <div>
+                  <p class="eyebrow-label" style="margin-bottom: 6px;">BIOGRAPHIE</p>
+                  <p class="bio-snippet">
+                    Auteur et compositeur le jour, Nathan Thiam devient « Aliou » pour la nuit et prolonge sur la piste son sens de l’écriture. Un jeu d’assemblage bien à lui : gimmicks accrocheurs et élans plus intimes. Binôme sur le projet de sa sœur Marguerite Thiam pendant deux ans de tournée, il s’est aussi nourri de collaborations studio très variées, de Twinsmatic à Feu! Chatterton. Il retient de ses rencontres un certain goût pour le grand écart : synthés séquencés et percussions vivantes se croisent dans ses sets, au fil d’une sélection riche de trouvailles et remixes. Avec, souvent bien sûr, une de ses compositions, bouclée le matin même... &lt;3
+                  </p>
+                </div>
+                <p style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lime); font-weight: 700; padding-right: 48px;">
+                  LIVE • CLUB • STUDIO
                 </p>
               </div>
             </div>
@@ -1616,16 +1629,13 @@
 
         <nav class="nav-pills-cluster" aria-label="Sections de l'EPK">
           <button type="button" data-nav="sec-venues" class="nav-widget-btn" onclick="scrollToSection('sec-venues', this)">
-            Been here!
+            BEEN HERE!
           </button>
           <button type="button" data-nav="sec-musique" class="nav-widget-btn" onclick="scrollToSection('sec-musique', this)">
-            Musique
+            MUSIC
           </button>
-          <button type="button" data-nav="sec-photos" class="nav-widget-btn" onclick="scrollToSection('sec-photos', this)">
-            Photos
-          </button>
-          <button type="button" data-nav="sec-videos" class="nav-widget-btn" onclick="scrollToSection('sec-videos', this)">
-            Videos
+          <button type="button" data-nav="sec-gallery" class="nav-widget-btn" onclick="scrollToSection('sec-gallery', this)">
+            GALLERY
           </button>
         </nav>
       </div>
@@ -1643,7 +1653,7 @@
           <div class="venues-marquee-viewport" aria-label="Bandeau défilant des venues">
             <div id="venuesMarqueeTrack" class="venues-marquee-track">
 
-              <div class="venue-marquee-card">
+<div class="venue-marquee-card">
                 <img src="foliespigalle.jpg" alt="Folies Pigalle" />
                 <div class="strip-card-footer">
                   <div>
@@ -1653,7 +1663,7 @@
                 </div>
               </div>
 
-              <div class="venue-marquee-card">
+<div class="venue-marquee-card">
                 <img src="lachambrefroide.jpg" alt="La Chambre Froide" />
                 <div class="strip-card-footer">
                   <div>
@@ -1663,7 +1673,7 @@
                 </div>
               </div>
 
-              <div class="venue-marquee-card">
+<div class="venue-marquee-card">
                 <img src="solidays.jpeg" alt="Solidays" />
                 <div class="strip-card-footer">
                   <div>
@@ -1673,7 +1683,7 @@
                 </div>
               </div>
 
-              <div class="venue-marquee-card">
+<div class="venue-marquee-card">
                 <img src="zandari.jpeg" alt="Zandari Seoul" />
                 <div class="strip-card-footer">
                   <div>
@@ -1683,7 +1693,7 @@
                 </div>
               </div>
 
-              <div class="venue-marquee-card">
+<div class="venue-marquee-card">
                 <img src="bataclan.png" alt="Le Bataclan" />
                 <div class="strip-card-footer">
                   <div>
@@ -1693,7 +1703,7 @@
                 </div>
               </div>
 
-              <div class="venue-marquee-card">
+<div class="venue-marquee-card">
                 <img src="montreuxjazz.jpg" alt="Montreux Jazz" />
                 <div class="strip-card-footer">
                   <div>
@@ -1703,7 +1713,7 @@
                 </div>
               </div>
 
-              <div class="venue-marquee-card">
+<div class="venue-marquee-card">
                 <img src="cargoalioufriends.jpg" alt="Cargo — Aliou & Friends" />
                 <div class="strip-card-footer">
                   <div>
@@ -1713,7 +1723,7 @@
                 </div>
               </div>
 
-              <div class="venue-marquee-card">
+<div class="venue-marquee-card">
                 <img src="cargopixel.jpg" alt="Cargo Pixel" />
                 <div class="strip-card-footer">
                   <div>
@@ -1723,7 +1733,7 @@
                 </div>
               </div>
 
-              <div class="venue-marquee-card">
+<div class="venue-marquee-card">
                 <img src="communion.jpg" alt="Communion" />
                 <div class="strip-card-footer">
                   <div>
@@ -1733,8 +1743,8 @@
                 </div>
               </div>
 
-              <div class="venue-marquee-card">
-                <img src="shukran folies.png" alt="Shukran Folies" />
+<div class="venue-marquee-card">
+                <img src="shukranfolies.jpg" alt="Shukran Folies" />
                 <div class="strip-card-footer">
                   <div>
                     <p class="strip-card-cat">Club</p>
@@ -1743,7 +1753,7 @@
                 </div>
               </div>
 
-              <div class="venue-marquee-card">
+<div class="venue-marquee-card">
                 <img src="mouvradio.jpg" alt="Mouv' Radio" />
                 <div class="strip-card-footer">
                   <div>
@@ -1754,7 +1764,7 @@
               </div>
 
               <!-- Série 2 -->
-              <div class="venue-marquee-card" aria-hidden="true">
+<div class="venue-marquee-card" aria-hidden="true">
                 <img src="foliespigalle.jpg" alt="" />
                 <div class="strip-card-footer">
                   <div>
@@ -1764,7 +1774,7 @@
                 </div>
               </div>
 
-              <div class="venue-marquee-card" aria-hidden="true">
+<div class="venue-marquee-card" aria-hidden="true">
                 <img src="lachambrefroide.jpg" alt="" />
                 <div class="strip-card-footer">
                   <div>
@@ -1774,7 +1784,7 @@
                 </div>
               </div>
 
-              <div class="venue-marquee-card" aria-hidden="true">
+<div class="venue-marquee-card" aria-hidden="true">
                 <img src="solidays.jpeg" alt="" />
                 <div class="strip-card-footer">
                   <div>
@@ -1784,7 +1794,7 @@
                 </div>
               </div>
 
-              <div class="venue-marquee-card" aria-hidden="true">
+<div class="venue-marquee-card" aria-hidden="true">
                 <img src="zandari.jpeg" alt="" />
                 <div class="strip-card-footer">
                   <div>
@@ -1794,7 +1804,7 @@
                 </div>
               </div>
 
-              <div class="venue-marquee-card" aria-hidden="true">
+<div class="venue-marquee-card" aria-hidden="true">
                 <img src="bataclan.png" alt="" />
                 <div class="strip-card-footer">
                   <div>
@@ -1804,7 +1814,7 @@
                 </div>
               </div>
 
-              <div class="venue-marquee-card" aria-hidden="true">
+<div class="venue-marquee-card" aria-hidden="true">
                 <img src="montreuxjazz.jpg" alt="" />
                 <div class="strip-card-footer">
                   <div>
@@ -1814,7 +1824,7 @@
                 </div>
               </div>
 
-              <div class="venue-marquee-card" aria-hidden="true">
+<div class="venue-marquee-card" aria-hidden="true">
                 <img src="cargoalioufriends.jpg" alt="" />
                 <div class="strip-card-footer">
                   <div>
@@ -1824,7 +1834,7 @@
                 </div>
               </div>
 
-              <div class="venue-marquee-card" aria-hidden="true">
+<div class="venue-marquee-card" aria-hidden="true">
                 <img src="cargopixel.jpg" alt="" />
                 <div class="strip-card-footer">
                   <div>
@@ -1834,7 +1844,7 @@
                 </div>
               </div>
 
-              <div class="venue-marquee-card" aria-hidden="true">
+<div class="venue-marquee-card" aria-hidden="true">
                 <img src="communion.jpg" alt="" />
                 <div class="strip-card-footer">
                   <div>
@@ -1844,8 +1854,8 @@
                 </div>
               </div>
 
-              <div class="venue-marquee-card" aria-hidden="true">
-                <img src="shukran folies.png" alt="" />
+<div class="venue-marquee-card" aria-hidden="true">
+                <img src="shukranfolies.jpg" alt="" />
                 <div class="strip-card-footer">
                   <div>
                     <p class="strip-card-cat">Club</p>
@@ -1854,7 +1864,7 @@
                 </div>
               </div>
 
-              <div class="venue-marquee-card" aria-hidden="true">
+<div class="venue-marquee-card" aria-hidden="true">
                 <img src="mouvradio.jpg" alt="" />
                 <div class="strip-card-footer">
                   <div>
@@ -1941,104 +1951,34 @@
           </div>
         </section>
 
-        <!-- 1. PHOTOS -->
-        <section id="sec-photos" class="epk-section scroll-reveal">
-          <div class="epk-section-head">
-            <h3 class="epk-section-title">Photos</h3>
+        <!-- GALLERY (PHOTOS + VIDEOS) -->
+        <section id="sec-gallery" class="epk-section scroll-reveal">
+          <div class="gallery-toolbar">
+            <div>
+              <h3 class="epk-section-title">Gallery</h3>
+              <p class="epk-section-sub">Photos &amp; Live Videos</p>
+            </div>
+
+            <div class="gallery-filters" role="group" aria-label="Filtres de la galerie">
+              <button type="button" class="gallery-filter-btn active" data-filter="all" onclick="setGalleryFilter('all', this)">All</button>
+              <button type="button" class="gallery-filter-btn" data-filter="photo" onclick="setGalleryFilter('photo', this)">Photos</button>
+              <button type="button" class="gallery-filter-btn" data-filter="video" onclick="setGalleryFilter('video', this)">Videos</button>
+            </div>
+          </div>
+
+          <div id="galleryVideoBox" class="gallery-video-player-box">
+            <video id="galleryVideoPlayer" controls playsinline preload="metadata"></video>
+            <div class="gallery-video-player-bar">
+              <div>
+                <span id="galleryVideoCat" class="strip-card-cat" style="display: inline-block; margin-right: 8px;">VIDEO</span>
+                <span id="galleryVideoTitle" style="font-size: 13.5px; font-weight: 600;"></span>
+              </div>
+              <button type="button" class="gallery-close-video-btn" onclick="closeGalleryVideo()">Fermer</button>
+            </div>
           </div>
 
           <div id="lensPhotosStage" class="lens-photos-stage"></div>
           <div id="lensThumbsBar" class="lens-thumbs-bar"></div>
-        </section>
-
-        <!-- 4. VIDEOS -->
-        <section id="sec-videos" class="epk-section scroll-reveal">
-          <div class="epk-section-head">
-            <h3 class="epk-section-title">Videos</h3>
-            <span class="epk-section-sub">Live sets &amp; extraits scène</span>
-          </div>
-
-          <div class="videos-grid">
-            <div class="video-stage">
-              <div id="playlistBlackPlaceholder" style="display: none; width: 100%; min-height: 520px; background: #000000; align-items: center; justify-content: center; flex-direction: column; gap: 8px; color: rgba(255,255,255,0.45); font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase;">
-                <span>Vidéo à mettre</span>
-              </div>
-              <video id="playlistVideoPlayer" controls playsinline preload="metadata">
-                <source id="playlistVideoSrc" src="alousbxradio.mp4" type="video/mp4" />
-              </video>
-              <div class="video-stage-bar">
-                <p id="playlistVideoTitle" style="font-size: 14px; font-weight: 600;">SBX Radio</p>
-                <span id="playlistVideoBadge" class="pill-indigo">LIVE SET</span>
-              </div>
-            </div>
-
-            <div class="video-list-col">
-              <button type="button" class="video-row-btn active" onclick="chooseVideo(this, 'alousbxradio.mp4', 'SBX Radio', 'LIVE SET', false)">
-                <div class="video-row-thumb">
-                  <img src="alioustereo.jpg" alt="SBX Radio" />
-                  <div class="video-play-overlay"><span class="video-play-circle">▶</span></div>
-                </div>
-                <div style="flex: 1; min-width: 0;">
-                  <div style="display: flex; justify-content: flex-end; margin-bottom: 4px;">
-                    <span class="pill-indigo" style="font-size: 10px; padding: 3px 9px;">LIVE SET</span>
-                  </div>
-                  <p style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">SBX Radio</p>
-                </div>
-              </button>
-
-              <button type="button" class="video-row-btn" onclick="chooseVideo(this, '', 'SHUKRAN Presents Aliou — London', 'LONDRES', true)">
-                <div class="video-row-thumb" style="background: #000000;">
-                  <span style="font-size: 9.5px; color: rgba(255,255,255,0.55); text-align: center; padding: 0 4px;">Vidéo à mettre</span>
-                </div>
-                <div style="flex: 1; min-width: 0;">
-                  <div style="display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 4px;">
-                    <span style="font-size: 10.5px; color: #71717A; font-style: italic;">Vidéo à mettre</span>
-                    <span class="pill-indigo" style="font-size: 10px; padding: 3px 9px;">LONDRES</span>
-                  </div>
-                  <p style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">SHUKRAN Presents Aliou — London</p>
-                </div>
-              </button>
-
-              <button type="button" class="video-row-btn" onclick="chooseVideo(this, '', 'Solidays - Comme Les Grands Tour', 'FESTIVAL', true)">
-                <div class="video-row-thumb" style="background: #000000;">
-                  <span style="font-size: 9.5px; color: rgba(255,255,255,0.55); text-align: center; padding: 0 4px;">Vidéo à mettre</span>
-                </div>
-                <div style="flex: 1; min-width: 0;">
-                  <div style="display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 4px;">
-                    <span style="font-size: 10.5px; color: #71717A; font-style: italic;">Vidéo à mettre</span>
-                    <span class="pill-indigo" style="font-size: 10px; padding: 3px 9px;">FESTIVAL</span>
-                  </div>
-                  <p style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Solidays - Comme Les Grands Tour</p>
-                </div>
-              </button>
-
-              <button type="button" class="video-row-btn" onclick="chooseVideo(this, '', 'Solidays - CamionScratch x DTWEEZER', 'FESTIVAL', true)">
-                <div class="video-row-thumb" style="background: #000000;">
-                  <span style="font-size: 9.5px; color: rgba(255,255,255,0.55); text-align: center; padding: 0 4px;">Vidéo à mettre</span>
-                </div>
-                <div style="flex: 1; min-width: 0;">
-                  <div style="display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 4px;">
-                    <span style="font-size: 10.5px; color: #71717A; font-style: italic;">Vidéo à mettre</span>
-                    <span class="pill-indigo" style="font-size: 10px; padding: 3px 9px;">FESTIVAL</span>
-                  </div>
-                  <p style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Solidays - CamionScratch x DTWEEZER</p>
-                </div>
-              </button>
-
-              <button type="button" class="video-row-btn" onclick="chooseVideo(this, '', 'La 203 Festival', 'FESTIVAL', true)">
-                <div class="video-row-thumb" style="background: #000000;">
-                  <span style="font-size: 9.5px; color: rgba(255,255,255,0.55); text-align: center; padding: 0 4px;">Vidéo à mettre</span>
-                </div>
-                <div style="flex: 1; min-width: 0;">
-                  <div style="display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 4px;">
-                    <span style="font-size: 10.5px; color: #71717A; font-style: italic;">Vidéo à mettre</span>
-                    <span class="pill-indigo" style="font-size: 10px; padding: 3px 9px;">FESTIVAL</span>
-                  </div>
-                  <p style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">La 203 Festival</p>
-                </div>
-              </button>
-            </div>
-          </div>
         </section>
 
       </div>
@@ -2311,21 +2251,67 @@
       document.getElementById('playlistVideoBadge').textContent = badge;
     }
 
-    const photoGallery = [
-      { src: "aliouphotopres.jpg", filename: "aliouphotopres.jpg", cat: "Presse", title: "Photo officielle", label: "Presse — Photo officielle" },
-      { src: "aliouolympia.PNG", filename: "aliouolympia.PNG", cat: "Concert", title: "L’Olympia", label: "Concert — L’Olympia" },
-      { src: "alioufetadelhuma.jpeg", filename: "alioufetadelhuma.jpeg", cat: "Festival", title: "Fête de l’Huma", label: "Festival — Fête de l’Huma" },
-      { src: "aliouinthestudio.jpeg", filename: "aliouinthestudio.jpeg", cat: "Lifestyle", title: "En studio", label: "Lifestyle — En studio" },
-      { src: "alioustereo.jpg", filename: "alioustereo.jpg", cat: "Club", title: "Stereo Covent Garden London", label: "Club — Stereo Covent Garden London" },
-      { src: "cabourgmonamour.jpg", filename: "cabourgmonamour.jpg", cat: "Festival", title: "Cabourg Mon Amour", label: "Festival — Cabourg Mon Amour" },
-      { src: "cargo.jpg", filename: "cargo.jpg", cat: "Club", title: "Cargo Paris", label: "Club — Cargo Paris" },
-      { src: "generationsradio.jpg", filename: "generationsradio.jpg", cat: "Radio", title: "Générations Radio", label: "Radio — Générations Radio" },
-      { src: "inouispdb.jpg", filename: "inouispdb.jpg", cat: "Festival", title: "Les Inouïs du Printemps de Bourges", label: "Festival — Les Inouïs du Printemps de Bourges" },
-      { src: "palaismaillot.jpg", filename: "palaismaillot.jpg", cat: "Club", title: "Palais Maillot", label: "Club — Palais Maillot" },
-      { src: "stereolux.jpg", filename: "stereolux.jpg", cat: "Concert", title: "Stereolux Nantes", label: "Concert — Stereolux Nantes" }
+    const mediaGallery = [
+      { type: "photo", src: "aliouphotopres.jpg", filename: "aliouphotopres.jpg", cat: "Press", title: "Official Press", label: "Press — Official Press" },
+      { type: "photo", src: "aliouolympia.PNG", filename: "aliouolympia.PNG", cat: "Live", title: "L’Olympia", label: "Live — L’Olympia" },
+      { type: "video", src: "alousbxradio.mp4", poster: "alioustereo.jpg", filename: "alousbxradio.mp4", cat: "Live Set", title: "SBX Radio", label: "Live Set — SBX Radio" },
+      { type: "photo", src: "alioufetadelhuma.jpeg", filename: "alioufetadelhuma.jpeg", cat: "Festival", title: "Fête de l’Huma", label: "Festival — Fête de l’Huma" },
+      { type: "video", src: "VIDEOS/alioula203crea.mp4", poster: "cargoalioufriends.jpg", filename: "alioula203crea.mp4", cat: "Festival", title: "La 203 Crea", label: "Festival — La 203 Crea" },
+      { type: "photo", src: "aliouinthestudio.jpeg", filename: "aliouinthestudio.jpeg", cat: "Studio", title: "In The Studio", label: "Studio — In The Studio" },
+      { type: "photo", src: "alioustereo.jpg", filename: "alioustereo.jpg", cat: "Club", title: "Stereo Covent Garden London", label: "Club — Stereo Covent Garden London" },
+      { type: "video", src: "VIDEOS/alioulondonboat.mov", poster: "alioustereo.jpg", filename: "alioulondonboat.mov", cat: "London", title: "London Boat", label: "London — London Boat" },
+      { type: "photo", src: "cabourgmonamour.jpg", filename: "cabourgmonamour.jpg", cat: "Festival", title: "Cabourg Mon Amour", label: "Festival — Cabourg Mon Amour" },
+      { type: "photo", src: "cargo.jpg", filename: "cargo.jpg", cat: "Club", title: "Cargo Paris", label: "Club — Cargo Paris" },
+      { type: "photo", src: "generationsradio.jpg", filename: "generationsradio.jpg", cat: "Radio", title: "Générations Radio", label: "Radio — Générations Radio" },
+      { type: "photo", src: "inouispdb.jpg", filename: "inouispdb.jpg", cat: "Festival", title: "Printemps de Bourges", label: "Festival — Printemps de Bourges" },
+      { type: "photo", src: "palaismaillot.jpg", filename: "palaismaillot.jpg", cat: "Club", title: "Palais Maillot", label: "Club — Palais Maillot" },
+      { type: "photo", src: "stereolux.jpg", filename: "stereolux.jpg", cat: "Live", title: "Stereolux Nantes", label: "Live — Stereolux Nantes" }
     ];
 
-    let activePhotoIndex = 0;
+    let currentGalleryFilter = 'all';
+    let activeMediaIndex = 0;
+
+    function getFilteredGallery() {
+      if (currentGalleryFilter === 'all') return mediaGallery;
+      return mediaGallery.filter(item => item.type === currentGalleryFilter);
+    }
+
+    function setGalleryFilter(filterType, btn) {
+      currentGalleryFilter = filterType;
+      activeMediaIndex = 0;
+      document.querySelectorAll('.gallery-filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const stage = document.getElementById('lensPhotosStage');
+      if (stage) stage.dataset.mountedFilter = '';
+      renderLensCarousel();
+    }
+
+    function openGalleryVideo(item) {
+      const box = document.getElementById('galleryVideoBox');
+      const player = document.getElementById('galleryVideoPlayer');
+      const titleEl = document.getElementById('galleryVideoTitle');
+      const catEl = document.getElementById('galleryVideoCat');
+      if (!box || !player) return;
+
+      scWidgets.forEach(w => w.pause());
+      titleEl.textContent = item.title;
+      catEl.textContent = item.cat;
+      player.src = item.src;
+      box.classList.add('open');
+      player.load();
+      player.play().catch(() => {});
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeGalleryVideo() {
+      const box = document.getElementById('galleryVideoBox');
+      const player = document.getElementById('galleryVideoPlayer');
+      if (player) {
+        player.pause();
+        player.removeAttribute('src');
+      }
+      if (box) box.classList.remove('open');
+    }
 
     function getCircularOffset(idx, centerIdx, total) {
       let diff = idx - centerIdx;
@@ -2340,28 +2326,41 @@
       const thumbsBar = document.getElementById('lensThumbsBar');
       if (!stage || !thumbsBar) return;
 
-      const total = photoGallery.length;
+      const items = getFilteredGallery();
+      const total = items.length;
+      if (!total) return;
 
+      if (activeMediaIndex >= total) activeMediaIndex = 0;
       const totalStr = String(total).padStart(2, '0');
+      const filterKey = currentGalleryFilter;
 
-      if (!stage.dataset.mounted) {
-        stage.innerHTML = photoGallery.map((item, idx) => {
+      if (stage.dataset.mountedFilter !== filterKey) {
+        stage.innerHTML = items.map((item, idx) => {
           const num = String(idx + 1).padStart(2, '0');
-          return `
-            <div class="lens-slide" data-idx="${idx}" onclick="handleLensSlideClick(${idx})">
-              <img src="${item.src}" alt="${item.title}" />
-              <a
+          const visual = item.type === 'video'
+            ? `<video src="${item.src}" poster="${item.poster || ''}" muted playsinline preload="metadata"></video>`
+            : `<img src="${item.src}" alt="${item.title}" />`;
+          const badgeLabel = item.type === 'video' ? '▶ VIDEO' : 'PHOTO';
+          const actionBtn = item.type === 'photo'
+            ? `<a
                 href="${item.src}"
                 download="${item.filename}"
                 class="lens-dl-badge"
-                title="Télécharger la photo"
-                aria-label="Télécharger la photo"
+                title="Télécharger"
+                aria-label="Télécharger"
                 onclick="event.stopPropagation();"
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" />
                 </svg>
-              </a>
+              </a>`
+            : '';
+
+          return `
+            <div class="lens-slide" data-idx="${idx}">
+              ${visual}
+              <span class="lens-type-badge">${badgeLabel}</span>
+              ${actionBtn}
               <span class="lens-counter-pill">${num} / ${totalStr}</span>
               <div class="strip-card-footer">
                 <div>
@@ -2372,11 +2371,11 @@
             </div>
           `;
         }).join('');
-        stage.dataset.mounted = "1";
+        stage.dataset.mountedFilter = filterKey;
       }
 
       stage.querySelectorAll('.lens-slide').forEach((slideEl, idx) => {
-        const offset = getCircularOffset(idx, activePhotoIndex, total);
+        const offset = getCircularOffset(idx, activeMediaIndex, total);
         let posClass = 'is-hidden';
         if (offset === 0) posClass = 'is-center';
         else if (offset === -1) posClass = 'is-prev';
@@ -2388,37 +2387,51 @@
         slideEl.onclick = () => handleLensSlideClick(idx, offset);
       });
 
-      thumbsBar.innerHTML = photoGallery.map((item, idx) => `
-        <button
-          type="button"
-          class="lens-thumb-btn ${idx === activePhotoIndex ? 'active' : ''}"
-          onclick="setActivePhoto(${idx})"
-          aria-label="${item.title}"
-        >
-          <img src="${item.src}" alt="${item.title}" />
-        </button>
-      `).join('');
+      thumbsBar.innerHTML = items.map((item, idx) => {
+        const thumbMedia = item.type === 'video'
+          ? `<img src="${item.poster || 'alioustereo.jpg'}" alt="${item.title}" /><span class="lens-thumb-tag">VID</span>`
+          : `<img src="${item.src}" alt="${item.title}" />`;
+        return `
+          <button
+            type="button"
+            class="lens-thumb-btn ${idx === activeMediaIndex ? 'active' : ''}"
+            onclick="setActivePhoto(${idx})"
+            aria-label="${item.title}"
+          >
+            ${thumbMedia}
+          </button>
+        `;
+      }).join('');
     }
 
     function handleLensSlideClick(idx, offset) {
+      const items = getFilteredGallery();
+      const item = items[idx];
+      if (!item) return;
+
       if (offset !== 0) {
-        activePhotoIndex = idx;
+        activeMediaIndex = idx;
         renderLensCarousel();
+      } else if (item.type === 'video') {
+        openGalleryVideo(item);
       } else {
-        openLightbox('photos', idx);
+        openLightbox('gallery', idx);
       }
     }
 
     function setActivePhoto(idx) {
-      activePhotoIndex = (idx + photoGallery.length) % photoGallery.length;
+      const items = getFilteredGallery();
+      activeMediaIndex = (idx + items.length) % items.length;
       renderLensCarousel();
     }
 
     let lbIndex = 0;
 
     function openLightbox(galleryKey, idx) {
-      if (galleryKey !== 'photos') return;
-      lbIndex = idx;
+      const items = getFilteredGallery().filter(i => i.type === 'photo');
+      const targetItem = getFilteredGallery()[idx];
+      const photoIdx = items.findIndex(i => i.src === targetItem.src);
+      lbIndex = photoIdx >= 0 ? photoIdx : 0;
       syncLightbox();
       document.getElementById('lightboxOverlay').classList.add('open');
     }
@@ -2428,14 +2441,21 @@
     }
 
     function moveLightbox(step) {
-      lbIndex = (lbIndex + step + photoGallery.length) % photoGallery.length;
-      activePhotoIndex = lbIndex;
-      renderLensCarousel();
+      const photosOnly = getFilteredGallery().filter(i => i.type === 'photo');
+      if (!photosOnly.length) return;
+      lbIndex = (lbIndex + step + photosOnly.length) % photosOnly.length;
+      const globalIdx = getFilteredGallery().findIndex(i => i.src === photosOnly[lbIndex].src);
+      if (globalIdx >= 0) {
+        activeMediaIndex = globalIdx;
+        renderLensCarousel();
+      }
       syncLightbox();
     }
 
     function syncLightbox() {
-      const item = photoGallery[lbIndex];
+      const photosOnly = getFilteredGallery().filter(i => i.type === 'photo');
+      const item = photosOnly[lbIndex];
+      if (!item) return;
       document.getElementById('lbImage').src = item.src;
       document.getElementById('lbText').textContent = item.label;
 
@@ -2443,6 +2463,7 @@
       dlBtn.href = item.src;
       dlBtn.setAttribute('download', item.filename);
     }
+  
   </script>
 </body>
 </html>
