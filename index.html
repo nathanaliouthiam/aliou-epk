@@ -313,11 +313,10 @@
     }
 
     .hero-viewport-fold {
-      min-height: calc(100dvh - 36px);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+      justify-content: flex-start;
+      gap: 16px;
     }
 
     .profile-header {
@@ -377,7 +376,6 @@
     }
 
     .hero-grid {
-      flex: 1;
       display: grid;
       grid-template-columns: 1.18fr 1.02fr;
       gap: 20px;
@@ -392,7 +390,8 @@
       background: #0D0D10;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.1);
       cursor: pointer;
-      min-height: 390px;
+      min-height: 430px;
+      max-height: 500px;
     }
 
     .video-card img {
@@ -435,19 +434,17 @@
 
     /* Bio recadrée : texte complet bien réparti sans grand espace vide */
     .bio-panel {
-      flex: 1;
-      padding: 22px 26px 24px;
+      padding: 18px 24px 18px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
+      max-height: 315px;
     }
 
     .bio-panel > .panel-inner {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      height: 100%;
+      gap: 10px;
     }
 
     .meta-split {
@@ -504,16 +501,16 @@
     }
 
     .bio-snippet {
-      font-size: clamp(13.5px, 1.04vw, 15.2px);
-      line-height: 1.54;
+      font-size: 13.5px;
+      line-height: 1.5;
       color: rgba(255, 255, 255, 0.94);
       display: -webkit-box;
       -webkit-line-clamp: 6;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      padding-right: 52px;
-      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 66%, rgba(0, 0, 0, 0.25) 90%, transparent 100%);
-      mask-image: linear-gradient(to bottom, #000 0%, #000 66%, rgba(0, 0, 0, 0.25) 90%, transparent 100%);
+      padding-right: 54px;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.22) 88%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.22) 88%, transparent 100%);
     }
 
     .bio-expand-btn {
