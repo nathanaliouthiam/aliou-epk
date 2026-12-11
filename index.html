@@ -288,7 +288,7 @@
     }
 
     /* =====================================================================
-       PAGE 2 : 100% VISIBLE DÈS L'ARRIVÉE (BARRE DU BAS REHAUSSÉE)
+       PAGE 2 : 100% VISIBLE DÈS L'ARRIVÉE & BIO RECADRÉE SANS VIDE
     ====================================================================== */
     #mainSite {
       width: 100%;
@@ -433,13 +433,22 @@
       z-index: 2;
     }
 
+    /* Bio recadrée : texte complet bien réparti sans grand espace vide */
     .bio-panel {
       flex: 1;
-      padding: 20px 24px 20px;
+      padding: 20px 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .bio-panel > .panel-inner {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 14px;
+      height: 100%;
     }
 
     .meta-split {
@@ -487,17 +496,18 @@
       color: #FFFFFF;
     }
 
+    .bio-body-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
     .bio-snippet {
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: rgba(255, 255, 255, 0.92);
-      display: -webkit-box;
-      -webkit-line-clamp: 5;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      font-size: clamp(13.5px, 1.02vw, 15px);
+      line-height: 1.56;
+      color: rgba(255, 255, 255, 0.94);
       padding-right: 46px;
-      mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
     }
 
     .bio-expand-btn {
@@ -746,7 +756,7 @@
     }
 
     /* =====================================================================
-       SECTIONS : PHOTOS - MUSIQUE - VENUES - VIDEOS
+       SECTIONS : BEEN HERE! - MUSIQUE - PHOTOS - VIDEOS
     ====================================================================== */
     .content-sections {
       display: flex;
@@ -1413,7 +1423,7 @@
     </div>
   </section>
 
-  <!-- PAGE 2 : PROFIL (TOUT VISIBLE DÈS L'ARRIVÉE SANS SCROLL) -->
+  <!-- PAGE 2 : PROFIL -->
   <main id="mainSite">
     <div class="site-shell">
 
@@ -1458,7 +1468,7 @@
                   </div>
                 </div>
 
-                <div style="margin-top: 12px;">
+                <div class="bio-body-wrap">
                   <p class="eyebrow-label">BIOGRAPHIE</p>
                   <p class="bio-snippet">
                     Auteur et compositeur le jour, Nathan Thiam devient « Aliou » pour la nuit et prolonge sur la piste son goût de l’écriture. Un jeu d’assemblage dont il a le secret, aux gimmicks accrocheurs et élans plus intimes. Binôme sur le projet de sa sœur Marguerite Thiam pendant deux ans de tournée, il s’est aussi nourri de collaborations studio très variées, de Twinsmatic à Feu! Chatterton. De ses rencontres, Aliou fait dialoguer les genres : synthés séquencés et percussions vivantes se croisent dans ses sets, au fil d’une sélection riche de trouvailles et remixes. Avec, souvent bien sûr, une de ses compositions, bouclée le matin même...
@@ -1516,14 +1526,14 @@
           </div>
 
           <nav class="nav-pills-cluster" aria-label="Sections de l'EPK">
-            <button type="button" data-nav="sec-photos" class="nav-widget-btn" onclick="scrollToSection('sec-photos', this)">
-              Photos
+            <button type="button" data-nav="sec-venues" class="nav-widget-btn" onclick="scrollToSection('sec-venues', this)">
+              Been here!
             </button>
             <button type="button" data-nav="sec-musique" class="nav-widget-btn" onclick="scrollToSection('sec-musique', this)">
               Musique
             </button>
-            <button type="button" data-nav="sec-venues" class="nav-widget-btn" onclick="scrollToSection('sec-venues', this)">
-              Venues
+            <button type="button" data-nav="sec-photos" class="nav-widget-btn" onclick="scrollToSection('sec-photos', this)">
+              Photos
             </button>
             <button type="button" data-nav="sec-videos" class="nav-widget-btn" onclick="scrollToSection('sec-videos', this)">
               Videos
@@ -1532,93 +1542,10 @@
         </div>
       </div>
 
-      <!-- RESTE DES SECTIONS -->
+      <!-- RESTE DES SECTIONS DANS L'ORDRE : BEEN HERE! -> MUSIQUE -> PHOTOS -> VIDEOS -->
       <div class="content-sections">
 
-        <!-- 1. PHOTOS (SANS ENCADRE GRIS FADÉ AUTOUR) -->
-        <section id="sec-photos" class="epk-section scroll-reveal">
-          <div class="epk-section-head">
-            <h3 class="epk-section-title">Photos</h3>
-          </div>
-
-          <div id="lensPhotosStage" class="lens-photos-stage"></div>
-          <div id="lensThumbsBar" class="lens-thumbs-bar"></div>
-        </section>
-
-        <!-- 2. MUSIQUE -->
-        <section id="sec-musique" class="epk-section scroll-reveal">
-          <div class="epk-section-head">
-            <h3 class="epk-section-title">Musique</h3>
-            <span class="epk-section-sub">DJ Sets &amp; Productions</span>
-          </div>
-
-          <div class="music-grid">
-            <div class="blurred-photo-panel music-box">
-              <div class="panel-inner">
-                <div class="music-box-top">
-                  <span class="pill-indigo">DJ Set • EBM</span>
-                  <a href="https://soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
-                    SoundCloud ↗
-                  </a>
-                </div>
-                <iframe
-                  id="scWidget1"
-                  width="100%"
-                  height="166"
-                  scrolling="no"
-                  frameborder="no"
-                  allow="autoplay"
-                  style="border-radius: 14px; display: block;"
-                  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
-                ></iframe>
-              </div>
-            </div>
-
-            <div class="blurred-photo-panel music-box">
-              <div class="panel-inner">
-                <div class="music-box-top">
-                  <span class="pill-indigo">DJ Set • Disco Noir &amp; Indie Dance</span>
-                  <a href="https://soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
-                    SoundCloud ↗
-                  </a>
-                </div>
-                <iframe
-                  id="scWidget2"
-                  width="100%"
-                  height="166"
-                  scrolling="no"
-                  frameborder="no"
-                  allow="autoplay"
-                  style="border-radius: 14px; display: block;"
-                  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
-                ></iframe>
-              </div>
-            </div>
-
-            <div class="blurred-photo-panel music-box wide">
-              <div class="panel-inner">
-                <div class="music-box-top">
-                  <span class="badge-lime-pill">CLUB REMIX • Aliou — TOO MANY NIGHTS</span>
-                  <a href="https://soundcloud.com/nathanthiam/aliou-ft-dtweezer-too-many-nights-nu-funk-remix" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
-                    SoundCloud ↗
-                  </a>
-                </div>
-                <iframe
-                  id="scWidget3"
-                  width="100%"
-                  height="166"
-                  scrolling="no"
-                  frameborder="no"
-                  allow="autoplay"
-                  style="border-radius: 14px; display: block;"
-                  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/aliou-ft-dtweezer-too-many-nights-nu-funk-remix&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
-                ></iframe>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 3. VENUES -->
+        <!-- 1. BEEN HERE! -->
         <section id="sec-venues" class="epk-section scroll-reveal">
           <div class="epk-section-head">
             <h3 class="epk-section-title">Been here!</h3>
@@ -1851,6 +1778,89 @@
 
             </div>
           </div>
+        </section>
+
+        <!-- 2. MUSIQUE -->
+        <section id="sec-musique" class="epk-section scroll-reveal">
+          <div class="epk-section-head">
+            <h3 class="epk-section-title">Musique</h3>
+            <span class="epk-section-sub">DJ Sets &amp; Productions</span>
+          </div>
+
+          <div class="music-grid">
+            <div class="blurred-photo-panel music-box">
+              <div class="panel-inner">
+                <div class="music-box-top">
+                  <span class="pill-indigo">DJ Set • EBM</span>
+                  <a href="https://soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
+                    SoundCloud ↗
+                  </a>
+                </div>
+                <iframe
+                  id="scWidget1"
+                  width="100%"
+                  height="166"
+                  scrolling="no"
+                  frameborder="no"
+                  allow="autoplay"
+                  style="border-radius: 14px; display: block;"
+                  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
+                ></iframe>
+              </div>
+            </div>
+
+            <div class="blurred-photo-panel music-box">
+              <div class="panel-inner">
+                <div class="music-box-top">
+                  <span class="pill-indigo">DJ Set • Disco Noir &amp; Indie Dance</span>
+                  <a href="https://soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
+                    SoundCloud ↗
+                  </a>
+                </div>
+                <iframe
+                  id="scWidget2"
+                  width="100%"
+                  height="166"
+                  scrolling="no"
+                  frameborder="no"
+                  allow="autoplay"
+                  style="border-radius: 14px; display: block;"
+                  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
+                ></iframe>
+              </div>
+            </div>
+
+            <div class="blurred-photo-panel music-box wide">
+              <div class="panel-inner">
+                <div class="music-box-top">
+                  <span class="badge-lime-pill">CLUB REMIX • Aliou — TOO MANY NIGHTS</span>
+                  <a href="https://soundcloud.com/nathanthiam/aliou-ft-dtweezer-too-many-nights-nu-funk-remix" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
+                    SoundCloud ↗
+                  </a>
+                </div>
+                <iframe
+                  id="scWidget3"
+                  width="100%"
+                  height="166"
+                  scrolling="no"
+                  frameborder="no"
+                  allow="autoplay"
+                  style="border-radius: 14px; display: block;"
+                  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/aliou-ft-dtweezer-too-many-nights-nu-funk-remix&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. PHOTOS (SANS ENCADRE GRIS FADÉ AUTOUR) -->
+        <section id="sec-photos" class="epk-section scroll-reveal">
+          <div class="epk-section-head">
+            <h3 class="epk-section-title">Photos</h3>
+          </div>
+
+          <div id="lensPhotosStage" class="lens-photos-stage"></div>
+          <div id="lensThumbsBar" class="lens-thumbs-bar"></div>
         </section>
 
         <!-- 4. VIDEOS -->
