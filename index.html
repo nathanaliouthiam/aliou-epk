@@ -288,7 +288,7 @@
     }
 
     /* =====================================================================
-       PAGE 2 : DISPOSITION EXACTE DE L'INDEX DE RÉFÉRENCE + PHOTO STEREO
+       PAGE 2 : 100% VISIBLE DÈS L'ARRIVÉE (BARRE DU BAS REHAUSSÉE)
     ====================================================================== */
     #mainSite {
       width: 100%;
@@ -306,10 +306,18 @@
     .site-shell {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 28px 34px 96px;
+      padding: 18px 34px 96px;
       display: flex;
       flex-direction: column;
-      gap: 32px;
+      gap: 16px;
+    }
+
+    .hero-viewport-fold {
+      min-height: calc(100dvh - 36px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
     }
 
     .profile-header {
@@ -345,7 +353,7 @@
 
     .profile-name {
       font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
-      font-size: clamp(34px, 4.2vw, 50px);
+      font-size: clamp(32px, 3.8vw, 46px);
       font-weight: 700;
       letter-spacing: -0.03em;
       line-height: 1;
@@ -369,10 +377,12 @@
     }
 
     .hero-grid {
+      flex: 1;
       display: grid;
       grid-template-columns: 1.18fr 1.02fr;
-      gap: 22px;
+      gap: 20px;
       align-items: stretch;
+      min-height: 0;
     }
 
     .video-card {
@@ -381,15 +391,13 @@
       overflow: hidden;
       background: #0D0D10;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 500px;
       cursor: pointer;
+      min-height: 390px;
     }
 
     .video-card img {
-      position: relative;
+      position: absolute;
+      inset: 0;
       z-index: 2;
       width: 100%;
       height: 100%;
@@ -407,7 +415,8 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
+      min-height: 0;
     }
 
     .blurred-photo-panel {
@@ -426,11 +435,11 @@
 
     .bio-panel {
       flex: 1;
-      padding: 24px 26px 24px;
+      padding: 20px 24px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 10px;
     }
 
     .meta-split {
@@ -447,7 +456,7 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: rgba(255, 255, 255, 0.62);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .pills-row {
@@ -472,32 +481,32 @@
 
     .bpm-number {
       font-family: 'DM Sans', sans-serif;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: #FFFFFF;
     }
 
     .bio-snippet {
-      font-size: 13.8px;
-      line-height: 1.54;
+      font-size: 13.5px;
+      line-height: 1.5;
       color: rgba(255, 255, 255, 0.92);
       display: -webkit-box;
-      -webkit-line-clamp: 7;
+      -webkit-line-clamp: 5;
       -webkit-box-orient: vertical;
       overflow: hidden;
       padding-right: 46px;
-      mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
     }
 
     .bio-expand-btn {
       position: absolute;
-      right: 20px;
-      bottom: 20px;
+      right: 18px;
+      bottom: 18px;
       z-index: 3;
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 999px;
       background: var(--lime);
       color: #08080A;
@@ -514,7 +523,7 @@
     }
 
     .sc-mini-panel {
-      padding: 14px 16px;
+      padding: 12px 16px;
     }
 
     .sc-mini-header {
@@ -553,7 +562,7 @@
       justify-content: space-between;
       gap: 20px;
       flex-wrap: wrap;
-      padding: 16px 4px;
+      padding: 12px 4px;
       border-top: 1px solid var(--border-light);
       border-bottom: 1px solid var(--border-light);
     }
@@ -591,9 +600,9 @@
     }
 
     .nav-widget-btn {
-      padding: 9px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 600;
       color: #1E1F24;
       background: transparent;
@@ -737,13 +746,13 @@
     }
 
     /* =====================================================================
-       SECTIONS : BEEN HERE! - MUSIQUE - PHOTOS - VIDEOS
+       SECTIONS : PHOTOS - MUSIQUE - VENUES - VIDEOS
     ====================================================================== */
     .content-sections {
       display: flex;
       flex-direction: column;
       gap: 72px;
-      padding-top: 8px;
+      padding-top: 24px;
     }
 
     .epk-section {
@@ -926,6 +935,9 @@
       color: #08080A;
     }
 
+    /* =====================================================================
+       PHOTOS : SANS ENCADRE GRIS FADÉ AUTOUR
+    ====================================================================== */
     .lens-photos-stage {
       position: relative;
       width: 100%;
@@ -934,10 +946,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      border-radius: 24px;
-      background: #F7F8FA;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 10%, #000 24%, #000 76%, rgba(0, 0, 0, 0.85) 90%, transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 10%, #000 24%, #000 76%, rgba(0, 0, 0, 0.85) 90%, transparent 100%);
+      background: transparent;
     }
 
     .lens-slide {
@@ -1304,6 +1313,7 @@
       .intro-right { order: -1; justify-content: center; }
       .intro-photo { max-width: 220px; }
       .site-shell { padding: 18px 16px 48px; gap: 24px; }
+      .hero-viewport-fold { min-height: auto; }
       .hero-grid { grid-template-columns: 1fr; }
       .video-card { min-height: 250px; }
       .sub-hero-bar { flex-direction: column; align-items: center; gap: 14px; }
@@ -1313,7 +1323,6 @@
       .music-grid, .videos-grid { grid-template-columns: 1fr; }
       .epk-section { min-height: auto; }
 
-      /* Been here! : visibilité immédiate et défilement fluide sur iPhone */
       #sec-venues.scroll-reveal,
       #sec-venues.scroll-reveal.in-view {
         opacity: 1 !important;
@@ -1337,7 +1346,6 @@
       }
       .venue-marquee-card { flex: 0 0 205px; width: 205px; }
 
-      /* Photos : sans cadre gris fade, swipe tactile */
       .lens-photos-stage {
         height: 300px;
         background: transparent !important;
@@ -1356,7 +1364,6 @@
       .lens-slide.is-next { --mob-x: 56vw; }
       .lens-thumb-btn { width: 44px; height: 32px; }
 
-      /* Videos : centrage propre sur iPhone */
       .video-stage { width: 100%; margin: 0 auto; }
       .video-stage video, #playlistBlackPlaceholder {
         width: 100%;
@@ -1406,125 +1413,210 @@
     </div>
   </section>
 
-  <!-- PAGE 2 : PROFIL (PROPORTIONS EXACTES DE L'INDEX DE RÉFÉRENCE + PHOTO STEREO) -->
+  <!-- PAGE 2 : PROFIL (TOUT VISIBLE DÈS L'ARRIVÉE SANS SCROLL) -->
   <main id="mainSite">
     <div class="site-shell">
 
-      <header class="profile-header reveal-stage r-1">
-        <div class="profile-header-left">
-          <button type="button" class="btn-back-intro" onclick="returnToIntro()" aria-label="Retour à l'intro">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-          <h2 class="profile-name">Aliou</h2>
-        </div>
+      <div class="hero-viewport-fold">
+        <header class="profile-header reveal-stage r-1">
+          <div class="profile-header-left">
+            <button type="button" class="btn-back-intro" onclick="returnToIntro()" aria-label="Retour à l'intro">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <h2 class="profile-name">Aliou</h2>
+          </div>
 
-        <div class="profile-header-right">
-          <p class="loc">Marseille &amp; Paris, France</p>
-          <p class="role">DJ &amp; Producteur</p>
-        </div>
-      </header>
+          <div class="profile-header-right">
+            <p class="loc">Marseille &amp; Paris, France</p>
+            <p class="role">DJ &amp; Producteur</p>
+          </div>
+        </header>
 
-      <section class="hero-grid">
-        <div class="video-card reveal-stage r-2" onclick="playHeroSoundCloudFromCard()" role="button" tabindex="0" aria-label="Lancer le DJ set PWF Indie Dance Disco Noir">
-          <img src="alioustereo.jpg" alt="Aliou — Stereo Shukran" />
-        </div>
+        <section class="hero-grid">
+          <div class="video-card reveal-stage r-2" onclick="playHeroSoundCloudFromCard()" role="button" tabindex="0" aria-label="Lancer le DJ set PWF Indie Dance Disco Noir">
+            <img src="alioustereo.jpg" alt="Aliou — Stereo Shukran" />
+          </div>
 
-        <div class="hero-right-stack">
-          <div class="blurred-photo-panel bio-panel reveal-stage r-3">
-            <div class="panel-inner">
-              <div class="meta-split">
-                <div>
-                  <p class="eyebrow-label">GENRES</p>
-                  <div class="pills-row">
-                    <span class="pill-indigo">Disco Noir</span>
-                    <span class="pill-indigo">Indie Dance</span>
-                    <span class="pill-indigo">EBM</span>
+          <div class="hero-right-stack">
+            <div class="blurred-photo-panel bio-panel reveal-stage r-3">
+              <div class="panel-inner">
+                <div class="meta-split">
+                  <div>
+                    <p class="eyebrow-label">GENRES</p>
+                    <div class="pills-row">
+                      <span class="pill-indigo">Disco Noir</span>
+                      <span class="pill-indigo">Indie Dance</span>
+                      <span class="pill-indigo">EBM</span>
+                    </div>
+                  </div>
+
+                  <div class="bpm-display">
+                    <p class="eyebrow-label">BPM</p>
+                    <p class="bpm-number">120–140</p>
                   </div>
                 </div>
 
-                <div class="bpm-display">
-                  <p class="eyebrow-label">BPM</p>
-                  <p class="bpm-number">120–140</p>
+                <div style="margin-top: 12px;">
+                  <p class="eyebrow-label">BIOGRAPHIE</p>
+                  <p class="bio-snippet">
+                    Auteur et compositeur le jour, Nathan Thiam devient « Aliou » pour la nuit et prolonge sur la piste son goût de l’écriture. Un jeu d’assemblage dont il a le secret, aux gimmicks accrocheurs et élans plus intimes. Binôme sur le projet de sa sœur Marguerite Thiam pendant deux ans de tournée, il s’est aussi nourri de collaborations studio très variées, de Twinsmatic à Feu! Chatterton. De ses rencontres, Aliou fait dialoguer les genres : synthés séquencés et percussions vivantes se croisent dans ses sets, au fil d’une sélection riche de trouvailles et remixes. Avec, souvent bien sûr, une de ses compositions, bouclée le matin même...
+                  </p>
                 </div>
               </div>
 
-              <div style="margin-top: 16px;">
-                <p class="eyebrow-label">BIOGRAPHIE</p>
-                <p class="bio-snippet">
-                  Aliou a grandi au rythme des playlists et des boums, entre un père tourné vers le disco et le R&amp;B et une mère attachée aux variétés et à la pop-électro. À la sortie du bac, bien décidé à faire de la musique son métier, il croise Buniierin et @urumi (Girls Do It Better) qui repèrent tout de suite son instinct et le bookent très vite : « faut faire des sons, t’as le truc, viens jouer ». Il mixe depuis à peine une semaine quand il se retrouve à la Cité de la Mode, pendant qu’@urumi lui donne de vrais cours de set entre Communion et Debonair. Porté par cette dynamique et entouré d’ami·e·s organisateur·rice·s, il enchaîne d’une semaine à l’autre les soirées BDE de Sciences Po et le Silencio à Paris.
-                </p>
-              </div>
+              <button type="button" class="bio-expand-btn" onclick="openBioModal()" aria-label="Lire la biographie complète">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+                </svg>
+              </button>
             </div>
 
-            <button type="button" class="bio-expand-btn" onclick="openBioModal()" aria-label="Lire la biographie complète">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+            <div class="blurred-photo-panel sc-mini-panel reveal-stage r-4">
+              <div class="panel-inner">
+                <div class="sc-mini-header">
+                  <span class="sc-mini-tag">PWF INDIE DANCE DISCO NOIR</span>
+                  <a href="https://soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
+                    SoundCloud ↗
+                  </a>
+                </div>
+                <iframe
+                  id="scWidgetHero"
+                  width="100%"
+                  height="112"
+                  scrolling="no"
+                  frameborder="no"
+                  allow="autoplay"
+                  style="border-radius: 14px; display: block;"
+                  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="sub-hero-bar reveal-stage r-5">
+          <div class="socials-cluster">
+            <a href="https://soundcloud.com/nathanthiam" target="_blank" rel="noopener noreferrer" class="social-pill-btn" aria-label="SoundCloud">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11.56 8.87V17h8.76c1.85 0 3.35-1.5 3.35-3.35 0-1.72-1.3-3.13-2.97-3.32-.41-2.55-2.62-4.5-5.29-4.5-1.58 0-3 .69-3.98 1.78-.12-.02-.25-.04-.37-.04-.28 0-.5.22-.5.5v.8zm-2.1 1.48c-.28 0-.5.22-.5.5V17h1v-6.15c0-.28-.22-.5-.5-.5zm-2.1 1.3c-.28 0-.5.22-.5.5V17h1v-4.85c0-.28-.22-.5-.5-.5zm-2.1 1.1c-.28 0-.5.22-.5.5V17h1v-3.75c0-.28-.22-.5-.5-.5zm-2.1 1.25c-.28 0-.5.22-.5.5V17h1v-2.5c0-.28-.22-.5-.5-.5z"/>
               </svg>
+              <span>SoundCloud</span>
+            </a>
+
+            <a href="https://www.instagram.com/nathanthiam/" target="_blank" rel="noopener noreferrer" class="social-pill-btn" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+              <span>Instagram</span>
+            </a>
+          </div>
+
+          <nav class="nav-pills-cluster" aria-label="Sections de l'EPK">
+            <button type="button" data-nav="sec-photos" class="nav-widget-btn" onclick="scrollToSection('sec-photos', this)">
+              Photos
             </button>
-          </div>
-
-          <div class="blurred-photo-panel sc-mini-panel reveal-stage r-4">
-            <div class="panel-inner">
-              <div class="sc-mini-header">
-                <span class="sc-mini-tag">PWF INDIE DANCE DISCO NOIR</span>
-                <a href="https://soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
-                  SoundCloud ↗
-                </a>
-              </div>
-              <iframe
-                id="scWidgetHero"
-                width="100%"
-                height="120"
-                scrolling="no"
-                frameborder="no"
-                allow="autoplay"
-                style="border-radius: 14px; display: block;"
-                src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
-              ></iframe>
-            </div>
-          </div>
+            <button type="button" data-nav="sec-musique" class="nav-widget-btn" onclick="scrollToSection('sec-musique', this)">
+              Musique
+            </button>
+            <button type="button" data-nav="sec-venues" class="nav-widget-btn" onclick="scrollToSection('sec-venues', this)">
+              Venues
+            </button>
+            <button type="button" data-nav="sec-videos" class="nav-widget-btn" onclick="scrollToSection('sec-videos', this)">
+              Videos
+            </button>
+          </nav>
         </div>
-      </section>
-
-      <div class="sub-hero-bar reveal-stage r-5">
-        <div class="socials-cluster">
-          <a href="https://soundcloud.com/nathanthiam" target="_blank" rel="noopener noreferrer" class="social-pill-btn" aria-label="SoundCloud">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M11.56 8.87V17h8.76c1.85 0 3.35-1.5 3.35-3.35 0-1.72-1.3-3.13-2.97-3.32-.41-2.55-2.62-4.5-5.29-4.5-1.58 0-3 .69-3.98 1.78-.12-.02-.25-.04-.37-.04-.28 0-.5.22-.5.5v.8zm-2.1 1.48c-.28 0-.5.22-.5.5V17h1v-6.15c0-.28-.22-.5-.5-.5zm-2.1 1.3c-.28 0-.5.22-.5.5V17h1v-4.85c0-.28-.22-.5-.5-.5zm-2.1 1.1c-.28 0-.5.22-.5.5V17h1v-3.75c0-.28-.22-.5-.5-.5zm-2.1 1.25c-.28 0-.5.22-.5.5V17h1v-2.5c0-.28-.22-.5-.5-.5z"/>
-            </svg>
-            <span>SoundCloud</span>
-          </a>
-
-          <a href="https://www.instagram.com/nathanthiam/" target="_blank" rel="noopener noreferrer" class="social-pill-btn" aria-label="Instagram">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-            </svg>
-            <span>Instagram</span>
-          </a>
-        </div>
-
-        <nav class="nav-pills-cluster" aria-label="Sections de l'EPK">
-          <button type="button" data-nav="sec-venues" class="nav-widget-btn" onclick="scrollToSection('sec-venues', this)">
-            Been here!
-          </button>
-          <button type="button" data-nav="sec-musique" class="nav-widget-btn" onclick="scrollToSection('sec-musique', this)">
-            Musique
-          </button>
-          <button type="button" data-nav="sec-photos" class="nav-widget-btn" onclick="scrollToSection('sec-photos', this)">
-            Photos
-          </button>
-          <button type="button" data-nav="sec-videos" class="nav-widget-btn" onclick="scrollToSection('sec-videos', this)">
-            Videos
-          </button>
-        </nav>
       </div>
 
-      <!-- RESTE DES SECTIONS (CONSERVÉES INTACTES) -->
+      <!-- RESTE DES SECTIONS -->
       <div class="content-sections">
+
+        <!-- 1. PHOTOS (SANS ENCADRE GRIS FADÉ AUTOUR) -->
+        <section id="sec-photos" class="epk-section scroll-reveal">
+          <div class="epk-section-head">
+            <h3 class="epk-section-title">Photos</h3>
+          </div>
+
+          <div id="lensPhotosStage" class="lens-photos-stage"></div>
+          <div id="lensThumbsBar" class="lens-thumbs-bar"></div>
+        </section>
+
+        <!-- 2. MUSIQUE -->
+        <section id="sec-musique" class="epk-section scroll-reveal">
+          <div class="epk-section-head">
+            <h3 class="epk-section-title">Musique</h3>
+            <span class="epk-section-sub">DJ Sets &amp; Productions</span>
+          </div>
+
+          <div class="music-grid">
+            <div class="blurred-photo-panel music-box">
+              <div class="panel-inner">
+                <div class="music-box-top">
+                  <span class="pill-indigo">DJ Set • EBM</span>
+                  <a href="https://soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
+                    SoundCloud ↗
+                  </a>
+                </div>
+                <iframe
+                  id="scWidget1"
+                  width="100%"
+                  height="166"
+                  scrolling="no"
+                  frameborder="no"
+                  allow="autoplay"
+                  style="border-radius: 14px; display: block;"
+                  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
+                ></iframe>
+              </div>
+            </div>
+
+            <div class="blurred-photo-panel music-box">
+              <div class="panel-inner">
+                <div class="music-box-top">
+                  <span class="pill-indigo">DJ Set • Disco Noir &amp; Indie Dance</span>
+                  <a href="https://soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
+                    SoundCloud ↗
+                  </a>
+                </div>
+                <iframe
+                  id="scWidget2"
+                  width="100%"
+                  height="166"
+                  scrolling="no"
+                  frameborder="no"
+                  allow="autoplay"
+                  style="border-radius: 14px; display: block;"
+                  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
+                ></iframe>
+              </div>
+            </div>
+
+            <div class="blurred-photo-panel music-box wide">
+              <div class="panel-inner">
+                <div class="music-box-top">
+                  <span class="badge-lime-pill">CLUB REMIX • Aliou — TOO MANY NIGHTS</span>
+                  <a href="https://soundcloud.com/nathanthiam/aliou-ft-dtweezer-too-many-nights-nu-funk-remix" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
+                    SoundCloud ↗
+                  </a>
+                </div>
+                <iframe
+                  id="scWidget3"
+                  width="100%"
+                  height="166"
+                  scrolling="no"
+                  frameborder="no"
+                  allow="autoplay"
+                  style="border-radius: 14px; display: block;"
+                  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/aliou-ft-dtweezer-too-many-nights-nu-funk-remix&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <!-- 3. VENUES -->
         <section id="sec-venues" class="epk-section scroll-reveal">
@@ -1761,89 +1853,6 @@
           </div>
         </section>
 
-        <!-- 2. MUSIQUE -->
-        <section id="sec-musique" class="epk-section scroll-reveal">
-          <div class="epk-section-head">
-            <h3 class="epk-section-title">Musique</h3>
-            <span class="epk-section-sub">DJ Sets &amp; Productions</span>
-          </div>
-
-          <div class="music-grid">
-            <div class="blurred-photo-panel music-box">
-              <div class="panel-inner">
-                <div class="music-box-top">
-                  <span class="pill-indigo">DJ Set • EBM</span>
-                  <a href="https://soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
-                    SoundCloud ↗
-                  </a>
-                </div>
-                <iframe
-                  id="scWidget1"
-                  width="100%"
-                  height="166"
-                  scrolling="no"
-                  frameborder="no"
-                  allow="autoplay"
-                  style="border-radius: 14px; display: block;"
-                  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/set-de-coeur-by-aliou-dark-club-energy-ebm&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
-                ></iframe>
-              </div>
-            </div>
-
-            <div class="blurred-photo-panel music-box">
-              <div class="panel-inner">
-                <div class="music-box-top">
-                  <span class="pill-indigo">DJ Set • Disco Noir &amp; Indie Dance</span>
-                  <a href="https://soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
-                    SoundCloud ↗
-                  </a>
-                </div>
-                <iframe
-                  id="scWidget2"
-                  width="100%"
-                  height="166"
-                  scrolling="no"
-                  frameborder="no"
-                  allow="autoplay"
-                  style="border-radius: 14px; display: block;"
-                  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
-                ></iframe>
-              </div>
-            </div>
-
-            <div class="blurred-photo-panel music-box wide">
-              <div class="panel-inner">
-                <div class="music-box-top">
-                  <span class="badge-lime-pill">CLUB REMIX • Aliou — TOO MANY NIGHTS</span>
-                  <a href="https://soundcloud.com/nathanthiam/aliou-ft-dtweezer-too-many-nights-nu-funk-remix" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
-                    SoundCloud ↗
-                  </a>
-                </div>
-                <iframe
-                  id="scWidget3"
-                  width="100%"
-                  height="166"
-                  scrolling="no"
-                  frameborder="no"
-                  allow="autoplay"
-                  style="border-radius: 14px; display: block;"
-                  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/aliou-ft-dtweezer-too-many-nights-nu-funk-remix&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
-                ></iframe>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 1. PHOTOS -->
-        <section id="sec-photos" class="epk-section scroll-reveal">
-          <div class="epk-section-head">
-            <h3 class="epk-section-title">Photos</h3>
-          </div>
-
-          <div id="lensPhotosStage" class="lens-photos-stage"></div>
-          <div id="lensThumbsBar" class="lens-thumbs-bar"></div>
-        </section>
-
         <!-- 4. VIDEOS -->
         <section id="sec-videos" class="epk-section scroll-reveal">
           <div class="epk-section-head">
@@ -1957,13 +1966,7 @@
         </div>
         <p class="eyebrow-label" style="margin-bottom: 0;">BIOGRAPHIE COMPLÈTE</p>
         <p id="fullBioParagraph" class="bio-modal-text">
-          Aliou a grandi au rythme des playlists et des boums, entre un père tourné vers le disco et le R&amp;B et une mère attachée aux variétés et à la pop-électro. À la sortie du bac, bien décidé à faire de la musique son métier, il croise Buniierin et @urumi (Girls Do It Better) qui repèrent tout de suite son instinct et le bookent très vite : « faut faire des sons, t’as le truc, viens jouer ». Il mixe depuis à peine une semaine quand il se retrouve à la Cité de la Mode, pendant qu’@urumi lui donne de vrais cours de set entre Communion et Debonair. Porté par cette dynamique et entouré d’ami·e·s organisateur·rice·s, il enchaîne d’une semaine à l’autre les soirées BDE de Sciences Po et le Silencio à Paris.
-          <br /><br />
-          Pour Aliou, écrire, composer et mixer se répondent intiment : une mélodie pensée pour la chanson peut guider la tension d’un break, tandis qu’une transition de club ou une trouvaille de crate-digging relance l’écriture d’un refrain. En studio, son parcours traverse des univers volontairement contrastés — de Marguerite Thiam (@margueritethiam) et Twinsmatic (@twinsmatic) à Feu! Chatterton (@feu_chatterton), Gaëtan Roussel (@gaetanroussel), Spri Noir, Laylow ou Maes. Avec sa sœur, le projet change d’échelle avec une signature chez le tourneur Corida et des années sur la route : festivals, salles et scènes où il joue aussi les DJ avec ses remixes, en gardant cette énergie directe et cette complicité de projet familial.
-          <br /><br />
-          De passage à Londres, il co-fonde Shukran Studio avec une idée claire : ne pas construire un projet fermé sur lui-même, mais créer un espace qui ouvre la porte et fait circuler l’énergie. Le format s’appuie sur un open deck tiré au sort qui bouscule les line-ups figés, entretient l’effet de surprise et donne aux DJs émergent·e·s une vraie piste ainsi qu’une captation vidéo pour lancer la machine.
-          <br /><br />
-          Aujourd’hui installé à Marseille, avec un futur EP solo sous son nom Nathan Thiam chez Céramique Records (@ceramiquerecords) en ligne de mire, Aliou garde le dancefloor au centre du jeu : faire danser, partager des trouvailles et faire de chaque set un moment vivant.
+          Auteur et compositeur le jour, Nathan Thiam devient « Aliou » pour la nuit et prolonge sur la piste son goût de l’écriture. Un jeu d’assemblage dont il a le secret, aux gimmicks accrocheurs et élans plus intimes. Binôme sur le projet de sa sœur Marguerite Thiam pendant deux ans de tournée, il s’est aussi nourri de collaborations studio très variées, de Twinsmatic à Feu! Chatterton. De ses rencontres, Aliou fait dialoguer les genres : synthés séquencés et percussions vivantes se croisent dans ses sets, au fil d’une sélection riche de trouvailles et remixes. Avec, souvent bien sûr, une de ses compositions, bouclée le matin même...
         </p>
       </div>
     </div>
