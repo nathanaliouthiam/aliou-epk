@@ -37,7 +37,7 @@
     body {
       background-color: var(--bg-white);
       color: var(--ink-dark);
-      overflow-x: clip;
+      overflow-x: hidden;
     }
 
     body.lock-scroll {
@@ -112,7 +112,7 @@
     }
 
     /* =====================================================================
-       PAGE 1 : INTRO
+       PAGE 1 : INTRO (CONSERVÉE À L'IDENTIQUE)
     ====================================================================== */
     #introPage {
       position: fixed;
@@ -288,7 +288,7 @@
     }
 
     /* =====================================================================
-       PAGE PRINCIPALE
+       PAGE 2 : DISPOSITION EXACTE DE L'INDEX DE RÉFÉRENCE + PHOTO STEREO
     ====================================================================== */
     #mainSite {
       width: 100%;
@@ -304,13 +304,12 @@
     }
 
     .site-shell {
-      width: 100%;
       max-width: 1440px;
       margin: 0 auto;
-      padding: 20px 34px 72px;
+      padding: 28px 34px 96px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 32px;
     }
 
     .profile-header {
@@ -372,41 +371,43 @@
     .hero-grid {
       display: grid;
       grid-template-columns: 1.18fr 1.02fr;
-      gap: 20px;
+      gap: 22px;
       align-items: stretch;
     }
 
-    .photo-pres-card {
+    .video-card {
       position: relative;
       border-radius: 24px;
       overflow: hidden;
-      background: #141519;
+      background: #0D0D10;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.1);
-      min-height: 410px;
-      max-height: 455px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 500px;
       cursor: pointer;
     }
 
-    .photo-pres-card img {
+    .video-card img {
+      position: relative;
+      z-index: 2;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 22%;
+      object-position: center;
       display: block;
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .photo-pres-card:hover img {
-      transform: scale(1.018);
+    .video-card:hover img {
+      transform: scale(1.015);
     }
 
     .hero-right-stack {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-      min-height: 410px;
-      max-height: 455px;
+      gap: 16px;
     }
 
     .blurred-photo-panel {
@@ -421,19 +422,15 @@
     .panel-inner {
       position: relative;
       z-index: 2;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
     }
 
     .bio-panel {
-      flex: 1 1 auto;
-      padding: 20px 24px 20px;
+      flex: 1;
+      padding: 24px 26px 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 0;
+      gap: 14px;
     }
 
     .meta-split {
@@ -445,12 +442,12 @@
 
     .eyebrow-label {
       font-family: 'DM Sans', sans-serif;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: rgba(255, 255, 255, 0.62);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .pills-row {
@@ -482,22 +479,22 @@
     }
 
     .bio-snippet {
-      font-size: 13.4px;
-      line-height: 1.48;
+      font-size: 13.8px;
+      line-height: 1.54;
       color: rgba(255, 255, 255, 0.92);
       display: -webkit-box;
-      -webkit-line-clamp: 6;
+      -webkit-line-clamp: 7;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      padding-right: 48px;
-      mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+      padding-right: 46px;
+      mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
     }
 
     .bio-expand-btn {
       position: absolute;
-      right: 18px;
-      bottom: 18px;
+      right: 20px;
+      bottom: 20px;
       z-index: 3;
       width: 38px;
       height: 38px;
@@ -517,8 +514,7 @@
     }
 
     .sc-mini-panel {
-      flex: 0 0 auto;
-      padding: 12px 16px;
+      padding: 14px 16px;
     }
 
     .sc-mini-header {
@@ -526,7 +522,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
     }
 
     .sc-mini-tag {
@@ -557,7 +553,7 @@
       justify-content: space-between;
       gap: 20px;
       flex-wrap: wrap;
-      padding: 12px 4px;
+      padding: 16px 4px;
       border-top: 1px solid var(--border-light);
       border-bottom: 1px solid var(--border-light);
     }
@@ -741,7 +737,7 @@
     }
 
     /* =====================================================================
-       SECTIONS : VENUES - MUSIQUE - PHOTOS - VIDEOS
+       SECTIONS : BEEN HERE! - MUSIQUE - PHOTOS - VIDEOS
     ====================================================================== */
     .content-sections {
       display: flex;
@@ -781,18 +777,6 @@
       color: var(--ink-muted);
     }
 
-    .badge-lime-pill {
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      background: var(--lime);
-      color: #08080A;
-    }
-
-    /* Musique */
     .music-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -816,7 +800,17 @@
       flex-wrap: wrap;
     }
 
-    /* Videos */
+    .badge-lime-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--lime);
+      color: #08080A;
+    }
+
     .videos-grid {
       display: grid;
       grid-template-columns: 1.32fr 0.98fr;
@@ -932,9 +926,6 @@
       color: #08080A;
     }
 
-    /* =====================================================================
-       PHOTOS : CARROUSEL FLUIDE APPLE-STYLE (TAILLE COMPACTE)
-    ====================================================================== */
     .lens-photos-stage {
       position: relative;
       width: 100%;
@@ -1142,9 +1133,6 @@
       font-weight: 600;
     }
 
-    /* =====================================================================
-       VENUES : DÉFILEMENT CONTINU VERS LA GAUCHE EN BOUCLE
-    ====================================================================== */
     .venues-marquee-viewport {
       position: relative;
       width: 100%;
@@ -1163,12 +1151,8 @@
     }
 
     @keyframes marqueeLeft {
-      0% {
-        transform: translateX(0);
-      }
-      100% {
-        transform: translateX(-50%);
-      }
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
 
     .venue-marquee-card {
@@ -1196,9 +1180,6 @@
       color: var(--lime);
     }
 
-    /* =====================================================================
-       LIGHTBOX PHOTOS
-    ====================================================================== */
     #lightboxOverlay {
       position: fixed;
       inset: 0;
@@ -1292,7 +1273,7 @@
     }
 
     /* =====================================================================
-       IPHONE / MOBILE ONLY (VERSION ORDI NON CONCERNÉE)
+       MOBILE / IPHONE ONLY
     ====================================================================== */
     @media (max-width: 860px) {
       html,
@@ -1312,10 +1293,7 @@
         overflow-x: hidden;
       }
 
-      #introPage {
-        padding: 14px;
-      }
-
+      #introPage { padding: 14px; }
       .intro-card {
         grid-template-columns: 1fr;
         min-height: auto;
@@ -1323,96 +1301,31 @@
         gap: 20px;
         border-radius: 24px;
       }
+      .intro-right { order: -1; justify-content: center; }
+      .intro-photo { max-width: 220px; }
+      .site-shell { padding: 18px 16px 48px; gap: 24px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .video-card { min-height: 250px; }
+      .sub-hero-bar { flex-direction: column; align-items: center; gap: 14px; }
+      .socials-cluster { width: 100%; justify-content: center; }
+      .nav-pills-cluster { width: 100%; justify-content: center; gap: 8px; }
+      .nav-widget-btn { padding: 8px 12px; font-size: 14px; }
+      .music-grid, .videos-grid { grid-template-columns: 1fr; }
+      .epk-section { min-height: auto; }
 
-      .intro-right {
-        order: -1;
-        justify-content: center;
-      }
-
-      .intro-photo {
-        max-width: 220px;
-      }
-
-      .site-shell {
-        padding: 16px 14px 48px;
-        gap: 18px;
-      }
-
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-
-      .photo-pres-card {
-        min-height: 230px;
-        max-height: 255px;
-      }
-
-      .hero-right-stack {
-        min-height: auto;
-        max-height: none;
-        gap: 12px;
-      }
-
-      .bio-panel {
-        padding: 18px 20px 18px;
-      }
-
-      .bio-snippet {
-        -webkit-line-clamp: 6;
-        font-size: 13px;
-        padding-right: 46px;
-      }
-
-      .sub-hero-bar {
-        flex-direction: column;
-        align-items: center;
-        gap: 12px;
-        padding: 10px 0;
-      }
-
-      .socials-cluster {
-        width: 100%;
-        justify-content: center;
-      }
-
-      .nav-pills-cluster {
-        width: 100%;
-        justify-content: center;
-        gap: 6px;
-      }
-
-      .nav-widget-btn {
-        padding: 7px 11px;
-        font-size: 13.5px;
-      }
-
-      .music-grid,
-      .videos-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .epk-section {
-        min-height: auto;
-        padding: 8px 0;
-        gap: 16px;
-      }
-
-      /* Been here! : visibilité immédiate et fluide sur iPhone */
+      /* Been here! : visibilité immédiate et défilement fluide sur iPhone */
       #sec-venues.scroll-reveal,
       #sec-venues.scroll-reveal.in-view {
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
       }
-
       .venues-marquee-viewport {
         width: 100%;
         max-width: 100%;
         -webkit-mask-image: none;
         mask-image: none;
       }
-
       .venues-marquee-track {
         display: flex;
         flex-direction: row;
@@ -1422,78 +1335,44 @@
         animation: marqueeLeft 26s linear infinite !important;
         transform: translate3d(0, 0, 0);
       }
+      .venue-marquee-card { flex: 0 0 205px; width: 205px; }
 
-      .venue-marquee-card {
-        flex: 0 0 185px;
-        width: 185px;
-        aspect-ratio: 3 / 4;
-      }
-
-      /* Photos : sans cadre gris fade, centrage strict et swipe tactile */
+      /* Photos : sans cadre gris fade, swipe tactile */
       .lens-photos-stage {
-        height: 292px;
-        width: 100%;
+        height: 300px;
         background: transparent !important;
         border-radius: 0;
         -webkit-mask-image: none;
         mask-image: none;
         touch-action: pan-y;
       }
-
-      .lens-slide {
-        width: min(260px, 68vw);
-        height: 272px;
+      .lens-slide { width: 66vw; height: 270px; }
+      .lens-slide.is-center { transform: translate(-50%, -50%) scale(1); }
+      .lens-slide.is-prev, .lens-slide.is-next {
+        opacity: 0.42;
+        transform: translate(calc(-50% + var(--mob-x, -56vw)), -50%) scale(0.84);
       }
-
-      .lens-slide.is-center {
-        transform: translate(-50%, -50%) scale(1);
-      }
-
-      .lens-slide.is-prev {
-        opacity: 0.36;
-        transform: translate(calc(-50% - min(225px, 60vw)), -50%) scale(0.84);
-      }
-
-      .lens-slide.is-next {
-        opacity: 0.36;
-        transform: translate(calc(-50% + min(225px, 60vw)), -50%) scale(0.84);
-      }
-
-      .lens-thumb-btn {
-        width: 42px;
-        height: 30px;
-      }
+      .lens-slide.is-prev { --mob-x: -56vw; }
+      .lens-slide.is-next { --mob-x: 56vw; }
+      .lens-thumb-btn { width: 44px; height: 32px; }
 
       /* Videos : centrage propre sur iPhone */
-      .video-stage {
-        width: 100%;
-        margin: 0 auto;
-      }
-
-      .video-stage video,
-      #playlistBlackPlaceholder {
+      .video-stage { width: 100%; margin: 0 auto; }
+      .video-stage video, #playlistBlackPlaceholder {
         width: 100%;
         min-height: 220px;
-        max-height: 340px;
         margin: 0 auto;
         object-fit: cover;
       }
 
-      #bioModalBackdrop {
-        padding: 16px;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .bio-modal-box {
-        max-width: 100%;
-      }
+      #bioModalBackdrop { padding: 16px; align-items: center; justify-content: center; }
+      .bio-modal-box { max-width: 100%; }
     }
   </style>
 </head>
 <body class="lock-scroll">
 
-  <!-- PAGE 1 : INTRO -->
+  <!-- PAGE 1 : INTRO (CONSERVÉE À L'IDENTIQUE) -->
   <section id="introPage" aria-label="Introduction">
     <div class="intro-card">
       <div class="intro-left">
@@ -1527,11 +1406,10 @@
     </div>
   </section>
 
-  <!-- SITE PRINCIPAL -->
+  <!-- PAGE 2 : PROFIL (PROPORTIONS EXACTES DE L'INDEX DE RÉFÉRENCE + PHOTO STEREO) -->
   <main id="mainSite">
     <div class="site-shell">
 
-      <!-- Top Bar -->
       <header class="profile-header reveal-stage r-1">
         <div class="profile-header-left">
           <button type="button" class="btn-back-intro" onclick="returnToIntro()" aria-label="Retour à l'intro">
@@ -1548,14 +1426,12 @@
         </div>
       </header>
 
-      <!-- Hero -->
       <section class="hero-grid">
-        <div class="photo-pres-card reveal-stage r-2" onclick="playHeroSoundCloudFromCard()" role="button" tabindex="0" aria-label="Lancer le DJ set PWF Indie Dance Disco Noir">
-          <img src="aliouphotopres.jpg" alt="Aliou — Photo de présentation" />
+        <div class="video-card reveal-stage r-2" onclick="playHeroSoundCloudFromCard()" role="button" tabindex="0" aria-label="Lancer le DJ set PWF Indie Dance Disco Noir">
+          <img src="alioustereo.jpg" alt="Aliou — Stereo Shukran" />
         </div>
 
         <div class="hero-right-stack">
-          <!-- Carte Bio -->
           <div class="blurred-photo-panel bio-panel reveal-stage r-3">
             <div class="panel-inner">
               <div class="meta-split">
@@ -1574,7 +1450,7 @@
                 </div>
               </div>
 
-              <div style="margin-top: 12px;">
+              <div style="margin-top: 16px;">
                 <p class="eyebrow-label">BIOGRAPHIE</p>
                 <p class="bio-snippet">
                   Aliou a grandi au rythme des playlists et des boums, entre un père tourné vers le disco et le R&amp;B et une mère attachée aux variétés et à la pop-électro. À la sortie du bac, bien décidé à faire de la musique son métier, il croise Buniierin et @urumi (Girls Do It Better) qui repèrent tout de suite son instinct et le bookent très vite : « faut faire des sons, t’as le truc, viens jouer ». Il mixe depuis à peine une semaine quand il se retrouve à la Cité de la Mode, pendant qu’@urumi lui donne de vrais cours de set entre Communion et Debonair. Porté par cette dynamique et entouré d’ami·e·s organisateur·rice·s, il enchaîne d’une semaine à l’autre les soirées BDE de Sciences Po et le Silencio à Paris.
@@ -1589,7 +1465,6 @@
             </button>
           </div>
 
-          <!-- Lecteur SoundCloud Hero (PWF Indie Dance Disco Noir) -->
           <div class="blurred-photo-panel sc-mini-panel reveal-stage r-4">
             <div class="panel-inner">
               <div class="sc-mini-header">
@@ -1601,7 +1476,7 @@
               <iframe
                 id="scWidgetHero"
                 width="100%"
-                height="112"
+                height="120"
                 scrolling="no"
                 frameborder="no"
                 allow="autoplay"
@@ -1613,7 +1488,6 @@
         </div>
       </section>
 
-      <!-- Barre de navigation -->
       <div class="sub-hero-bar reveal-stage r-5">
         <div class="socials-cluster">
           <a href="https://soundcloud.com/nathanthiam" target="_blank" rel="noopener noreferrer" class="social-pill-btn" aria-label="SoundCloud">
@@ -1649,10 +1523,10 @@
         </nav>
       </div>
 
-      <!-- SECTIONS -->
+      <!-- RESTE DES SECTIONS (CONSERVÉES INTACTES) -->
       <div class="content-sections">
 
-        <!-- VENUES -->
+        <!-- 3. VENUES -->
         <section id="sec-venues" class="epk-section scroll-reveal">
           <div class="epk-section-head">
             <h3 class="epk-section-title">Been here!</h3>
@@ -1887,7 +1761,7 @@
           </div>
         </section>
 
-        <!-- MUSIQUE (intact) -->
+        <!-- 2. MUSIQUE -->
         <section id="sec-musique" class="epk-section scroll-reveal">
           <div class="epk-section-head">
             <h3 class="epk-section-title">Musique</h3>
@@ -1960,7 +1834,7 @@
           </div>
         </section>
 
-        <!-- PHOTOS -->
+        <!-- 1. PHOTOS -->
         <section id="sec-photos" class="epk-section scroll-reveal">
           <div class="epk-section-head">
             <h3 class="epk-section-title">Photos</h3>
@@ -1970,7 +1844,7 @@
           <div id="lensThumbsBar" class="lens-thumbs-bar"></div>
         </section>
 
-        <!-- VIDEOS -->
+        <!-- 4. VIDEOS -->
         <section id="sec-videos" class="epk-section scroll-reveal">
           <div class="epk-section-head">
             <h3 class="epk-section-title">Videos</h3>
@@ -2386,7 +2260,6 @@
         const deltaY = e.changedTouches[0].clientY - startY;
 
         if (Math.abs(deltaX) > 34 && Math.abs(deltaX) > Math.abs(deltaY) * 1.15) {
-          // Glissement du doigt vers la gauche -> photo suivante (à droite) ; vers la droite -> photo précédente (à gauche)
           if (deltaX < 0) {
             setActivePhoto(activePhotoIndex + 1);
           } else {
