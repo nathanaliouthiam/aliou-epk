@@ -436,18 +436,17 @@
     /* Bio recadrée : texte complet bien réparti sans grand espace vide */
     .bio-panel {
       flex: 1;
-      padding: 20px 26px 22px;
+      padding: 22px 26px 24px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 10px;
+      justify-content: space-between;
     }
 
     .bio-panel > .panel-inner {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       height: 100%;
     }
 
@@ -500,14 +499,21 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
+      padding-top: 2px;
     }
 
     .bio-snippet {
-      font-size: clamp(13.5px, 1.02vw, 15px);
-      line-height: 1.56;
+      font-size: clamp(13.5px, 1.04vw, 15.2px);
+      line-height: 1.54;
       color: rgba(255, 255, 255, 0.94);
-      padding-right: 46px;
+      display: -webkit-box;
+      -webkit-line-clamp: 6;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      padding-right: 52px;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 66%, rgba(0, 0, 0, 0.25) 90%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 66%, rgba(0, 0, 0, 0.25) 90%, transparent 100%);
     }
 
     .bio-expand-btn {
@@ -1471,7 +1477,7 @@
                 <div class="bio-body-wrap">
                   <p class="eyebrow-label">BIOGRAPHIE</p>
                   <p class="bio-snippet">
-                    Auteur et compositeur le jour, Nathan Thiam devient « Aliou » pour la nuit et prolonge sur la piste son goût de l’écriture. Un jeu d’assemblage dont il a le secret, aux gimmicks accrocheurs et élans plus intimes. Binôme sur le projet de sa sœur Marguerite Thiam pendant deux ans de tournée, il s’est aussi nourri de collaborations studio très variées, de Twinsmatic à Feu! Chatterton. De ses rencontres, Aliou fait dialoguer les genres : synthés séquencés et percussions vivantes se croisent dans ses sets, au fil d’une sélection riche de trouvailles et remixes. Avec, souvent bien sûr, une de ses compositions, bouclée le matin même...
+                    Auteur et compositeur le jour, Nathan Thiam devient « Aliou » pour la nuit et prolonge sur la piste son sens de l’écriture. Un jeu d’assemblage bien à lui : gimmicks accrocheurs et élans plus intimes. Binôme sur le projet de sa sœur Marguerite Thiam pendant deux ans de tournée, il s’est aussi nourri de collaborations studio très variées, de Twinsmatic à Feu! Chatterton. Il retient de ses rencontres un certain goût pour le grand écart : synthés séquencés et percussions vivantes se croisent dans ses sets, au fil d’une sélection riche de trouvailles et remixes, avec souvent une composition bouclée le matin même...
                   </p>
                 </div>
               </div>
@@ -1486,7 +1492,7 @@
             <div class="blurred-photo-panel sc-mini-panel reveal-stage r-4">
               <div class="panel-inner">
                 <div class="sc-mini-header">
-                  <span class="sc-mini-tag">PWF INDIE DANCE DISCO NOIR</span>
+                  <span class="sc-mini-tag">DJ SET &bull; INDIE DANCE / DISCO NOIR</span>
                   <a href="https://soundcloud.com/nathanthiam/dj-set-pwf-03-10-indie-dance" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
                     SoundCloud ↗
                   </a>
