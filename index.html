@@ -985,6 +985,39 @@
       gap: 10px;
     }
 
+    .video-row-dl-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--ink-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
+    }
+
+    .video-row-dl-btn:hover {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: #08080A;
+      transform: scale(1.06);
+    }
+
+    .video-row-btn.active .video-row-dl-btn {
+      background: rgba(8, 8, 10, 0.14);
+      border-color: rgba(8, 8, 10, 0.24);
+      color: #08080A;
+    }
+
+    .video-row-btn.active .video-row-dl-btn:hover {
+      background: #08080A;
+      border-color: #08080A;
+      color: var(--lime);
+    }
+
     .video-row-btn {
       width: 100%;
       text-align: left;
@@ -1621,7 +1654,7 @@
                 <div class="bio-body-wrap">
                   <p class="eyebrow-label">BIOGRAPHIE</p>
                   <p class="bio-snippet">
-                    Auteur et compositeur le jour, Nathan Thiam devient « Aliou » pour la nuit et prolonge sur la piste son sens de l’écriture. Un jeu d’assemblage bien à lui : gimmicks accrocheurs et élans plus intimes. Binôme sur le projet de sa sœur Marguerite Thiam pendant deux ans de tournée, il s’est aussi nourri de collaborations studio très variées, de Twinsmatic à Feu! Chatterton. Il retient de ses rencontres un certain goût pour le grand écart : synthés séquencés et percussions vivantes se croisent dans ses sets, au fil d’une sélection riche de trouvailles et remixes, avec souvent une composition bouclée le matin même...
+                    Auteur et compositeur le jour, Nathan Thiam devient « Aliou » à la nuit tombée, prolongeant sur la piste son goût de l’écriture. Un jeu d’assemblage bien à lui, entre gimmicks accrocheurs et élans plus intimes. Binôme sur le projet de sa sœur Marguerite Thiam pendant deux ans de tournée, il s’est aussi nourri de collaborations studio très variées, de Twinsmatic à Feu! Chatterton. Au fil de ses rencontres, Aliou fait dialoguer les genres : synthés séquencés et percussions vivantes se croisent dans ses sets, au fil d’une sélection riche de trouvailles et remixes — avec, souvent bien sûr, une composition bouclée le matin même...
                   </p>
                 </div>
               </div>
@@ -2078,11 +2111,13 @@
                   <div class="video-play-overlay"><span class="video-play-circle">▶</span></div>
                 </div>
                 <div style="flex: 1; min-width: 0;">
-                  <div style="display: flex; justify-content: flex-end; margin-bottom: 4px;">
-                    <span class="pill-indigo" style="font-size: 10px; padding: 3px 9px;">LIVE SET</span>
-                  </div>
                   <p style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">SBX Radio</p>
                 </div>
+                <a href="aliousbxradio.mp4" download="aliousbxradio.mp4" class="video-row-dl-btn" title="Télécharger SBX Radio" aria-label="Télécharger SBX Radio" onclick="event.stopPropagation();">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-3.8-3.8M12 15l3.8-3.8M5 19h14" />
+                    </svg>
+                </a>
               </button>
 
               <button type="button" class="video-row-btn" onclick="chooseVideo(this, 'aliousolidays2.mp4', 'aliousolidays2-cover.jpg', 'Solidays @ CamionScrach', 'FESTIVAL', false)">
@@ -2091,11 +2126,13 @@
                   <div class="video-play-overlay"><span class="video-play-circle">▶</span></div>
                 </div>
                 <div style="flex: 1; min-width: 0;">
-                  <div style="display: flex; justify-content: flex-end; margin-bottom: 4px;">
-                    <span class="pill-indigo" style="font-size: 10px; padding: 3px 9px;">FESTIVAL</span>
-                  </div>
                   <p style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Solidays @ CamionScrach</p>
                 </div>
+                <a href="aliousolidays2.mp4" download="aliousolidays2.mp4" class="video-row-dl-btn" title="Télécharger Solidays @ CamionScrach" aria-label="Télécharger Solidays @ CamionScrach" onclick="event.stopPropagation();">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-3.8-3.8M12 15l3.8-3.8M5 19h14" />
+                    </svg>
+                </a>
               </button>
 
               <button type="button" class="video-row-btn" onclick="chooseVideo(this, 'aliousolidays1.mp4', 'aliousolidays1-cover.jpg', 'Solidays — Comme Les Grands Tour', 'FESTIVAL', false)">
@@ -2104,11 +2141,13 @@
                   <div class="video-play-overlay"><span class="video-play-circle">▶</span></div>
                 </div>
                 <div style="flex: 1; min-width: 0;">
-                  <div style="display: flex; justify-content: flex-end; margin-bottom: 4px;">
-                    <span class="pill-indigo" style="font-size: 10px; padding: 3px 9px;">FESTIVAL</span>
-                  </div>
                   <p style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Solidays — Comme Les Grands Tour</p>
                 </div>
+                <a href="aliousolidays1.mp4" download="aliousolidays1.mp4" class="video-row-dl-btn" title="Télécharger Solidays — Comme Les Grands Tour" aria-label="Télécharger Solidays — Comme Les Grands Tour" onclick="event.stopPropagation();">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-3.8-3.8M12 15l3.8-3.8M5 19h14" />
+                    </svg>
+                </a>
               </button>
 
               <button type="button" class="video-row-btn" onclick="chooseVideo(this, 'alioulondonboat.mp4', 'alioulondonboat-cover.jpg', 'SHUKRAN Presents Aliou — London', 'LONDRES', false)">
@@ -2117,11 +2156,13 @@
                   <div class="video-play-overlay"><span class="video-play-circle">▶</span></div>
                 </div>
                 <div style="flex: 1; min-width: 0;">
-                  <div style="display: flex; justify-content: flex-end; margin-bottom: 4px;">
-                    <span class="pill-indigo" style="font-size: 10px; padding: 3px 9px;">LONDRES</span>
-                  </div>
                   <p style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">SHUKRAN Presents Aliou — London</p>
                 </div>
+                <a href="alioulondonboat.mp4" download="alioulondonboat.mp4" class="video-row-dl-btn" title="Télécharger SHUKRAN Presents Aliou — London" aria-label="Télécharger SHUKRAN Presents Aliou — London" onclick="event.stopPropagation();">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-3.8-3.8M12 15l3.8-3.8M5 19h14" />
+                    </svg>
+                </a>
               </button>
             </div>
           </div>
@@ -2150,7 +2191,7 @@
         </div>
         <p class="eyebrow-label" style="margin-bottom: 0;">BIOGRAPHIE COMPLÈTE</p>
         <p id="fullBioParagraph" class="bio-modal-text">
-          Auteur et compositeur le jour, Nathan Thiam devient « Aliou » pour la nuit et prolonge sur la piste son goût de l’écriture. Un jeu d’assemblage dont il a le secret, aux gimmicks accrocheurs et élans plus intimes. Binôme sur le projet de sa sœur Marguerite Thiam pendant deux ans de tournée, il s’est aussi nourri de collaborations studio très variées, de Twinsmatic à Feu! Chatterton. De ses rencontres, Aliou fait dialoguer les genres : synthés séquencés et percussions vivantes se croisent dans ses sets, au fil d’une sélection riche de trouvailles et remixes. Avec, souvent bien sûr, une de ses compositions, bouclée le matin même...
+          Auteur et compositeur le jour, Nathan Thiam devient « Aliou » à la nuit tombée, prolongeant sur la piste son goût de l’écriture. Un jeu d’assemblage bien à lui, entre gimmicks accrocheurs et élans plus intimes. Binôme sur le projet de sa sœur Marguerite Thiam pendant deux ans de tournée, il s’est aussi nourri de collaborations studio très variées, de Twinsmatic à Feu! Chatterton. Au fil de ses rencontres, Aliou fait dialoguer les genres : synthés séquencés et percussions vivantes se croisent dans ses sets, au fil d’une sélection riche de trouvailles et remixes — avec, souvent bien sûr, une composition bouclée le matin même...
         </p>
       </div>
     </div>
@@ -2450,7 +2491,7 @@
     const photoGallery = [
       { src: "aliouphotopres.jpg", filename: "aliouphotopres.jpg", cat: "Presse", title: "Photo officielle", label: "Presse — Photo officielle" },
       { src: "aliouolympia.PNG", filename: "aliouolympia.PNG", cat: "Concert", title: "L’Olympia", label: "Concert — L’Olympia" },
-      { src: "alioufetadelhuma.jpeg", filename: "alioufetadelhuma.jpeg", cat: "Festival", title: "Fête de l’Huma", label: "Festival — Fête de l’Huma" },
+      { src: "alioufetadelhuma.jpg", filename: "alioufetadelhuma.jpg", cat: "Festival", title: "Fête de l’Huma", label: "Festival — Fête de l’Huma" },
       { src: "aliouinthestudio.jpeg", filename: "aliouinthestudio.jpeg", cat: "Lifestyle", title: "En studio", label: "Lifestyle — En studio" },
       { src: "alioustereo.jpg", filename: "alioustereo.jpg", cat: "Club", title: "Stereo Covent Garden London", label: "Club — Stereo Covent Garden London" },
       { src: "cabourgmonamour.jpg", filename: "cabourgmonamour.jpg", cat: "Festival", title: "Cabourg Mon Amour", label: "Festival — Cabourg Mon Amour" },
