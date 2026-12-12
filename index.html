@@ -900,6 +900,60 @@
       align-items: start;
     }
 
+    .video-stage-media-wrap {
+      position: relative;
+      width: 100%;
+      background: #000000;
+    }
+
+    .video-hero-play-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.24);
+      cursor: pointer;
+      transition: background-color 0.2s ease, opacity 0.22s ease;
+    }
+
+    .video-hero-play-overlay:hover {
+      background: rgba(0, 0, 0, 0.34);
+    }
+
+    .video-hero-play-overlay.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .video-hero-play-btn {
+      width: 78px;
+      height: 78px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: #08080A;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    }
+
+    .video-hero-play-overlay:hover .video-hero-play-btn {
+      transform: scale(1.07);
+      background: var(--lime-hover);
+    }
+
+    .video-hero-play-triangle {
+      width: 0;
+      height: 0;
+      margin-left: 5px;
+      border-style: solid;
+      border-width: 13px 0 13px 22px;
+      border-color: transparent transparent transparent #08080A;
+    }
+
     .video-stage {
       border-radius: 24px;
       overflow: hidden;
@@ -1620,6 +1674,14 @@
               </svg>
               <span>Instagram</span>
             </a>
+
+            <a href="mailto:voila.aliou@gmail.com" onclick="handleMailClick(event)" class="social-pill-btn" aria-label="Envoyer un mail à voila.aliou@gmail.com" title="voila.aliou@gmail.com">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 6.5l8.5 6.5 8.5-6.5" />
+              </svg>
+              <span id="mailBtnLabel">Mail</span>
+            </a>
           </div>
 
           <nav id="heroNavCluster" class="nav-pills-cluster" aria-label="Sections de l'EPK">
@@ -1992,12 +2054,17 @@
 
           <div class="videos-grid">
             <div class="video-stage">
-              <div id="playlistBlackPlaceholder" style="display: none; width: 100%; min-height: 520px; background: #000000; align-items: center; justify-content: center; flex-direction: column; gap: 8px; color: rgba(255,255,255,0.45); font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase;">
-                <span>Vidéo à mettre</span>
+              <div class="video-stage-media-wrap">
+                <div id="playlistBlackPlaceholder" style="display: none; width: 100%; min-height: 520px; background: #000000; align-items: center; justify-content: center; flex-direction: column; gap: 8px; color: rgba(255,255,255,0.45); font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase;">
+                  <span>Vidéo à mettre</span>
+                </div>
+                <video id="playlistVideoPlayer" poster="aliousbxradio-cover.jpg" controls playsinline preload="metadata">
+                  <source id="playlistVideoSrc" src="aliousbxradio.mp4" type="video/mp4" />
+                </video>
+                <button type="button" id="videoHeroPlayOverlay" class="video-hero-play-overlay" onclick="playMainVideo()" aria-label="Lire la vidéo">
+                  <span class="video-hero-play-btn"><span class="video-hero-play-triangle"></span></span>
+                </button>
               </div>
-              <video id="playlistVideoPlayer" controls playsinline preload="metadata">
-                <source id="playlistVideoSrc" src="aliousbxradio.mp4" type="video/mp4" />
-              </video>
               <div class="video-stage-bar">
                 <p id="playlistVideoTitle" style="font-size: 14px; font-weight: 600;">SBX Radio</p>
                 <span id="playlistVideoBadge" class="pill-indigo">LIVE SET</span>
@@ -2005,9 +2072,9 @@
             </div>
 
             <div class="video-list-col">
-              <button type="button" class="video-row-btn active" onclick="chooseVideo(this, 'aliousbxradio.mp4', 'SBX Radio', 'LIVE SET', false)">
+              <button type="button" class="video-row-btn active" onclick="chooseVideo(this, 'aliousbxradio.mp4', 'aliousbxradio-cover.jpg', 'SBX Radio', 'LIVE SET', false)">
                 <div class="video-row-thumb">
-                  <img src="alioustereo.jpg" alt="SBX Radio" />
+                  <img src="aliousbxradio-cover.jpg" alt="SBX Radio" />
                   <div class="video-play-overlay"><span class="video-play-circle">▶</span></div>
                 </div>
                 <div style="flex: 1; min-width: 0;">
@@ -2018,55 +2085,42 @@
                 </div>
               </button>
 
-              <button type="button" class="video-row-btn" onclick="chooseVideo(this, '', 'SHUKRAN Presents Aliou — London', 'LONDRES', true)">
-                <div class="video-row-thumb" style="background: #000000;">
-                  <span style="font-size: 9.5px; color: rgba(255,255,255,0.55); text-align: center; padding: 0 4px;">Vidéo à mettre</span>
+              <button type="button" class="video-row-btn" onclick="chooseVideo(this, 'aliousolidays2.mp4', 'aliousolidays2-cover.jpg', 'Solidays @ CamionScrach', 'FESTIVAL', false)">
+                <div class="video-row-thumb">
+                  <img src="aliousolidays2-cover.jpg" alt="Solidays @ CamionScrach" />
+                  <div class="video-play-overlay"><span class="video-play-circle">▶</span></div>
                 </div>
                 <div style="flex: 1; min-width: 0;">
-                  <div style="display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 4px;">
-                    <span style="font-size: 10.5px; color: #71717A; font-style: italic;">Vidéo à mettre</span>
+                  <div style="display: flex; justify-content: flex-end; margin-bottom: 4px;">
+                    <span class="pill-indigo" style="font-size: 10px; padding: 3px 9px;">FESTIVAL</span>
+                  </div>
+                  <p style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Solidays @ CamionScrach</p>
+                </div>
+              </button>
+
+              <button type="button" class="video-row-btn" onclick="chooseVideo(this, 'aliousolidays1.mp4', 'aliousolidays1-cover.jpg', 'Solidays — Comme Les Grands Tour', 'FESTIVAL', false)">
+                <div class="video-row-thumb">
+                  <img src="aliousolidays1-cover.jpg" alt="Solidays — Comme Les Grands Tour" />
+                  <div class="video-play-overlay"><span class="video-play-circle">▶</span></div>
+                </div>
+                <div style="flex: 1; min-width: 0;">
+                  <div style="display: flex; justify-content: flex-end; margin-bottom: 4px;">
+                    <span class="pill-indigo" style="font-size: 10px; padding: 3px 9px;">FESTIVAL</span>
+                  </div>
+                  <p style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Solidays — Comme Les Grands Tour</p>
+                </div>
+              </button>
+
+              <button type="button" class="video-row-btn" onclick="chooseVideo(this, 'alioulondonboat.mp4', 'alioulondonboat-cover.jpg', 'SHUKRAN Presents Aliou — London', 'LONDRES', false)">
+                <div class="video-row-thumb">
+                  <img src="alioulondonboat-cover.jpg" alt="SHUKRAN Presents Aliou — London" />
+                  <div class="video-play-overlay"><span class="video-play-circle">▶</span></div>
+                </div>
+                <div style="flex: 1; min-width: 0;">
+                  <div style="display: flex; justify-content: flex-end; margin-bottom: 4px;">
                     <span class="pill-indigo" style="font-size: 10px; padding: 3px 9px;">LONDRES</span>
                   </div>
                   <p style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">SHUKRAN Presents Aliou — London</p>
-                </div>
-              </button>
-
-              <button type="button" class="video-row-btn" onclick="chooseVideo(this, '', 'Solidays - Comme Les Grands Tour', 'FESTIVAL', true)">
-                <div class="video-row-thumb" style="background: #000000;">
-                  <span style="font-size: 9.5px; color: rgba(255,255,255,0.55); text-align: center; padding: 0 4px;">Vidéo à mettre</span>
-                </div>
-                <div style="flex: 1; min-width: 0;">
-                  <div style="display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 4px;">
-                    <span style="font-size: 10.5px; color: #71717A; font-style: italic;">Vidéo à mettre</span>
-                    <span class="pill-indigo" style="font-size: 10px; padding: 3px 9px;">FESTIVAL</span>
-                  </div>
-                  <p style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Solidays - Comme Les Grands Tour</p>
-                </div>
-              </button>
-
-              <button type="button" class="video-row-btn" onclick="chooseVideo(this, '', 'Solidays - CamionScratch x DTWEEZER', 'FESTIVAL', true)">
-                <div class="video-row-thumb" style="background: #000000;">
-                  <span style="font-size: 9.5px; color: rgba(255,255,255,0.55); text-align: center; padding: 0 4px;">Vidéo à mettre</span>
-                </div>
-                <div style="flex: 1; min-width: 0;">
-                  <div style="display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 4px;">
-                    <span style="font-size: 10.5px; color: #71717A; font-style: italic;">Vidéo à mettre</span>
-                    <span class="pill-indigo" style="font-size: 10px; padding: 3px 9px;">FESTIVAL</span>
-                  </div>
-                  <p style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Solidays - CamionScratch x DTWEEZER</p>
-                </div>
-              </button>
-
-              <button type="button" class="video-row-btn" onclick="chooseVideo(this, '', 'La 203 Festival', 'FESTIVAL', true)">
-                <div class="video-row-thumb" style="background: #000000;">
-                  <span style="font-size: 9.5px; color: rgba(255,255,255,0.55); text-align: center; padding: 0 4px;">Vidéo à mettre</span>
-                </div>
-                <div style="flex: 1; min-width: 0;">
-                  <div style="display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 4px;">
-                    <span style="font-size: 10.5px; color: #71717A; font-style: italic;">Vidéo à mettre</span>
-                    <span class="pill-indigo" style="font-size: 10px; padding: 3px 9px;">FESTIVAL</span>
-                  </div>
-                  <p style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">La 203 Festival</p>
                 </div>
               </button>
             </div>
@@ -2175,8 +2229,16 @@
       if (galleryVideo) {
         galleryVideo.addEventListener('play', () => {
           Object.values(scWidgets).forEach(w => w.pause());
+          syncVideoOverlayState();
+        });
+        galleryVideo.addEventListener('pause', () => {
+          syncVideoOverlayState();
+        });
+        galleryVideo.addEventListener('ended', () => {
+          syncVideoOverlayState();
         });
       }
+      syncVideoOverlayState();
     });
 
     function enterProfile() {
@@ -2309,7 +2371,49 @@
       });
     }
 
-    function chooseVideo(btn, src, title, badge, isPlaceholder) {
+    function handleMailClick(e) {
+      const address = 'voila.aliou@gmail.com';
+      const label = document.getElementById('mailBtnLabel');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(address).then(() => {
+          if (label) {
+            const prev = label.textContent;
+            label.textContent = 'voila.aliou@gmail.com (copié)';
+            setTimeout(() => { label.textContent = prev; }, 2400);
+          }
+        }).catch(() => {});
+      }
+    }
+
+    function syncVideoOverlayState() {
+      const overlay = document.getElementById('videoHeroPlayOverlay');
+      const blackBox = document.getElementById('playlistBlackPlaceholder');
+      if (!overlay || !galleryVideo) return;
+      const isBlackShown = blackBox && blackBox.style.display === 'flex';
+      if (isBlackShown) {
+        overlay.classList.add('is-hidden');
+        return;
+      }
+      if (galleryVideo.paused || galleryVideo.ended) {
+        overlay.classList.remove('is-hidden');
+      } else {
+        overlay.classList.add('is-hidden');
+      }
+    }
+
+    function playMainVideo() {
+      if (!galleryVideo) return;
+      Object.values(scWidgets).forEach(w => w.pause());
+      galleryVideo.muted = false;
+      const p = galleryVideo.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => syncVideoOverlayState()).catch(() => syncVideoOverlayState());
+      } else {
+        syncVideoOverlayState();
+      }
+    }
+
+    function chooseVideo(btn, src, posterSrc, title, badge, isPlaceholder) {
       document.querySelectorAll('.video-row-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
 
@@ -2322,13 +2426,21 @@
         galleryVideo.pause();
         galleryVideo.style.display = 'none';
         if (blackBox) blackBox.style.display = 'flex';
+        syncVideoOverlayState();
       } else {
         if (blackBox) blackBox.style.display = 'none';
         galleryVideo.style.display = 'block';
+        if (posterSrc) {
+          galleryVideo.setAttribute('poster', posterSrc);
+        }
         source.src = src;
         galleryVideo.muted = false;
         galleryVideo.load();
-        galleryVideo.play().catch(() => {});
+        galleryVideo.play().then(() => {
+          syncVideoOverlayState();
+        }).catch(() => {
+          syncVideoOverlayState();
+        });
       }
 
       document.getElementById('playlistVideoTitle').textContent = title;
