@@ -865,6 +865,13 @@
       gap: 22px;
     }
 
+    .music-remixes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+
     .music-box {
       padding: 20px;
     }
@@ -1476,6 +1483,10 @@
     /* =====================================================================
        MOBILE / IPHONE ONLY
     ====================================================================== */
+    @media (max-width: 1120px) {
+      .music-remixes-grid { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 860px) {
       html,
       body {
@@ -1512,7 +1523,7 @@
       .socials-cluster { width: 100%; justify-content: center; }
       .nav-pills-cluster { width: 100%; justify-content: center; gap: 8px; }
       .nav-widget-btn { padding: 8px 12px; font-size: 14px; }
-      .music-grid, .videos-grid { grid-template-columns: 1fr; }
+      .music-grid, .music-remixes-grid, .videos-grid { grid-template-columns: 1fr; }
       .epk-section { min-height: auto; }
 
       #sec-venues.scroll-reveal,
@@ -2045,10 +2056,13 @@
               </div>
             </div>
 
-            <div class="blurred-photo-panel music-box wide">
+          </div>
+
+          <div class="music-remixes-grid" aria-label="Créas et remixes">
+            <div class="blurred-photo-panel music-box">
               <div class="panel-inner">
                 <div class="music-box-top">
-                  <span class="badge-lime-pill">CLUB REMIX • Aliou — TOO MANY NIGHTS</span>
+                  <span class="badge-lime-pill">REMIX • TOO MANY NIGHTS</span>
                   <a href="https://soundcloud.com/nathanthiam/aliou-ft-dtweezer-too-many-nights-nu-funk-remix" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
                     SoundCloud ↗
                   </a>
@@ -2062,6 +2076,48 @@
                   allow="autoplay"
                   style="border-radius: 14px; display: block;"
                   src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nathanthiam/aliou-ft-dtweezer-too-many-nights-nu-funk-remix&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
+                ></iframe>
+              </div>
+            </div>
+
+            <div class="blurred-photo-panel music-box">
+              <div class="panel-inner">
+                <div class="music-box-top">
+                  <span class="badge-lime-pill">REMIX • PUGILIST</span>
+                  <a href="https://soundcloud.com/nathanthiam/pugilist-blue-planet-aliou/s-cab8j54Qhms?si=a9dafcd598cb4cd092a5f78a9559400e&amp;utm_source=clipboard&amp;utm_medium=text&amp;utm_campaign=social_sharing" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
+                    SoundCloud ↗
+                  </a>
+                </div>
+                <iframe
+                  id="scWidget4"
+                  width="100%"
+                  height="166"
+                  scrolling="no"
+                  frameborder="no"
+                  allow="autoplay"
+                  style="border-radius: 14px; display: block;"
+                  src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fnathanthiam%2Fpugilist-blue-planet-aliou%2Fs-cab8j54Qhms&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
+                ></iframe>
+              </div>
+            </div>
+
+            <div class="blurred-photo-panel music-box">
+              <div class="panel-inner">
+                <div class="music-box-top">
+                  <span class="badge-lime-pill">REMIX • TIK TOK</span>
+                  <a href="https://soundcloud.com/nathanthiam/ke-ha-x-dj-sprinter-tik-tok/s-hrIY155R1sZ?si=a9dafcd598cb4cd092a5f78a9559400e&amp;utm_source=clipboard&amp;utm_medium=text&amp;utm_campaign=social_sharing" target="_blank" rel="noopener noreferrer" class="sc-mini-ext">
+                    SoundCloud ↗
+                  </a>
+                </div>
+                <iframe
+                  id="scWidget5"
+                  width="100%"
+                  height="166"
+                  scrolling="no"
+                  frameborder="no"
+                  allow="autoplay"
+                  style="border-radius: 14px; display: block;"
+                  src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fnathanthiam%2Fke-ha-x-dj-sprinter-tik-tok%2Fs-hrIY155R1sZ&color=%23C8F938&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
                 ></iframe>
               </div>
             </div>
@@ -2252,7 +2308,7 @@
       });
 
       if (window.SC && window.SC.Widget) {
-        ['scWidgetHero', 'scWidget1', 'scWidget2', 'scWidget3'].forEach(id => {
+        ['scWidgetHero', 'scWidget1', 'scWidget2', 'scWidget3', 'scWidget4', 'scWidget5'].forEach(id => {
           const iframe = document.getElementById(id);
           if (iframe) {
             const widget = SC.Widget(iframe);
