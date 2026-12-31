@@ -1554,20 +1554,31 @@
         gap: 4px;
       }
       .music-grid, .videos-grid { grid-template-columns: 1fr; }
+      .music-grid {
+        gap: 14px;
+      }
       .music-remixes-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        margin-top: 12px;
+        gap: 14px;
+        margin-top: 14px;
       }
-      .music-box { padding: 12px; }
+      .music-box {
+        padding: 14px;
+        border-radius: 20px;
+      }
       .music-box .music-box-top {
-        gap: 6px;
-        margin-bottom: 8px;
+        gap: 8px;
+        margin-bottom: 10px;
+        flex-wrap: nowrap;
       }
       .music-box .badge-lime-pill,
       .music-box .pill-indigo {
-        font-size: 9.5px;
+        font-size: 9px;
         padding: 4px 8px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 72%;
       }
       .music-box .sc-mini-ext {
         font-size: 10.5px;
@@ -1603,13 +1614,17 @@
         -webkit-mask-image: none;
         mask-image: none;
       }
+      .venues-marquee-viewport {
+        touch-action: pan-y;
+      }
       .venues-marquee-track {
         display: flex;
         flex-direction: row;
         flex-wrap: nowrap;
         gap: 14px;
         width: max-content;
-        animation: marqueeLeft 26s linear infinite !important;
+        animation: none !important;
+        will-change: transform;
         transform: translate3d(0, 0, 0);
       }
       .venue-marquee-card { flex: 0 0 205px; width: 205px; }
@@ -2473,7 +2488,111 @@
         });
       }
       syncVideoOverlayState();
+      if (isMobile) {
+        initMobileVenuesMarquee();
+      }
     });
+
+    function initMobileVenuesMarquee() {
+      const viewport = document.querySelector('.venues-marquee-viewport');
+      const track = document.getElementById('venuesMarqueeTrack');
+      if (!viewport || !track) return;
+
+      let pos = 0;
+      let isTouching = false;
+      let lastX = 0;
+      let lastY = 0;
+      let lastMoveTime = 0;
+      let boostVel = 0;
+      let isHorizontalScrub = false;
+      let rafId = null;
+
+      const baseSpeed = 0.65; // px par frame (~39px/s), naturel
+
+      function getHalfWidth() {
+        return track.scrollWidth / 2;
+      }
+
+      function normalizePos() {
+        const half = getHalfWidth();
+        if (half <= 0) return;
+        while (pos <= -half) pos += half;
+        while (pos > 0) pos -= half;
+      }
+
+      function step() {
+        const half = getHalfWidth();
+        if (half > 0) {
+          if (!isTouching) {
+            // Défilement naturel + légère inertie après accélération au pouce
+            pos -= (baseSpeed + boostVel);
+            boostVel *= 0.92;
+            if (boostVel < 0.02) boostVel = 0;
+            normalizePos();
+          }
+          track.style.transform = `translate3d(${pos.toFixed(2)}px, 0, 0)`;
+        }
+        rafId = requestAnimationFrame(step);
+      }
+
+      viewport.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        isTouching = true;
+        isHorizontalScrub = false;
+        boostVel = 0;
+        lastX = e.touches[0].clientX;
+        lastY = e.touches[0].clientY;
+        lastMoveTime = performance.now();
+      }, { passive: true });
+
+      viewport.addEventListener('touchmove', (e) => {
+        if (!isTouching || !e.touches || e.touches.length !== 1) return;
+        const x = e.touches[0].clientX;
+        const y = e.touches[0].clientY;
+        const dx = x - lastX;
+        const dy = y - lastY;
+        const now = performance.now();
+        const dt = Math.max(8, now - lastMoveTime);
+
+        if (!isHorizontalScrub) {
+          if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+            isHorizontalScrub = true;
+          } else if (Math.abs(dy) > 8) {
+            // Laisser le scroll vertical de la page se faire librement
+            isTouching = false;
+            return;
+          }
+        }
+
+        if (isHorizontalScrub) {
+          // Glisser vers la gauche (dx < 0) fait avancer et accélérer le bandeau
+          const scrubFactor = dx < 0 ? 1.85 : 0.85;
+          pos += dx * scrubFactor;
+          normalizePos();
+          track.style.transform = `translate3d(${pos.toFixed(2)}px, 0, 0)`;
+
+          const instVel = Math.max(0, (-dx / dt) * 12);
+          if (dx < 0) {
+            boostVel = Math.min(18, Math.max(boostVel * 0.6, instVel));
+          }
+        }
+
+        lastX = x;
+        lastY = y;
+        lastMoveTime = now;
+      }, { passive: true });
+
+      const endTouch = () => {
+        isTouching = false;
+        isHorizontalScrub = false;
+      };
+
+      viewport.addEventListener('touchend', endTouch, { passive: true });
+      viewport.addEventListener('touchcancel', endTouch, { passive: true });
+
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(step);
+    }
 
     function enterProfile() {
       const intro = document.getElementById('introPage');
