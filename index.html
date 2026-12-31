@@ -1494,7 +1494,10 @@
         max-width: 100vw;
         overflow-x: hidden !important;
         overscroll-behavior-x: none;
-        touch-action: pan-y;
+        -webkit-overflow-scrolling: touch;
+      }
+      html {
+        scroll-behavior: auto;
       }
 
       #mainSite,
@@ -1550,14 +1553,41 @@
         justify-content: space-between;
         gap: 4px;
       }
-      .music-grid, .music-remixes-grid, .videos-grid { grid-template-columns: 1fr; }
-      .music-box { padding: 14px; }
-      .music-box iframe {
-        height: 230px !important;
-        border-radius: 14px;
+      .music-grid, .videos-grid { grid-template-columns: 1fr; }
+      .music-remixes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .music-box { padding: 12px; }
+      .music-box .music-box-top {
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+      .music-box .badge-lime-pill,
+      .music-box .pill-indigo {
+        font-size: 9.5px;
+        padding: 4px 8px;
+      }
+      .music-box .sc-mini-ext {
+        font-size: 10.5px;
+      }
+      .music-grid .music-box iframe {
+        height: 165px !important;
+        border-radius: 12px;
+      }
+      .music-remixes-grid .music-box iframe {
+        height: 150px !important;
+        border-radius: 12px;
+      }
+      .music-remixes-grid .music-box:last-child {
+        grid-column: 1 / -1;
+      }
+      .music-remixes-grid .music-box:last-child iframe {
+        height: 140px !important;
       }
       .sc-mini-panel iframe {
-        height: 180px !important;
+        height: 150px !important;
       }
       .epk-section { min-height: auto; }
 
@@ -1602,29 +1632,68 @@
       .lens-slide.is-next { --mob-x: 56vw; }
       .lens-thumb-btn { width: 44px; height: 32px; }
 
+      .videos-grid {
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        max-width: 100%;
+      }
       .video-stage {
         width: 100%;
         max-width: 100%;
+        min-width: 0;
         margin: 0 auto;
         overflow: hidden;
         border-radius: 20px;
+        box-sizing: border-box;
       }
       .video-stage-media-wrap {
         width: 100%;
         max-width: 100%;
+        min-width: 0;
         aspect-ratio: 16 / 9;
         overflow: hidden;
         background: #000000;
         position: relative;
       }
       .video-stage video, #playlistBlackPlaceholder {
+        position: absolute;
+        inset: 0;
         width: 100% !important;
         height: 100% !important;
+        min-width: 0 !important;
         min-height: 0 !important;
-        max-height: none !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
         margin: 0;
-        object-fit: cover;
+        object-fit: contain;
+        background: #000000;
         display: block;
+      }
+      .video-stage-bar {
+        padding: 12px 14px;
+        min-width: 0;
+        flex-wrap: nowrap;
+      }
+      #playlistVideoTitle {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      #playlistVideoBadge {
+        flex-shrink: 0;
+        font-size: 11px;
+        padding: 4px 10px;
+      }
+      .video-list-col {
+        width: 100%;
+        min-width: 0;
+      }
+      .video-row-btn {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow: hidden;
       }
       .video-hero-play-btn {
         width: 60px;
